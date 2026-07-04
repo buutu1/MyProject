@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <h1 class="page-title">Settings</h1>
+                <p class="page-subtitle">Manage your account preferences and security settings</p>
+            </header>
+
+            <!-- PROFILE -->
+            <section class="settings-section">
+                <h2 class="section-title">Profile Information</h2>
+                <!-- Profile completion banner -->
+                <div id="profileCompletionBanner"
+                    style="display:none;background:#fffbeb;border:1px solid #fbbf24;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;align-items:center;gap:0.75rem;">
+                    <span style="font-size:1.2rem;">⚠️</span>
+                    <div>
+                        <div style="font-weight:700;color:#92400e;font-size:0.9rem;">Complete Your Profile</div>
+                        <div style="font-size:0.82rem;color:#92400e;">Please fill in all required fields to activate
+                            your account fully.</div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <!-- Passport Photo -->
+                    <div
+                        style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+                        <div id="profilePhotoDisplay"
+                            style="width:100px;height:100px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:white;overflow:hidden;border:3px solid var(--brand-orange);cursor:pointer;"
+                            onclick="document.getElementById('profilePhotoInput').click()">
+                            <span id="profilePhotoIcon">👤</span>
+                            <img id="profilePhotoImg" src=""
+                                style="display:none;width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;">
+                        <button type="button" onclick="document.getElementById('profilePhotoInput').click()"
+                            style="font-size:0.8rem;color:var(--brand-orange);background:none;border:none;cursor:pointer;font-weight:600;">📷
+                            Upload Photo</button>
+                    </div>
+                    <form class="profile-form" id="profileForm">
+                        <!-- Personal Information -->
+                        <div
+                            style="grid-column:1/-1;font-family:'Sora',sans-serif;font-weight:700;color:var(--brand-navy);font-size:0.9rem;margin-bottom:0.25rem;border-bottom:2px solid var(--brand-orange);padding-bottom:0.4rem;">
+                            Personal Information</div>
+                        <div class="form-group">
+                            <label class="form-label">First Name <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Middle Name <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileMiddleName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Surname <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender <span style="color:#f5576c">*</span></label>
+                            <select class="form-select" id="profileGender">
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth <span style="color:#f5576c">*</span></label>
+                            <input type="date" class="form-input" id="profileDob">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Marital Status <span style="color:#f5576c">*</span></label>
+                            <select class="form-select" id="profileMaritalStatus">
+                                <option value="">Select status</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                                <option value="Divorced">Divorced</option>
+                                <option value="Widowed">Widowed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span style="color:#f5576c">*</span></label>
+                            <input type="tel" class="form-input" id="profilePhone">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="profileEmail" readonly
+                                style="opacity:0.6;cursor:not-allowed;">
+                            <small style="color:var(--text-secondary);font-size:0.78rem;">Email cannot be changed.
+                                Contact support if needed.</small>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Residential Address <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileAddress">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nationality <span style="color:#f5576c">*</span></label>
+                            <select class="form-select" id="profileNationality">
+                                <option value="">Select nationality</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Occupation <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileOccupation"
+                                placeholder="e.g. Engineer, Doctor...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Employment Status <span style="color:#f5576c">*</span></label>
+                            <select class="form-select" id="profileEmploymentStatus">
+                                <option value="">Select status</option>
+                                <option value="Employed">Employed</option>
+                                <option value="Self-employed">Self-employed</option>
+                                <option value="Unemployed">Unemployed</option>
+                                <option value="Retired">Retired</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nature of Business <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileNatureBusiness"
+                                placeholder="e.g. Trading, Consulting...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Estimated Annual Income (₦) <span
+                                    style="color:#f5576c">*</span></label>
+                            <input type="number" class="form-input" id="profileAnnualIncome" placeholder="e.g. 5000000">
+                        </div>
+
+                        <!-- Identification -->
+                        <div
+                            style="grid-column:1/-1;font-family:'Sora',sans-serif;font-weight:700;color:var(--brand-navy);font-size:0.9rem;margin:0.75rem 0 0.25rem;border-bottom:2px solid var(--brand-orange);padding-bottom:0.4rem;">
+                            Identification</div>
+                        <div class="form-group">
+                            <label class="form-label">Means of Identification <span
+                                    style="color:#f5576c">*</span></label>
+                            <select class="form-select" id="profileIdType">
+                                <option value="">Select ID type</option>
+                                <option value="NIN">National ID (NIN)</option>
+                                <option value="Passport">International Passport</option>
+                                <option value="Drivers License">Driver's License</option>
+                                <option value="Voters Card">Voter's Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ID Number <span style="color:#f5576c">*</span></label>
+                            <div style="position:relative;">
+                                <input type="text" class="form-input" id="profileIdNumber" placeholder="Enter ID number"
+                                    autocomplete="off" style="padding-right:3.5rem;letter-spacing:0.18em;" readonly
+                                    onfocus="this.removeAttribute('readonly')">
+                                <button type="button" id="toggleIdNumber"
+                                    style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#64748b;font-size:0.78rem;font-weight:600;font-family:'Inter',sans-serif;padding:0.2rem 0.4rem;border-radius:4px;user-select:none;">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Next of Kin -->
+                        <div
+                            style="grid-column:1/-1;font-family:'Sora',sans-serif;font-weight:700;color:var(--brand-navy);font-size:0.9rem;margin:0.75rem 0 0.25rem;border-bottom:2px solid var(--brand-orange);padding-bottom:0.4rem;">
+                            Next of Kin</div>
+                        <div class="form-group">
+                            <label class="form-label">Next of Kin Name <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileNokName" placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Relationship <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileNokRelationship"
+                                placeholder="e.g. Spouse, Parent...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Next of Kin Phone <span style="color:#f5576c">*</span></label>
+                            <input type="tel" class="form-input" id="profileNokPhone" placeholder="+234...">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Next of Kin Address <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="profileNokAddress"
+                                placeholder="Residential address">
+                        </div>
+
+                        <div class="form-group full-width"
+                            style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                            <button type="submit" class="save-btn" id="profileSaveBtn">Save Changes</button>
+                            <span class="save-feedback" id="profileFeedback"></span>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- BANKING SETTLEMENT DETAILS -->
+            <section class="settings-section">
+                <h2 class="section-title">Banking Settlement Details</h2>
+                <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">These details will be used
+                    for all payouts, liquidations and withdrawals.</p>
+                <form id="bankSettlementForm">
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label class="form-label">Bank Name <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="settlementBankName"
+                                placeholder="e.g. GTBank, First Bank...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Account Number <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="settlementAcctNumber"
+                                placeholder="10-digit account number" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Account Name <span style="color:#f5576c">*</span></label>
+                            <input type="text" class="form-input" id="settlementAcctName" placeholder="Name on account">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">BVN <span style="color:#f5576c">*</span></label>
+                            <div style="position:relative;">
+                                <input type="text" class="form-input" id="settlementBvn" placeholder="11-digit BVN"
+                                    maxlength="11" autocomplete="off"
+                                    style="padding-right:3.5rem;letter-spacing:0.18em;" readonly
+                                    onfocus="this.removeAttribute('readonly')">
+                                <button type="button" id="toggleBvn"
+                                    style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#64748b;font-size:0.78rem;font-weight:600;font-family:'Inter',sans-serif;padding:0.2rem 0.4rem;border-radius:4px;user-select:none;">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group full-width"
+                            style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                            <button type="submit" class="save-btn" id="bankSettlementSaveBtn">Save Banking
+                                Details</button>
+                            <span class="save-feedback" id="bankSettlementFeedback"></span>
+                        </div>
+                    </div>
+                </form>
+                <div id="bankAccountsList" style="margin-top:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+                </div>
+            </section>
+
+
+
+            <!-- DANGER ZONE -->
+            <section class="settings-section danger-zone">
+                <h2 class="section-title">Account</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Close All Investments</h4>
+                            <p>Liquidate all positions and close investments</p>
+                        </div>
+                        <div class="setting-control"><button class="danger-btn" id="btnCloseInvestments">Close
+                                Investments</button></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Deactivate Account</h4>
+                            <p>Temporarily disable your account access</p>
+                        </div>
+                        <div class="setting-control"><button class="danger-btn" id="btnDeactivate">Deactivate</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Delete Account</h4>
+                            <p>Permanently delete your account and all data</p>
+                        </div>
+                        <div class="setting-control"><button class="danger-btn" id="btnDeleteAccount">Delete
+                                Account</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inline save feedback style -->
+            <style>
+                .save-feedback {
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    opacity: 0;
+                    transition: opacity 0.3s;
+                }
+
+                .save-feedback.success {
+                    color: #16a34a;
+                    opacity: 1;
+                }
+
+                .save-feedback.error {
+                    color: #dc2626;
+                    opacity: 1;
+                }
+            </style>
+        </main>
+    </div>
+
+    <!-- DANGER CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="dangerModal">
+        <div class="modal">
+            <button class="modal-close" id="dangerModalClose">&#10005;</button>
+            <div id="dangerModalContent">
+                <div class="modal-icon liquidate">&#9888;&#65039;</div>
+                <h2 class="modal-title" id="dangerModalTitle">Confirm Action</h2>
+                <p class="modal-subtitle" id="dangerModalSubtitle"></p>
+                <div class="modal-warning" id="dangerModalWarning"></div>
+                <div class="modal-field">
+                    <label>Type <strong id="dangerConfirmWord"></strong> to confirm</label>
+                    <input type="text" id="dangerConfirmInput" placeholder="">
+                </div>
+                <div class="modal-field">
+                    <label>Reason (optional)</label>
+                    <textarea id="dangerReason" rows="2" placeholder="Help us understand why..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" id="dangerModalCancel">Cancel</button>
+                    <button class="modal-btn modal-btn-danger" id="dangerModalSubmit">Confirm</button>
+                </div>
+            </div>
+            <div class="modal-success" id="dangerModalSuccess">
+                <div class="success-icon">&#10003;</div>
+                <h3 id="dangerSuccessTitle">Request Submitted</h3>
+                <p id="dangerSuccessMsg">Your request has been received and will be reviewed by our team.</p>
+                <button class="modal-btn modal-btn-danger" style="width:100%;" id="dangerModalDone">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANK ACCOUNT MODAL -->
+    <div class="modal-overlay" id="bankModal">
+        <div class="modal">
+            <button class="modal-close" id="bankModalClose">&#10005;</button>
+            <div id="bankModalContent">
+                <div class="modal-icon topup">&#127968;</div>
+                <h2 class="modal-title" id="bankModalTitle">Add Bank Account</h2>
+                <p class="modal-subtitle">Your request will be reviewed by our team within 1&ndash;2 business days.
+                    You&rsquo;ll be notified once it&rsquo;s updated.</p>
+                <div class="modal-investment-banner" id="bankModalBanner"></div>
+                <div class="modal-field">
+                    <label>Bank Name</label>
+                    <input type="text" id="bankInputName" placeholder="e.g. GTBank, First Bank, Zenith...">
+                </div>
+                <div class="modal-field">
+                    <label>Account Number</label>
+                    <input type="text" id="bankInputNumber" placeholder="10-digit account number" maxlength="10">
+                </div>
+                <div class="modal-field">
+                    <label>Account Name</label>
+                    <input type="text" id="bankInputAcctName" placeholder="Name on the account">
+                </div>
+                <div class="modal-field">
+                    <label>Request Type</label>
+                    <select id="bankInputType">
+                        <option value="add">Add new account</option>
+                        <option value="replace">Replace existing account</option>
+                    </select>
+                </div>
+                <div class="modal-info-box">&#128203; For security, bank account changes require admin verification. No
+                    payouts will be made to the new account until your request is approved.</div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" id="bankModalCancel">Cancel</button>
+                    <button class="modal-btn modal-btn-primary" id="bankModalSubmit">Submit Request</button>
+                </div>
+            </div>
+            <div class="modal-success" id="bankModalSuccess">
+                <div class="success-icon">&#10003;</div>
+                <h3>Request Submitted!</h3>
+                <p>Your bank account request has been sent to our team. You&rsquo;ll receive a notification once
+                    it&rsquo;s reviewed, typically within 1&ndash;2 business days.</p>
+                <button class="modal-btn modal-btn-primary" style="width:100%;" id="bankModalDone">Done</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut, sendPasswordResetEmail }
+            from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch } from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('settings');
+        renderMobileNav('settings');
+        import { renderMobileNav } from './mobile-nav.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // ── SIDEBAR ──────────────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        // ── STATE ────────────────────────────────────────────────────────────
+        let currentUser = null;
+        let userDocRef = null;
+
+        // ── FEEDBACK HELPER ──────────────────────────────────────────────────
+        function showFeedback(elId, message, isError = false) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = message;
+            el.className = 'save-feedback ' + (isError ? 'error' : 'success');
+            setTimeout(() => { el.className = 'save-feedback'; el.textContent = ''; }, 3500);
+        }
+
+        // ── SENSITIVE FIELD MASKING ───────────────────────────────────────────
+        // Stores the real values separately so we can mask the display
+        // without using type="password" (which triggers browser password managers).
+        const sensitiveFields = {
+            profileIdNumber: { real: '', masked: '', visible: false },
+            settlementBvn: { real: '', masked: '', visible: false },
+        };
+
+        function maskValue(val) {
+            // Show last 3 characters, mask everything else with bullets
+            if (!val) return '';
+            if (val.length <= 3) return '•'.repeat(val.length);
+            return '•'.repeat(val.length - 3) + val.slice(-3);
+        }
+
+        function setSensitiveValue(fieldId, realValue) {
+            const state = sensitiveFields[fieldId];
+            if (!state) return;
+            state.real = realValue;
+            state.masked = maskValue(realValue);
+            const input = document.getElementById(fieldId);
+            const btn = document.getElementById('toggle' + fieldId.charAt(0).toUpperCase() + fieldId.slice(1));
+            if (!input) return;
+            // Always start masked
+            state.visible = false;
+            input.value = state.masked;
+            input.style.letterSpacing = '0.18em';
+            if (btn) { btn.textContent = 'Show'; btn.style.color = '#64748b'; }
+        }
+
+        function toggleSensitive(fieldId) {
+            const state = sensitiveFields[fieldId];
+            if (!state || !state.real) return;
+            const input = document.getElementById(fieldId);
+            const btnId = 'toggle' + fieldId.charAt(0).toUpperCase() + fieldId.slice(1);
+            const btn = document.getElementById(btnId);
+            if (!input) return;
+
+            state.visible = !state.visible;
+            if (state.visible) {
+                input.value = state.real;
+                input.style.letterSpacing = '0.05em';
+                if (btn) { btn.textContent = 'Hide'; btn.style.color = 'var(--brand-orange, #f68634)'; }
+            } else {
+                input.value = state.masked;
+                input.style.letterSpacing = '0.18em';
+                if (btn) { btn.textContent = 'Show'; btn.style.color = '#64748b'; }
+            }
+        }
+
+        // When user types into a masked field, update the real stored value
+        function attachSensitiveInputListener(fieldId) {
+            const input = document.getElementById(fieldId);
+            if (!input) return;
+            input.addEventListener('focus', () => {
+                // Reveal on focus so the user can see what they are editing
+                const state = sensitiveFields[fieldId];
+                if (state && state.real && !state.visible) {
+                    toggleSensitive(fieldId);
+                }
+            });
+            input.addEventListener('input', () => {
+                const state = sensitiveFields[fieldId];
+                if (!state) return;
+                // While visible, keep the real value in sync with what user types
+                if (state.visible) {
+                    state.real = input.value;
+                    state.masked = maskValue(input.value);
+                }
+            });
+            input.addEventListener('blur', () => {
+                // Re-mask when user leaves the field
+                const state = sensitiveFields[fieldId];
+                if (state && state.visible) {
+                    toggleSensitive(fieldId);
+                }
+            });
+        }
+
+        // Wire up the Show/Hide buttons
+        document.getElementById('toggleIdNumber')
+            .addEventListener('click', () => toggleSensitive('profileIdNumber'));
+        document.getElementById('toggleBvn')
+            .addEventListener('click', () => toggleSensitive('settlementBvn'));
+
+
+        // ── LOAD USER DATA ───────────────────────────────────────────────────
+        async function loadUserData(user) {
+            currentUser = user;
+
+            document.getElementById('profileEmail').value = user.email || '';
+
+            try {
+                const { data } = await apiFetch('/settings/profile');
+
+                document.getElementById('profileFirstName').value = data.firstName || '';
+                document.getElementById('profileMiddleName').value = data.middleName || '';
+                document.getElementById('profileLastName').value = data.lastName || '';
+                document.getElementById('profilePhone').value = data.phone || '';
+                document.getElementById('profileDob').value = data.dateOfBirth || '';
+                document.getElementById('profileAddress').value = data.address || '';
+                document.getElementById('profileOccupation').value = data.occupation || '';
+                document.getElementById('profileNatureBusiness').value = data.natureBusiness || '';
+                document.getElementById('profileAnnualIncome').value = data.annualIncome || '';
+                setSensitiveValue('profileIdNumber', data.idNumber || '');
+                attachSensitiveInputListener('profileIdNumber');
+                document.getElementById('profileNokName').value = data.nokName || '';
+                document.getElementById('profileNokRelationship').value = data.nokRelationship || '';
+                document.getElementById('profileNokPhone').value = data.nokPhone || '';
+                document.getElementById('profileNokAddress').value = data.nokAddress || '';
+                if (data.gender) document.getElementById('profileGender').value = data.gender;
+                if (data.maritalStatus) document.getElementById('profileMaritalStatus').value = data.maritalStatus;
+                if (data.employmentStatus) document.getElementById('profileEmploymentStatus').value = data.employmentStatus;
+                if (data.idType) document.getElementById('profileIdType').value = data.idType;
+                if (data.nationality) document.getElementById('profileNationality').value = data.nationality;
+
+                if (data.photoURL) {
+                    document.getElementById('profilePhotoImg').src = data.photoURL;
+                    document.getElementById('profilePhotoImg').style.display = 'block';
+                    document.getElementById('profilePhotoIcon').style.display = 'none';
+                }
+
+                if (data.settlementBank) {
+                    document.getElementById('settlementBankName').value = data.settlementBank.bankName || '';
+                    document.getElementById('settlementAcctNumber').value = data.settlementBank.accountNumber || '';
+                    document.getElementById('settlementAcctName').value = data.settlementBank.accountName || '';
+                    setSensitiveValue('settlementBvn', data.settlementBank.bvn || '');
+                    attachSensitiveInputListener('settlementBvn');
+                }
+
+                const required = [data.firstName, data.lastName, data.middleName, data.phone,
+                data.dateOfBirth, data.gender, data.maritalStatus, data.address,
+                data.nationality, data.occupation, data.employmentStatus,
+                data.natureBusiness, data.annualIncome, data.idType, data.idNumber,
+                data.nokName, data.nokRelationship, data.nokPhone, data.nokAddress];
+                const isIncomplete = required.some(v => !v);
+                document.getElementById('profileCompletionBanner').style.display = isIncomplete ? 'flex' : 'none';
+
+                const prefs = data.preferences || {};
+                try {
+                    setToggle('toggleEmail', prefs.emailNotifications !== false);
+                    setToggle('toggleSms', prefs.smsNotifications !== false);
+                    setToggle('toggleTxn', prefs.transactionAlerts !== false);
+                    setToggle('toggleMarket', prefs.marketInsights === true);
+                    setToggle('toggleAutoRollover', prefs.autoRollover !== false);
+                    setToggle('toggle2fa', prefs.twoFactorEnabled === true);
+                    const freqSel = document.getElementById('prefStatementFreq');
+                    if (freqSel && prefs.statementFrequency) freqSel.value = prefs.statementFrequency;
+                    const curSel = document.getElementById('prefCurrency');
+                    if (curSel && prefs.currencyDisplay) curSel.value = prefs.currencyDisplay;
+                } catch (e) {
+                    console.warn('Some preference elements not found:', e);
+                }
+
+                const bankAccounts = data.settlementBank ? [data.settlementBank] : [];
+                renderBankAccounts(bankAccounts);
+
+            } catch (err) {
+                console.error('Error loading user data:', err);
+                showFeedback('profileFeedback', 'Error loading profile.', true);
+            }
+        }
+        // ── TOGGLE HELPERS ───────────────────────────────────────────────────
+        function setToggle(id, active) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('active', active);
+        }
+
+        async function handleToggle(prefKey, el) {
+            el.classList.toggle('active');
+            const newVal = el.classList.contains('active');
+            try {
+                await apiFetch('/settings/preferences', {
+                    method: 'PATCH',
+                    body: JSON.stringify({ [prefKey]: newVal })
+                });
+            } catch (err) {
+                console.error('Error saving preference:', err);
+                el.classList.toggle('active');
+            }
+        }
+
+        // ── PREFERENCES SELECTS ──────────────────────────────────────────────
+        async function savePreference(prefKey, value) {
+            try {
+                await apiFetch('/settings/preferences', {
+                    method: 'PATCH',
+                    body: JSON.stringify({ [prefKey]: value })
+                });
+            } catch (err) {
+                console.error('Error saving preference:', err);
+            }
+        }
+
+        // ── BANK ACCOUNTS ────────────────────────────────────────────────────
+        function renderBankAccounts(accounts) {
+            const container = document.getElementById('bankAccountsList');
+            const hasAccounts = accounts && accounts.length > 0;
+
+            const existingRows = hasAccounts ? accounts.map((acct, i) => `
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>${i === 0 ? 'Primary' : 'Secondary'} Bank Account</h4>
+                <p>${acct.bankName || 'Bank'} &ndash; ${acct.accountNumber || '—'} (${acct.accountName || '—'})</p>
+            </div>
+            <div class="setting-control">
+                <button class="edit-btn bank-modal-btn" data-mode="replace" data-label="${i === 0 ? 'Primary' : 'Secondary'} Account">Edit</button>
+            </div>
+        </div>`).join('') : `
+        <div class="setting-item">
+            <div class="setting-info"><h4>No bank accounts on file</h4><p>Add a payout account for withdrawals and maturity payouts</p></div>
+            <div class="setting-control">
+                <button class="edit-btn bank-modal-btn" data-mode="add" data-label="">Add Account</button>
+            </div>
+        </div>`;
+
+            const addRow = hasAccounts ? `
+        <div class="setting-item">
+            <div class="setting-info"><h4>Add Another Account</h4><p>Set up an additional withdrawal account</p></div>
+            <div class="setting-control">
+                <button class="edit-btn bank-modal-btn" data-mode="add" data-label="">Add Account</button>
+            </div>
+        </div>` : '';
+
+            container.innerHTML = existingRows + addRow;
+
+            // Wire buttons — done here since content is dynamic
+            container.querySelectorAll('.bank-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => openBankModal(btn.dataset.mode, btn.dataset.label));
+            });
+        }
+
+        // ── BANK MODAL ────────────────────────────────────────────────────────
+        function openBankModal(mode, label) {
+            document.getElementById('bankModalTitle').textContent = mode === 'replace' ? 'Update ' + label : 'Add Bank Account';
+            document.getElementById('bankInputType').value = mode;
+            document.getElementById('bankInputName').value = '';
+            document.getElementById('bankInputNumber').value = '';
+            document.getElementById('bankInputAcctName').value = '';
+            document.getElementById('bankModalContent').style.display = 'block';
+            document.getElementById('bankModalSuccess').classList.remove('show');
+
+            // Show existing account banner if replacing
+            const banner = document.getElementById('bankModalBanner');
+            banner.innerHTML = mode === 'replace'
+                ? `<div class="bi"><span class="bi-label">Updating</span><span class="bi-value">${label}</span></div><div class="bi"><span class="bi-label">Note</span><span class="bi-value">Admin will verify before activating</span></div>`
+                : '';
+
+            document.getElementById('bankModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBankModal() {
+            document.getElementById('bankModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('bankModalClose').addEventListener('click', closeBankModal);
+        document.getElementById('bankModalCancel').addEventListener('click', closeBankModal);
+        document.getElementById('bankModalDone').addEventListener('click', closeBankModal);
+        document.getElementById('bankModal').addEventListener('click', e => { if (e.target === document.getElementById('bankModal')) closeBankModal(); });
+
+        document.getElementById('bankModalSubmit').addEventListener('click', async () => {
+            const bankName = document.getElementById('bankInputName').value.trim();
+            const acctNumber = document.getElementById('bankInputNumber').value.trim();
+            const acctName = document.getElementById('bankInputAcctName').value.trim();
+            const reqType = document.getElementById('bankInputType').value;
+
+            if (!bankName || !acctNumber || !acctName) {
+                alert('Please fill in all fields.');
+                return;
+            }
+            if (!/^\d{10}$/.test(acctNumber)) {
+                alert('Account number must be exactly 10 digits.');
+                return;
+            }
+
+            const btn = document.getElementById('bankModalSubmit');
+            btn.textContent = 'Submitting...';
+            btn.disabled = true;
+
+            try {
+                await apiFetch('/settings/requests/bank-change', {
+                    method: 'POST',
+                    body: JSON.stringify({ requestType: reqType, bankName, accountNumber: acctNumber, accountName: acctName })
+                });
+                document.getElementById('bankModalContent').style.display = 'none';
+                document.getElementById('bankModalSuccess').classList.add('show');
+            } catch (err) {
+                console.error('Error submitting bank request:', err);
+                alert('Error submitting request. Please try again.');
+            } finally {
+                btn.textContent = 'Submit Request';
+                btn.disabled = false;
+            }
+        });
+
+        // ── PHOTO PREVIEW ON FILE SELECT ─────────────────────────────────────
+        document.getElementById('profilePhotoInput').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('profilePhotoImg').src = e.target.result;
+                document.getElementById('profilePhotoImg').style.display = 'block';
+                document.getElementById('profilePhotoIcon').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ── SAVE PROFILE ─────────────────────────────────────────────────────
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('profileSaveBtn');
+            btn.textContent = 'Saving...';
+            btn.disabled = true;
+
+            try {
+                // Validate required fields
+                const requiredFields = [
+                    ['profileFirstName', 'First Name'],
+                    ['profileMiddleName', 'Middle Name'],
+                    ['profileLastName', 'Surname'],
+                    ['profileGender', 'Gender'],
+                    ['profileDob', 'Date of Birth'],
+                    ['profileMaritalStatus', 'Marital Status'],
+                    ['profilePhone', 'Phone Number'],
+                    ['profileAddress', 'Residential Address'],
+                    ['profileNationality', 'Nationality'],
+                    ['profileOccupation', 'Occupation'],
+                    ['profileEmploymentStatus', 'Employment Status'],
+                    ['profileNatureBusiness', 'Nature of Business'],
+                    ['profileAnnualIncome', 'Annual Income'],
+                    ['profileIdType', 'Means of Identification'],
+                    ['profileIdNumber', 'ID Number'],
+                    ['profileNokName', 'Next of Kin Name'],
+                    ['profileNokRelationship', 'Relationship'],
+                    ['profileNokPhone', 'Next of Kin Phone'],
+                    ['profileNokAddress', 'Next of Kin Address'],
+                ];
+                for (const [id, label] of requiredFields) {
+                    if (!document.getElementById(id).value.trim()) {
+                        showFeedback('profileFeedback', `${label} is required.`, true);
+                        btn.textContent = 'Save Changes'; btn.disabled = false;
+                        return;
+                    }
+                }
+
+                // Handle photo upload
+                let photoURL = null;
+                const photoFile = document.getElementById('profilePhotoInput').files[0];
+                if (photoFile) {
+                    const { data: uploadData } = await apiFetch('/settings/photo-url', {
+                        method: 'POST',
+                        body: JSON.stringify({ fileName: photoFile.name, fileType: photoFile.type })
+                    });
+                    await fetch(uploadData.signedUrl, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': photoFile.type },
+                        body: photoFile
+                    });
+                    photoURL = uploadData.fileUrl;
+                }
+
+                const updateData = {
+                    firstName: document.getElementById('profileFirstName').value.trim(),
+                    middleName: document.getElementById('profileMiddleName').value.trim(),
+                    lastName: document.getElementById('profileLastName').value.trim(),
+                    gender: document.getElementById('profileGender').value,
+                    dateOfBirth: document.getElementById('profileDob').value,
+                    maritalStatus: document.getElementById('profileMaritalStatus').value,
+                    phone: document.getElementById('profilePhone').value.trim(),
+                    address: document.getElementById('profileAddress').value.trim(),
+                    nationality: document.getElementById('profileNationality').value,
+                    occupation: document.getElementById('profileOccupation').value.trim(),
+                    employmentStatus: document.getElementById('profileEmploymentStatus').value,
+                    natureBusiness: document.getElementById('profileNatureBusiness').value.trim(),
+                    annualIncome: Number(document.getElementById('profileAnnualIncome').value) || 0,
+                    idType: document.getElementById('profileIdType').value,
+                    idNumber: (sensitiveFields.profileIdNumber.real || document.getElementById('profileIdNumber').value).trim(),
+                    nokName: document.getElementById('profileNokName').value.trim(),
+                    nokRelationship: document.getElementById('profileNokRelationship').value.trim(),
+                    nokPhone: document.getElementById('profileNokPhone').value.trim(),
+                    nokAddress: document.getElementById('profileNokAddress').value.trim(),
+                    profileComplete: true
+                };
+
+                if (photoURL) updateData.photoURL = photoURL;
+
+                await apiFetch('/settings/profile', {
+                    method: 'PATCH',
+                    body: JSON.stringify(updateData)
+                });
+                document.getElementById('profileCompletionBanner').style.display = 'none';
+
+                // Update photo display
+                if (photoURL) {
+                    document.getElementById('profilePhotoImg').src = photoURL;
+                    document.getElementById('profilePhotoImg').style.display = 'block';
+                    document.getElementById('profilePhotoIcon').style.display = 'none';
+                }
+
+                showFeedback('profileFeedback', '✓ Profile saved successfully');
+            } catch (err) {
+                console.error('Error saving profile:', err);
+                showFeedback('profileFeedback', 'Error saving profile. Please try again.', true);
+            } finally {
+                btn.textContent = 'Save Changes';
+                btn.disabled = false;
+            }
+        });
+        // ── BANKING SETTLEMENT ───────────────────────────────────────────────
+        document.getElementById('bankSettlementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('bankSettlementSaveBtn');
+            const bankName = document.getElementById('settlementBankName').value.trim();
+            const acctNumber = document.getElementById('settlementAcctNumber').value.trim();
+            const acctName = document.getElementById('settlementAcctName').value.trim();
+            const bvn = (sensitiveFields.settlementBvn.real || document.getElementById('settlementBvn').value).trim();
+
+            if (!bankName || !acctNumber || !acctName || !bvn) {
+                showFeedback('bankSettlementFeedback', 'All fields are required.', true); return;
+            }
+            if (!/^\d{10}$/.test(acctNumber)) {
+                showFeedback('bankSettlementFeedback', 'Account number must be 10 digits.', true); return;
+            }
+            if (!/^\d{11}$/.test(bvn)) {
+                showFeedback('bankSettlementFeedback', 'BVN must be 11 digits.', true); return;
+            }
+
+            btn.textContent = 'Saving...'; btn.disabled = true;
+            try {
+                await apiFetch('/settings/bank', {
+                    method: 'PATCH',
+                    body: JSON.stringify({ bankName, accountNumber: acctNumber, accountName: acctName, bvn })
+                });
+                showFeedback('bankSettlementFeedback', '✓ Banking details saved');
+            } catch (err) {
+                showFeedback('bankSettlementFeedback', 'Error saving. Please try again.', true);
+            } finally {
+                btn.textContent = 'Save Banking Details'; btn.disabled = false;
+            }
+        });
+        // Reset password removed - button no longer exists
+
+
+        // ── DANGER ACTIONS ────────────────────────────────────────────────────
+        const DANGER_CONFIG = {
+            close_all_investments: {
+                title: 'Close All Investments',
+                subtitle: 'This will submit a request to liquidate all your active investment positions. Admin will process each one and contact you with the final payout breakdown.',
+                warning: '&#9888;&#65039; Early liquidation penalties (10% of interest) apply to any investments that have not yet matured.',
+                confirmWord: 'CLOSE',
+                btnLabel: 'Submit Request',
+                successTitle: 'Request Received',
+                successMsg: 'Your request to close all investments has been submitted. Our team will process this within 3\u20135 business days and contact you.'
+            },
+            deactivate_account: {
+                title: 'Deactivate Account',
+                subtitle: 'Your account will be temporarily disabled. You will not be able to log in until reactivation is approved by our team.',
+                warning: '&#8505;&#65039; Your investments will continue to accrue interest while your account is deactivated. You can request reactivation at any time by contacting support.',
+                confirmWord: 'DEACTIVATE',
+                btnLabel: 'Submit Request',
+                successTitle: 'Request Submitted',
+                successMsg: 'Your deactivation request has been received. Our team will process it within 1\u20132 business days.'
+            },
+            delete_account: {
+                title: 'Delete Account',
+                subtitle: 'This is permanent and cannot be undone. All your account data will be deleted. Any active investments must be closed before deletion can proceed.',
+                warning: '&#128683; This action is irreversible. You will permanently lose access to all account history, statements, and investment records.',
+                confirmWord: 'DELETE',
+                btnLabel: 'Request Deletion',
+                successTitle: 'Request Submitted',
+                successMsg: 'Your account deletion request has been received. Our team will contact you within 3\u20135 business days to complete the process.'
+            }
+        };
+
+        let currentDangerType = null;
+
+        function openDangerModal(type) {
+            const cfg = DANGER_CONFIG[type];
+            if (!cfg) return;
+            currentDangerType = type;
+
+            document.getElementById('dangerModalTitle').textContent = cfg.title;
+            document.getElementById('dangerModalSubtitle').textContent = cfg.subtitle;
+            document.getElementById('dangerModalWarning').innerHTML = cfg.warning;
+            document.getElementById('dangerConfirmWord').textContent = cfg.confirmWord;
+            document.getElementById('dangerConfirmInput').value = '';
+            document.getElementById('dangerConfirmInput').placeholder = 'Type ' + cfg.confirmWord + ' here';
+            document.getElementById('dangerModalSubmit').textContent = cfg.btnLabel;
+            document.getElementById('dangerReason').value = '';
+            document.getElementById('dangerSuccessTitle').textContent = cfg.successTitle;
+            document.getElementById('dangerSuccessMsg').textContent = cfg.successMsg;
+            document.getElementById('dangerModalContent').style.display = 'block';
+            document.getElementById('dangerModalSuccess').classList.remove('show');
+
+            document.getElementById('dangerModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDangerModal() {
+            document.getElementById('dangerModal').classList.remove('open');
+            document.body.style.overflow = '';
+            currentDangerType = null;
+        }
+
+        document.getElementById('dangerModalClose').addEventListener('click', closeDangerModal);
+        document.getElementById('dangerModalCancel').addEventListener('click', closeDangerModal);
+        document.getElementById('dangerModalDone').addEventListener('click', closeDangerModal);
+        document.getElementById('dangerModal').addEventListener('click', e => { if (e.target === document.getElementById('dangerModal')) closeDangerModal(); });
+
+        document.getElementById('dangerModalSubmit').addEventListener('click', async () => {
+            const cfg = DANGER_CONFIG[currentDangerType];
+            const typed = document.getElementById('dangerConfirmInput').value.trim().toUpperCase();
+            const reason = document.getElementById('dangerReason').value.trim();
+
+            if (typed !== cfg.confirmWord) {
+                document.getElementById('dangerConfirmInput').style.borderColor = '#dc2626';
+                setTimeout(() => document.getElementById('dangerConfirmInput').style.borderColor = '', 1500);
+                return;
+            }
+
+            const btn = document.getElementById('dangerModalSubmit');
+            btn.textContent = 'Submitting...';
+            btn.disabled = true;
+
+            try {
+                await apiFetch('/settings/requests/danger', {
+                    method: 'POST',
+                    body: JSON.stringify({ type: currentDangerType, reason: reason || null })
+                });
+                document.getElementById('dangerModalContent').style.display = 'none';
+                document.getElementById('dangerModalSuccess').classList.add('show');
+            } catch (err) {
+                console.error('Error submitting request:', err);
+                alert('Error submitting request. Please try again.');
+            } finally {
+                btn.textContent = cfg.btnLabel;
+                btn.disabled = false;
+            }
+        });
+
+        // ── WIRE TOGGLE & SELECT EVENTS ──────────────────────────────────────
+        function wireEvents() {
+            // Toggles
+            document.querySelectorAll('.toggle-switch[data-pref]').forEach(el => {
+                el.addEventListener('click', () => handleToggle(el.dataset.pref, el));
+            });
+            // Preference selects
+            document.querySelectorAll('select[data-pref]').forEach(el => {
+                el.addEventListener('change', () => savePreference(el.dataset.pref, el.value));
+            });
+            // Danger zone buttons
+            document.getElementById('btnCloseInvestments').addEventListener('click', () => openDangerModal('close_all_investments'));
+            document.getElementById('btnDeactivate').addEventListener('click', () => openDangerModal('deactivate_account'));
+            document.getElementById('btnDeleteAccount').addEventListener('click', () => openDangerModal('delete_account'));
+        }
+
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── AUTH ─────────────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            try {
+                const { data } = await apiFetch('/settings/profile');
+                if (data.role === 'deleted' || data.isActive === false) {
+                    await signOut(auth); window.location.href = 'index.html'; return;
+                }
+            } catch {
+                await signOut(auth); window.location.href = 'index.html'; return;
+            }
+            await loadUserData(user);
+            wireEvents();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (err) { alert('Error logging out.'); }
+        });
+    </script>
+
+</body>
+
+</html>

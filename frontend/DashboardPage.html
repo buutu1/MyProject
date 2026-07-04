@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STIAM Portfolio Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Mobile pill -->
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>
+            Menu
+        </button>
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- ══ MAIN CONTENT ══ -->
+        <main class="main-content" id="mainContent">
+            <header class="header">
+                <div class="welcome-section">
+                    <h2 id="welcomeName">Welcome back! 👋</h2>
+                    <p id="welcomeSubtitle">Here's what's happening with your investments today</p>
+                </div>
+                <div class="header-actions">
+                    <div class="notif-wrapper" id="notifWrapper">
+                        <button class="notification-btn" id="notifBtn" aria-label="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" width="20" height="20">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+                            </svg>
+                            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown">
+                            <div class="notif-dropdown-header">
+                                <span class="notif-dropdown-title">Notifications</span>
+                                <button class="notif-mark-all" id="notifMarkAll">Mark all read</button>
+                            </div>
+                            <div class="notif-list" id="notifList">
+                                <div class="notif-empty">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="profile-btn tooltip" data-tooltip="Profile">👤</button>
+                </div>
+            </header>
+
+            <section class="portfolio-overview">
+                <div class="stat-card">
+
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Portfolio Value</div>
+                        </div>
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-value">—</div>
+                    <span class="stat-change positive">↑ +12.5% This month</span>
+
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Returns</div>
+                        </div>
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-value">—</div>
+                    <span class="stat-change positive">↑ Calculating...</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Active Investments</div>
+                        </div>
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-value">—</div>
+
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Average Return Rate</div>
+                        </div>
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-value">—</div>
+
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Portfolio Performance</h3>
+                        <div class="time-filters">
+                            <button class="time-btn">1M</button>
+                            <button class="time-btn active">3M</button>
+                            <button class="time-btn">6M</button>
+                            <button class="time-btn">1Y</button>
+                            <button class="time-btn">ALL</button>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="products-card">
+                    <div class="products-header">
+                        <h3 class="products-title">Active Products</h3>
+                        <a href="PortfolioPage.html" class="view-all-btn">View All →</a>
+                    </div>
+                </div>
+            </div>
+
+            <section class="transactions-section">
+                <div class="section-header">
+                    <h3 class="section-title">Recent Transactions</h3>
+                </div>
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th class="hide-sm">Date</th>
+                            <th class="hide-sm">Product</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp }
+            from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut }
+            from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch }
+            from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('dashboard');
+        renderMobileNav('dashboard');
+        import { renderMobileNav } from './mobile-nav.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // ── SIDEBAR ────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar');
+        const toggle = document.getElementById('sidebarToggle');
+        const mainContent = document.getElementById('mainContent');
+        const overlay = document.getElementById('sidebarOverlay');
+        const pill = document.getElementById('mobilePill');
+
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false;
+        let mobileOpen = false;
+
+        function applyDesktopState() {
+            sidebar.classList.toggle('collapsed', desktopCollapsed);
+            mainContent.classList.toggle('expanded', desktopCollapsed);
+        }
+        function applyMobileState() {
+            sidebar.classList.toggle('mobile-open', mobileOpen);
+            overlay.classList.toggle('visible', mobileOpen);
+            pill.style.display = mobileOpen ? 'none' : 'flex';
+        }
+
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) {
+                sidebar.classList.remove('mobile-open');
+                overlay.classList.remove('visible');
+                applyDesktopState();
+            } else {
+                sidebar.classList.remove('collapsed');
+                mainContent.classList.remove('expanded');
+                applyMobileState();
+            }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        // ── HELPERS ────────────────────────────────────────────────
+        function formatCurrency(amount, currency) {
+            const symbol = currency === 'USD' ? '$' : '₦';
+            return symbol + Number(amount).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatDate(timestamp) {
+            if (!timestamp) return 'N/A';
+            const d = new Date(timestamp);
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function calculateInterest(principal, rate, startDate, maturityDate) {
+            if (!startDate) return 0;
+            const start = startDate?.toDate ? startDate.toDate() : new Date(startDate.seconds * 1000);
+            const maturity = maturityDate ? (maturityDate?.toDate ? maturityDate.toDate() : new Date(maturityDate.seconds * 1000)) : null;
+            const today = new Date();
+            const endDate = (maturity && today > maturity) ? maturity : today;
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const days = Math.max(0, Math.floor((endDate - start) / msPerDay));
+            return parseFloat(((Number(principal) * Number(rate)) / 100 / 365 * days).toFixed(2));
+        }
+
+        function calculateInterestToDate(principal, rate, startDate, maturityDate, targetDate) {
+            if (!startDate) return 0;
+            const start = startDate?.toDate ? startDate.toDate() : new Date(startDate.seconds * 1000);
+            const maturity = maturityDate ? (maturityDate?.toDate ? maturityDate.toDate() : new Date(maturityDate.seconds * 1000)) : null;
+            const endDate = (maturity && targetDate > maturity) ? maturity : targetDate;
+            if (endDate <= start) return 0;
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const days = Math.max(0, Math.floor((endDate - start) / msPerDay));
+            return parseFloat(((Number(principal) * Number(rate)) / 100 / 365 * days).toFixed(2));
+        }
+
+        function calculateInterestBetween(principal, rate, startDate, maturityDate, fromDate, toDate) {
+            if (!startDate) return 0;
+            const start = startDate?.toDate ? startDate.toDate() : new Date(startDate.seconds * 1000);
+            const maturity = maturityDate ? (maturityDate?.toDate ? maturityDate.toDate() : new Date(maturityDate.seconds * 1000)) : null;
+            const effectiveStart = start > fromDate ? start : fromDate;
+            let effectiveEnd = toDate;
+            if (maturity && maturity < toDate) effectiveEnd = maturity;
+            if (effectiveEnd <= effectiveStart) return 0;
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const days = Math.max(0, Math.floor((effectiveEnd - effectiveStart) / msPerDay));
+            return parseFloat(((Number(principal) * Number(rate)) / 100 / 365 * days).toFixed(2));
+        }
+
+        function isMatureNow(maturityDate) {
+            if (!maturityDate) return false;
+            return new Date() >= new Date(maturityDate);
+        }
+
+        function generateReference() {
+            const year = new Date().getFullYear();
+            const random = Math.floor(Math.random() * 9000) + 1000;
+            return `TXN-${year}-${random}`;
+        }
+
+        // ── CHART ──────────────────────────────────────────────────
+        let portfolioChart = null;
+        let currentInvestments = [];
+        const periodDays = { '1M': 30, '3M': 90, '6M': 180, '1Y': 365, 'ALL': 730 };
+
+        function buildChartFromTransactions(transactions, activeInvestments, daysBack, exchangeRate) {
+            const today = new Date();
+            today.setHours(23, 59, 59, 0);
+
+            let stepDays;
+            if (daysBack <= 30) stepDays = 1;
+            else if (daysBack <= 90) stepDays = 3;
+            else if (daysBack <= 180) stepDays = 7;
+            else stepDays = 14;
+
+            // Build a lookup: investmentId → date it was closed (liquidated/withdrawn/rolled)
+            // We use this to stop counting a closed investment after its close date
+            const closedAt = {};
+            transactions.forEach(t => {
+                if (['liquidation', 'withdrawal', 'rollover'].includes(t.type) && t.investmentId) {
+                    closedAt[t.investmentId] = new Date(t.createdAt);
+                }
+            });
+
+            const labels = [];
+            const values = [];
+
+            for (let i = daysBack; i >= 0; i -= stepDays) {
+                const pointDate = new Date(today);
+                pointDate.setDate(today.getDate() - i);
+                pointDate.setHours(23, 59, 59, 0);
+
+                let total = 0;
+
+                activeInvestments.forEach(inv => {
+                    if (!inv.startDate) return;
+                    const start = new Date(inv.startDate);
+
+                    // Investment hadn't started yet at this point in time
+                    if (pointDate < start) return;
+
+                    // If this investment was closed before this point date, skip it
+                    const closeDate = closedAt[inv.id];
+                    if (closeDate && pointDate > closeDate) return;
+
+                    const principal = Number(inv.principal || 0);
+                    const rate = Number(inv.interestRate || 0);
+                    const toNgn = inv.currency === 'USD' ? exchangeRate : 1;
+
+                    const interest = calculateInterestToDate(
+                        principal, rate,
+                        inv.startDate, inv.maturityDate,
+                        pointDate
+                    );
+
+                    total += (principal + interest) * toNgn;
+                });
+
+                labels.push(pointDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+                values.push(Math.round(total));
+            }
+
+            // Force the last point to exactly match the stat card value
+            // so the chart and the number are always in sync
+            if (values.length > 0 && window._portfolioValue) {
+                values[values.length - 1] = Math.round(window._portfolioValue);
+            }
+
+            return { labels, values };
+        }
+
+        function renderChartFromData(labels, values) {
+            const ctx = document.getElementById("portfolioChart").getContext("2d");
+            const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+            gradient.addColorStop(0, "rgba(3, 54, 105, 0.15)");
+            gradient.addColorStop(1, "rgba(3, 54, 105, 0)");
+
+            if (portfolioChart) portfolioChart.destroy();
+
+            portfolioChart = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "Portfolio Value",
+                        data: values,
+                        borderColor: "#033669",
+                        borderWidth: 2.5,
+                        backgroundColor: gradient,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5,
+                        pointHoverBackgroundColor: "#f68634",
+                        pointHoverBorderColor: "#ffffff",
+                        pointHoverBorderWidth: 2,
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: "index", intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: "#033669",
+                            titleColor: "rgba(255,255,255,0.7)",
+                            bodyColor: "#ffffff",
+                            bodyFont: { weight: "700", size: 14 },
+                            padding: 12,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: (ctx) => "₦" + ctx.parsed.y.toLocaleString("en-US", {
+                                    minimumFractionDigits: 2, maximumFractionDigits: 2,
+                                }),
+                            },
+                        },
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: { color: "#6b7a90", font: { size: 11 }, maxRotation: 0 },
+                        },
+                        y: {
+                            grid: { color: "rgba(3, 54, 105, 0.06)" },
+                            border: { display: false },
+                            beginAtZero: false,
+                            ticks: {
+                                color: "#6b7a90",
+                                font: { size: 11 },
+                                callback: (val) => "₦" + Number(val).toLocaleString("en-US", {
+                                    minimumFractionDigits: 0, maximumFractionDigits: 0,
+                                }),
+                            },
+                        },
+                    },
+                },
+            });
+        }
+
+        // ── TIME FILTER BUTTONS ────────────────────────────────────
+        document.querySelectorAll('.time-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const days = periodDays[btn.textContent.trim()] || 90;
+                const { labels, values } = buildChartFromTransactions(
+                    window.allTransactions || [],
+                    currentInvestments,
+                    days,
+                    window.usdToNgn || 1600
+                );
+                renderChartFromData(labels, values);
+            });
+        });
+        // ── MAIN FUNCTION ──────────────────────────────────────────
+        async function loadDashboardData(user) {
+            // Show placeholders immediately so page does not look broken
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(el => el.textContent = '...');
+
+            const tbody = document.querySelector('.transactions-table tbody');
+            if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary);">Loading transactions...</td></tr>';
+
+            const productsCard = document.querySelector('.products-card');
+            if (productsCard) {
+                const header = productsCard.querySelector('.products-header');
+                productsCard.innerHTML = '';
+                if (header) productsCard.appendChild(header);
+                productsCard.innerHTML += '<p style="color:var(--text-secondary);padding:1rem;text-align:center;">Loading...</p>';
+            }
+
+            try {
+                const [dashRes, txnRes] = await Promise.all([
+                    apiFetch("/dashboard"),
+                    apiFetch("/transactions"),
+                ]);
+                const data = dashRes.data;
+                // Store transactions globally for chart rebuilding on period change
+                window.allTransactions = txnRes.data.transactions || [];
+
+                // ── User greeting ─────────────────────────────────────────────────────
+                const firstName = data.user.firstName || user.email.split("@")[0];
+                const welcomeEl = document.getElementById("welcomeName");
+                if (welcomeEl) welcomeEl.textContent = `Welcome back, ${firstName}! 👋`;
+
+                const subtitleEl = document.getElementById("welcomeSubtitle");
+                if (subtitleEl) subtitleEl.textContent = "Here's what's happening with your investments today";
+
+                // ── Stat cards ────────────────────────────────────────────────────────
+                const { stats } = data;
+                const statValues = document.querySelectorAll(".stat-value");
+                const statChanges = document.querySelectorAll(".stat-change");
+
+                if (statValues[0]) statValues[0].textContent = formatCurrency(stats.totalPortfolioValue, "NGN");
+                if (statChanges[0]) {
+                    const sign = stats.portfolioChangePct >= 0 ? "↑" : "↓";
+                    const cls = stats.portfolioChangePct >= 0 ? "positive" : "negative";
+                    statChanges[0].className = `stat-change ${cls}`;
+                    statChanges[0].textContent = `${sign} ${Math.abs(stats.portfolioChangePct)}% This month`;
+                }
+
+                if (statValues[1]) statValues[1].textContent = formatCurrency(stats.totalReturns, "NGN");
+                if (statChanges[1]) {
+                    statChanges[1].className = "stat-change positive";
+                    const daysLabel = stats.avgDaysActive > 0 ? ` in ${stats.avgDaysActive} days` : "";
+                    statChanges[1].textContent = `↑ ${formatCurrency(stats.totalInterestEarned, "NGN")}${daysLabel}`;
+                }
+
+                if (statValues[2]) statValues[2].textContent = stats.activeCount;
+                if (statChanges[2]) {
+                    statChanges[2].className = "stat-change positive";
+                    statChanges[2].textContent = stats.newThisMonth > 0
+                        ? `↑ +${stats.newThisMonth} New this month`
+                        : "No new investments this month";
+                }
+
+                if (statValues[3]) statValues[3].textContent = stats.avgRate + "%";
+                if (statChanges[3]) {
+                    statChanges[3].className = "stat-change positive";
+                    statChanges[3].textContent = `↑ ${formatCurrency(stats.totalReturnsThisMonth, "NGN")} this month`;
+                }
+
+                // ── Chart ─────────────────────────────────────────────────────────────
+                // Store the live exchange rate so the frontend chart builder uses it
+                window.usdToNgn = data.stats.usdToNgn;
+
+                window.usdToNgn = data.stats.usdToNgn;
+                window._portfolioValue = data.stats.totalPortfolioValue;
+
+                // Use the full investment list (not the 3-item slice) for accurate charting
+                currentInvestments = data.chartInvestments || data.activeInvestments;
+                const { labels, values } = buildChartFromTransactions(
+                    window.allTransactions,
+                    currentInvestments,
+                    30,
+                    window.usdToNgn || 1600
+                );
+                renderChartFromData(labels, values);
+
+                // ── Active Products panel ─────────────────────────────────────────────
+                const productsCard = document.querySelector(".products-card");
+                if (productsCard) {
+                    const productsHeader = productsCard.querySelector(".products-header");
+                    productsCard.innerHTML = "";
+                    if (productsHeader) productsCard.appendChild(productsHeader);
+
+                    if (data.activeInvestments.length === 0) {
+                        productsCard.innerHTML += `<p style="color:var(--text-secondary);padding:1rem;text-align:center;">No investments yet</p>`;
+                    } else {
+                        data.activeInvestments.forEach((inv) => {
+                            const card = document.createElement("div");
+                            card.className = "product-item";
+                            card.innerHTML = `
+            <div class="product-info">
+              <h4 class="product-name">${inv.productLabel}</h4>
+              <span class="product-status ${inv.status === "matured" ? "matured" : "active"}">
+                ${inv.status === "matured" ? "Matured" : "Active"}
+              </span>
+            </div>
+            <div class="product-details">
+              <span>Rate: ${inv.interestRate}% p.a.</span>
+              <span class="product-amount">${formatCurrency(inv.principal, inv.currency)}</span>
+            </div>`;
+                            productsCard.appendChild(card);
+                        });
+                    }
+                }
+
+                // ── Recent transactions ───────────────────────────────────────────────
+                const tbody = document.querySelector(".transactions-table tbody");
+                if (tbody) {
+                    if (data.recentTransactions.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary);">No transactions yet</td></tr>`;
+                    } else {
+                        const typeLabels = {
+                            initial_deposit: "Principal Deposit",
+                            rollover_payout: "Rollover Payout",
+                            top_up: "Top Up",
+                            topup: "Top Up",
+                            interest_accrual: "Interest Payment",
+                            rollover: "Investment Rollover",
+                            liquidation: "Liquidation",
+                            withdrawal: "Withdrawal",
+                            penalty_deduction: "Penalty Deduction",
+                            withholding_tax: "Withholding Tax (WHT)",
+                            interest_earned: "Interest Earned",
+                        };
+
+                        tbody.innerHTML = "";
+                        data.recentTransactions.forEach((txn) => {
+                            const label = typeLabels[txn.type] || txn.type;
+                            const dir = txn.direction;
+                            const amountClass = dir === "in" ? "positive" : dir === "out" ? "negative" : "neutral";
+                            const sign = dir === "in" ? "+" : dir === "out" ? "−" : "";
+                            const sym = txn.currency === "USD" ? "$" : "₦";
+                            const amtStr = sign + sym + Number(txn.amount || 0).toLocaleString("en-US", {
+                                minimumFractionDigits: 2, maximumFractionDigits: 2,
+                            });
+                            const date = txn.createdAt ? new Date(txn.createdAt).toLocaleDateString("en-GB", {
+                                day: "numeric", month: "short", year: "numeric",
+                            }) : "—";
+
+                            tbody.innerHTML += `
+            <tr>
+              <td>
+                <div class="transaction-type">
+                  <div class="transaction-info">
+                    <h4>${label}</h4>
+                    <p>${txn.description || ""}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="hide-sm">${date}</td>
+              <td class="hide-sm">${txn.reference || "—"}</td>
+              <td><span class="status-badge status-completed">Completed</span></td>
+              <td class="transaction-amount ${amountClass}">${amtStr}</td>
+            </tr>`;
+                        });
+                    }
+                }
+
+                // ── Load notifications separately ─────────────────────────────────────
+                await loadNotifications();
+
+            } catch (err) {
+                console.error("Dashboard load error:", err);
+            }
+        }
+
+        // ── AUTH ───────────────────────────────────────────────────
+        onAuthStateChanged(auth, async user => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            currentUserId = user.uid;
+            await loadDashboardData(user);
+        });
+
+        // ── LOGOUT ─────────────────────────────────────────────────
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (error) { alert('Error logging out. Please try again.'); }
+        });
+
+        // ── QUICK ACTIONS ──────────────────────────────────────────
+        function showQuickActions() { alert('Quick Actions - coming soon'); }
+        window.showQuickActions = showQuickActions;
+
+        // ── NOTIFICATIONS ──────────────────────────────────────────
+        let notifData = [];
+        let currentUserId = null;
+
+        function timeAgo(date) {
+            if (!date) return '';
+            const diff = Math.floor((Date.now() - date.getTime()) / 1000);
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+            if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+            if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
+            return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        }
+        function getDirection(t) {
+            // Use saved direction if available (new transactions)
+            if (t.direction) return t.direction;
+            // Fallback for old transactions based on type
+            if (['initial_deposit', 'top_up', 'topup', 'top_up_payment_confirmed', 'new_investment'].includes(t.type)) return 'in';
+            if (['withdrawal', 'liquidation', 'interest_payment', 'interest', 'rollover_payout', 'withholding_tax'].includes(t.type)) return 'out';
+            if (t.type === 'rollover') return 'neutral';
+            return 'out'; // default unknown types to out
+        }
+
+        async function loadNotifications() {
+            try {
+                const { data } = await apiFetch("/notifications");
+                notifData = data.notifications;
+                renderNotifications(data.notifications);
+            } catch (err) {
+                console.error("Notifications error:", err);
+                renderNotifications([]);
+            }
+        }
+
+        function notifIcon(type) {
+            const icons = {
+                investment: '📈', maturity: '🔔', rate: '📊',
+                system: '⚙️', info: 'ℹ️', payout: '💸',
+                rollover: '🔄', approval: '✅', topup: '💰'
+            };
+            return icons[type] || '🔔';
+        }
+
+        function renderNotifications(notifications) {
+            const list = document.getElementById('notifList');
+            const badge = document.getElementById('notifBadge');
+            const unreadCount = notifications.filter(n => !n.isRead).length;
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+            if (notifications.length === 0) {
+                list.innerHTML = '<div class="notif-empty">You have no notifications yet.</div>';
+                return;
+            }
+            list.innerHTML = notifications.map(n => {
+                const ts = n.createdAt ? new Date(n.createdAt) : null;
+                const icon = notifIcon(n.type);
+                return `<div class="notif-item ${!n.isRead ? 'unread' : ''}" data-id="${n.id}" style="cursor:pointer;">
+            <div class="notif-dot ${n.isRead ? 'read' : ''}"></div>
+            <div class="notif-body">
+                <div class="notif-title">${icon} ${n.title || 'Notification'}</div>
+                <div class="notif-message">${n.message || ''}</div>
+                <div class="notif-time">${ts ? timeAgo(ts) : ''}</div>
+            </div>
+        </div>`;
+            }).join('');
+
+            list.querySelectorAll('.notif-item').forEach(el => {
+                el.addEventListener('click', async () => {
+                    const notif = notifData.find(n => n.id === el.dataset.id);
+                    if (notif && !notif.isRead) {
+                        try {
+                            await apiFetch(`/notifications/${el.dataset.id}/read`, { method: 'PATCH' });
+                            notif.isRead = true;
+                        } catch (e) {
+                            console.warn('Mark read failed', e);
+                        }
+                    }
+                    el.classList.remove('unread');
+                    const dot = el.querySelector('.notif-dot');
+                    if (dot) dot.classList.add('read');
+                    const stillUnread = notifData.filter(n => !n.isRead).length;
+                    badge.textContent = stillUnread > 9 ? '9+' : String(stillUnread);
+                    if (stillUnread === 0) badge.style.display = 'none';
+                    else badge.style.display = 'flex';
+
+                    // ── OPEN DETAIL DIALOG ──────────────────────────────────
+                    if (notif) {
+                        const ts = notif.createdAt ? new Date(notif.createdAt) : null;
+                        document.getElementById('notifDialogIcon').textContent = notifIcon(notif.type);
+                        document.getElementById('notifDialogTitle').textContent = notif.title || 'Notification';
+                        document.getElementById('notifDialogMessage').textContent = notif.message || '';
+                        document.getElementById('notifDialogTime').textContent = ts ? timeAgo(ts) : '';
+                        document.getElementById('notifDropdown').classList.remove('open');
+                        document.getElementById('notifDialog').classList.add('open');
+                    }
+                    // 
+                });
+            });
+        }
+
+        document.getElementById("notifMarkAll").addEventListener("click", async () => {
+            try {
+                await apiFetch("/notifications/read-all", { method: "PATCH" });
+                document.querySelectorAll(".notif-item.unread").forEach((el) => {
+                    el.classList.remove("unread");
+                    const dot = el.querySelector(".notif-dot");
+                    if (dot) dot.classList.add("read");
+                });
+                document.getElementById("notifBadge").style.display = "none";
+                notifData.forEach((n) => (n.isRead = true));
+            } catch (err) {
+                console.error("Mark all read error:", err);
+            }
+        });
+
+        document.getElementById('notifBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('notifDropdown').classList.toggle('open');
+        });
+
+        const mobileNotifBtn = document.getElementById('notifBtn2');
+        if (mobileNotifBtn) {
+            mobileNotifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('notifDropdown').classList.toggle('open');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('notifWrapper');
+            const mobileBtn = document.getElementById('notifBtn2');
+            if (!wrapper.contains(e.target) && (!mobileBtn || !mobileBtn.contains(e.target))) {
+                document.getElementById('notifDropdown').classList.remove('open');
+            }
+        });
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+        // Close dialog on X button
+        document.getElementById('notifDialogClose').addEventListener('click', () => {
+            document.getElementById('notifDialog').classList.remove('open');
+        });
+
+        // Close dialog on backdrop click
+        document.getElementById('notifDialog').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('notifDialog')) {
+                document.getElementById('notifDialog').classList.remove('open');
+            }
+        });
+    </script>
+
+    <!-- Notification Detail Dialog -->
+    <div id="notifDialog"
+        style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.45); align-items:center; justify-content:center;">
+        <div
+            style="background:#fff; border-radius:16px; padding:32px 28px; max-width:420px; width:90%; box-shadow:0 8px 40px rgba(0,0,0,0.18); position:relative;">
+            <button id="notifDialogClose"
+                style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
+            <div id="notifDialogIcon" style="font-size:28px; margin-bottom:10px;"></div>
+            <h3 id="notifDialogTitle" style="margin:0 0 8px; font-size:17px; font-weight:700; color:#1a2340;"></h3>
+            <p id="notifDialogMessage" style="margin:0 0 16px; font-size:14px; color:#555; line-height:1.6;"></p>
+            <div id="notifDialogTime" style="font-size:12px; color:#aaa;"></div>
+        </div>
+    </div>
+
+</body>
+
+</html>

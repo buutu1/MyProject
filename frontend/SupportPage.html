@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <h1 class="page-title">Support Center</h1>
+                <p class="page-subtitle">We're here to help with any questions or concerns</p>
+            </header>
+
+            <!-- Contact Cards -->
+            <section class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3 class="contact-title">Phone Support</h3>
+                    <p class="contact-detail">Mon–Fri: 8AM – 5PM WAT<br>+234 800 123 4567</p>
+                    <button class="contact-btn" id="callBtn">Call Now</button>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3 class="contact-title">Email Support</h3>
+                    <p class="contact-detail">24/7 Response Time<br>support@stiam.ng</p>
+                    <button class="contact-btn" id="emailBtn">Send Email</button>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3 class="contact-title">Whatsapp</h3>
+                    <p class="contact-detail">Instant Support<br>Available Now</p>
+                    <button class="contact-btn" id="chatBtn">Start Chat</button>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3 class="contact-title">Visit Us</h3>
+                    <p class="contact-detail">No 169b Moshood Olugbani Street, Victoria
+                        Island<br>Lagos, Nigeria</p>
+                    <button class="contact-btn" id="mapBtn">Get Directions</button>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="faq-section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question" data-faq><span>How do I make a new investment?</span><span
+                            class="faq-icon">+</span></div>
+                    <div class="faq-answer">Navigate to the Dashboard and click the "New Investment" button. Select your
+                        preferred product (Money Market Note, Fixed Income Note, or Dollar Note), enter your investment
+                        amount, and complete the transaction through your linked bank account or transfer.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-faq><span>When do I receive interest payments?</span><span
+                            class="faq-icon">+</span></div>
+                    <div class="faq-answer">Interest payment schedules vary by product. Money Market Notes pay interest
+                        at maturity. Fixed Income Notes offer monthly or quarterly payments. Dollar Notes pay quarterly.
+                        All payments are automatically credited to your account on the payment date.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-faq><span>Can I withdraw before maturity?</span><span
+                            class="faq-icon">+</span></div>
+                    <div class="faq-answer">Early withdrawal is available for Money Market and Fixed Income Notes with a
+                        10% penalty on interest earned. Dollar Notes do not allow early withdrawal. Please contact
+                        support for specific penalty calculations before proceeding.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-faq><span>How are my investments protected?</span><span
+                            class="faq-icon">+</span></div>
+                    <div class="faq-answer">STIAM Assets Management is licensed by the Securities and Exchange
+                        Commission (SEC) and operates under strict regulatory oversight. Your investments are secured
+                        through diversified portfolios of government bonds, treasury bills, and high-grade corporate
+                        securities.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-faq><span>How do I update my banking details?</span><span
+                            class="faq-icon">+</span></div>
+                    <div class="faq-answer">Go to Settings > Account Information > Bank Details. Submit a bank account
+                        change request and our team will verify and update your details within 24–48 hours for security
+                        purposes.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-faq><span>What documents do I need to download tax
+                            certificates?</span><span class="faq-icon">+</span></div>
+                    <div class="faq-answer">Tax certificates are automatically generated for all interest earnings.
+                        Simply navigate to Statements and select the relevant period. Your WHT certificates are
+                        available immediately after each interest payment.</div>
+                </div>
+            </section>
+
+            <!-- Support Ticket Form -->
+            <section class="ticket-form">
+                <h2 class="section-title">Submit a Support Ticket</h2>
+
+                <div id="ticketSuccess"
+                    style="display:none; background:rgba(22,163,74,0.08); border:1.5px solid #16a34a; border-radius:10px; padding:1rem 1.25rem; margin-top:1.25rem; color:#15803d; font-weight:600; font-size:0.9rem;">
+                    Ticket submitted successfully! Our team will respond within 24 hours.
+                </div>
+
+                <div class="form-grid" id="ticketFormGrid">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="ticketName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="ticketEmail" placeholder="your.email@example.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="ticketPhone" placeholder="+234 800 000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="ticketCategory" required>
+                            <option value="">Select category</option>
+                            <option>Account Issues</option>
+                            <option>Transaction Problem</option>
+                            <option>Investment Inquiry</option>
+                            <option>Technical Support</option>
+                            <option>Statement Request</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-input" id="ticketSubject"
+                            placeholder="Brief description of your issue" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" id="ticketMessage"
+                            placeholder="Provide detailed information about your request..." required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button class="submit-btn" id="submitTicketBtn">Submit Ticket</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch } from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('support');
+        renderMobileNav('support');
+        import { renderMobileNav } from './mobile-nav.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        let currentUser = null;
+
+        // ── AUTH ──────────────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            currentUser = user;
+            try {
+                const { data } = await apiFetch('/settings/profile');
+                document.getElementById('ticketName').value = `${data.firstName || ''} ${data.lastName || ''}`.trim();
+                document.getElementById('ticketPhone').value = data.phone || '';
+            } catch (e) { }
+            document.getElementById('ticketEmail').value = user.email || '';
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch { alert('Error logging out. Please try again.'); }
+        });
+
+        // ── FAQ ACCORDION (event delegation — works inside type="module") ──────
+        document.querySelectorAll('[data-faq]').forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                const icon = q.querySelector('.faq-icon');
+                const isOpen = answer.classList.contains('open');
+                document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+                document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+                if (!isOpen) { answer.classList.add('open'); icon.textContent = '−'; }
+            });
+        });
+
+        // ── CONTACT BUTTONS ───────────────────────────────────────────────────
+        document.getElementById('callBtn').addEventListener('click', () => window.location.href = 'tel:+2348001234567');
+        document.getElementById('emailBtn').addEventListener('click', () => window.location.href = 'mailto:support@stiam.ng');
+        document.getElementById('chatBtn').addEventListener('click', () => {
+            window.open('https://wa.me/2347084674923?text=Hello%2C%20I%20need%20support%20with%20my%20STIAM%20portfolio', '_blank');
+        });  // ── whatsapp integration ───────────────────────────────────────────────────
+        document.getElementById('mapBtn').addEventListener('click', () => window.open('https://maps.google.com/?q=Victoria+Island+Lagos+Nigeria', '_blank'));
+
+        // ── TICKET SUBMISSION → FIRESTORE ─────────────────────────────────────
+        document.getElementById('submitTicketBtn').addEventListener('click', async () => {
+            const name = document.getElementById('ticketName').value.trim();
+            const email = document.getElementById('ticketEmail').value.trim();
+            const phone = document.getElementById('ticketPhone').value.trim();
+            const category = document.getElementById('ticketCategory').value;
+            const subject = document.getElementById('ticketSubject').value.trim();
+            const message = document.getElementById('ticketMessage').value.trim();
+
+            if (!name || !email || !category || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            const btn = document.getElementById('submitTicketBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting…';
+
+            try {
+                await apiFetch('/support/tickets', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, phone, category, subject, message })
+                });
+                document.getElementById('ticketFormGrid').style.display = 'none';
+                document.getElementById('ticketSuccess').style.display = 'block';
+            } catch (err) {
+                console.error('Ticket error:', err);
+                alert('Failed to submit ticket. Please try emailing support@stiam.ng directly.');
+                btn.disabled = false;
+                btn.textContent = 'Submit Ticket';
+            }
+        });
+
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── SIDEBAR ───────────────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+    </script>
+</body>
+
+</html>

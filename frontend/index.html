@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - STIAM Portfolio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brand-navy: #033669;
+            --brand-navy-dark: #022a52;
+            --brand-orange: #f68634;
+            --brand-orange-dark: #e07520;
+            --orange-gradient: linear-gradient(135deg, #f68634 0%, #e07520 100%);
+            --text-secondary: #a0b4cc;
+            --border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--brand-navy-dark);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ══════════════════════════════
+           ANIMATED BACKGROUND
+        ══════════════════════════════ */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #033669 0%, #0554a0 100%);
+            top: -15%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #f68634 0%, #e07520 100%);
+            bottom: -10%;
+            right: -5%;
+            animation-delay: 5s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #0554a0 0%, #f68634 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+            opacity: 0.2;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+        }
+
+        /* ══════════════════════════════
+           LOGIN CONTAINER
+        ══════════════════════════════ */
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card {
+            background: rgba(2, 42, 82, 0.75);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(246, 134, 52, 0.08);
+        }
+
+        /* Orange accent bar at top of card */
+        .login-card::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: var(--orange-gradient);
+            margin: -3rem -3rem 2.5rem -3rem;
+            border-radius: 24px 24px 0 0;
+        }
+
+        /* ══════════════════════════════
+           LOGO
+        ══════════════════════════════ */
+        .logo {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-img-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        .logo-img-wrap img {
+            height: 110px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 16px rgba(246, 134, 52, 0.25));
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .logo p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ══════════════════════════════
+           FORM
+        ══════════════════════════════ */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--brand-orange);
+            box-shadow: 0 0 0 3px rgba(246, 134, 52, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: rgba(160, 180, 204, 0.5);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #ffffff;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--brand-orange);
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            font-size: 0.9rem;
+            color: var(--brand-orange);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: #ffa05a;
+        }
+
+        /* ══════════════════════════════
+           LOGIN BUTTON
+        ══════════════════════════════ */
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--orange-gradient);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.02em;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(246, 134, 52, 0.45);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-btn.loading .btn-text {
+            display: none;
+        }
+
+        .login-btn.loading .spinner {
+            display: block;
+        }
+
+        /* ══════════════════════════════
+           ERROR MESSAGE
+        ══════════════════════════════ */
+        .error-message {
+            background: rgba(245, 87, 108, 0.1);
+            border: 1px solid rgba(245, 87, 108, 0.3);
+            color: #f5576c;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* ══════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════ */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 1rem;
+            }
+
+            .login-card {
+                padding: 2rem;
+            }
+
+            .login-card::before {
+                margin: -2rem -2rem 2rem -2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-card">
+
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-img-wrap">
+                    <img src="Gemini_Generated_Image_4i4ej64i4ej64i4e-removebg-preview.png" alt="STIAM" />
+                </div>
+                <p>Welcome back! Please login to your account</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage">
+                Invalid email or password. Please try again.
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" class="form-input" placeholder="Enter your password"
+                            required>
+                        <button type="button" class="password-toggle" id="passwordToggle">👁️</button>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="remember" class="checkbox-input">
+                        <label for="remember" class="checkbox-label">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-link" id="forgotLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">Login</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, setPersistence, browserSessionPersistence, browserLocalPersistence, updatePassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const IS_LOCAL = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+        const API_BASE = IS_LOCAL
+            ? "http://127.0.0.1:5001/stiam-portfolio-dashboard/us-central1/api"
+            : "https://us-central1-stiam-portfolio-dashboard.cloudfunctions.net/api";
+
+        async function apiPost(path, body) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Request failed");
+            return data;
+        }
+
+        async function apiPatchWithToken(path, body, token) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(body)
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Request failed");
+            return data;
+        }
+
+        async function apiGetWithToken(path, token) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Request failed");
+            return data;
+        }
+
+
+        // Password toggle
+        const passwordToggle = document.getElementById('passwordToggle');
+        const passwordInput = document.getElementById('password');
+
+        passwordToggle.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            passwordToggle.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Form submission
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMessage.classList.remove('show');
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+
+            try {
+                const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
+                await setPersistence(auth, persistence);
+
+                // Step 1 — Sign in with Firebase Auth (still needed client-side for token)
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                const token = await user.getIdToken();
+
+                // Step 2 — Get user profile from API
+                let userData = {};
+                try {
+                    const { data } = await apiGetWithToken('/settings/profile', token);
+                    userData = data;
+                } catch (err) {
+                    // User doc doesn't exist yet — create it via API
+                    await apiPatchWithToken('/settings/profile', {
+                        email: user.email,
+                        firstName: '',
+                        lastName: '',
+                        phone: '',
+                        address: '',
+                        isActive: true,
+                        role: 'client',
+                        profileComplete: false
+                    }, token);
+                }
+
+                // Step 3 — Check if password change is required
+                if (userData.requirePasswordChange === true) {
+                    showPasswordChangeModal(user, token);
+                    loginBtn.classList.remove('loading');
+                    loginBtn.disabled = false;
+                    return;
+                }
+
+                // Step 4 — Redirect based on role
+                const SUPER_ADMIN_UID = '2OnH6c266Cdlo0fxU6XY08UwRU83';
+                if (user.uid === SUPER_ADMIN_UID || userData.role === 'admin') {
+                    window.location.href = 'AdminPage.html';
+                } else {
+                    window.location.href = 'DashboardPage.html';
+                }
+
+            } catch (error) {
+                let errorMsg = 'Invalid email or password';
+                if (error.code === 'auth/user-not-found') errorMsg = 'No account found with this email';
+                else if (error.code === 'auth/wrong-password') errorMsg = 'Incorrect password';
+                else if (error.code === 'auth/invalid-email') errorMsg = 'Invalid email address';
+                else if (error.code === 'auth/too-many-requests') errorMsg = 'Too many failed attempts. Please try again later';
+                else if (error.code === 'auth/invalid-credential') errorMsg = 'Invalid credentials. Please check your email and password';
+
+                errorMessage.textContent = errorMsg;
+                errorMessage.classList.add('show');
+                loginBtn.classList.remove('loading');
+                loginBtn.disabled = false;
+            }
+        });
+
+        // ══════════════════════════════
+        //  PASSWORD CHANGE FUNCTIONALITY
+        // ══════════════════════════════
+
+        let userNeedingPasswordChange = null;
+        let userNeedingPasswordChangeToken = null;
+
+        window.showPasswordChangeModal = function (user, token) {
+            userNeedingPasswordChange = user;
+            userNeedingPasswordChangeToken = token;
+            document.getElementById('passwordChangeModal').style.display = 'block';
+        };
+
+        document.getElementById('changePasswordBtn').addEventListener('click', async () => {
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const feedback = document.getElementById('pwChangeFeedback');
+
+            function showFeedback(msg, isError) {
+                feedback.style.display = 'block';
+                feedback.textContent = msg;
+                feedback.style.background = isError ? 'rgba(245,87,108,0.15)' : 'rgba(34,197,94,0.15)';
+                feedback.style.color = isError ? '#f5576c' : '#16a34a';
+                feedback.style.border = isError
+                    ? '1px solid rgba(245,87,108,0.3)'
+                    : '1px solid rgba(34,197,94,0.3)';
+            }
+
+            if (!newPass || newPass.length < 8) {
+                showFeedback('❌ Password must be at least 8 characters.', true);
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showFeedback('❌ Passwords do not match. Please try again.', true);
+                return;
+            }
+
+            const btn = document.getElementById('changePasswordBtn');
+            btn.textContent = 'Updating...';
+            btn.disabled = true;
+
+            try {
+                // Update password in Firebase Auth
+                await updatePassword(userNeedingPasswordChange, newPass);
+
+                // Get a fresh token after password update
+                const freshToken = await userNeedingPasswordChange.getIdToken(true);
+
+                // Update requirePasswordChange flag via API
+                await apiPatchWithToken('/settings/profile', {
+                    requirePasswordChange: false,
+                    passwordChangedAt: new Date().toISOString()
+                }, freshToken);
+
+                showFeedback('✅ Password updated successfully! Redirecting...', false);
+
+                // Get user profile to determine redirect
+                const { data } = await apiGetWithToken('/settings/profile', freshToken);
+                const SUPER_ADMIN_UID = '2OnH6c266Cdlo0fxU6XY08UwRU83';
+
+                setTimeout(() => {
+                    if (userNeedingPasswordChange.uid === SUPER_ADMIN_UID || data.role === 'admin') {
+                        window.location.href = 'AdminPage.html';
+                    } else {
+                        window.location.href = 'DashboardPage.html';
+                    }
+                }, 1500);
+
+            } catch (error) {
+                console.error('Password change error:', error);
+                showFeedback('❌ Error updating password: ' + error.message, true);
+                btn.textContent = 'Update Password & Continue →';
+                btn.disabled = false;
+            }
+        });
+        document.getElementById('forgotLink')?.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                errorMessage.style.color = '#f5576c';
+                errorMessage.textContent = 'Enter your email address above first, then click Forgot Password.';
+                errorMessage.classList.add('show');
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                errorMessage.style.color = '#4ade80';
+                errorMessage.textContent = '✅ Password reset email sent. Check your inbox.';
+                errorMessage.classList.add('show');
+            } catch (err) {
+                errorMessage.style.color = '#f5576c';
+                errorMessage.textContent = 'Could not send reset email: ' + err.message;
+                errorMessage.classList.add('show');
+            }
+        });
+        // Clear errors on input
+        document.getElementById('email').addEventListener('input', () => errorMessage.classList.remove('show'));
+        document.getElementById('password').addEventListener('input', () => errorMessage.classList.remove('show'));
+
+    </script>
+    </div>
+
+    <!-- PASSWORD CHANGE MODAL -->
+    <div id="passwordChangeModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999;">
+        <div
+            style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:rgba(2, 42, 82, 0.95); backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:2.5rem; max-width:420px; width:90%; box-shadow:0 24px 64px rgba(0,0,0,0.5);">
+
+            <!-- Orange accent bar -->
+            <div
+                style="height:3px; background:linear-gradient(135deg, #f68634 0%, #e07520 100%); margin:-2.5rem -2.5rem 2rem -2.5rem; border-radius:24px 24px 0 0;">
+            </div>
+
+            <h2 style="font-family:'Sora',sans-serif; color:#ffffff; margin-bottom:0.5rem; font-size:1.5rem;">
+                🔒 Change Your Password
+            </h2>
+
+            <p style="color:#a0b4cc; margin-bottom:1rem; font-size:0.9rem;">
+                For security, please set a new password before continuing.
+            </p>
+            <div id="pwChangeFeedback"
+                style="display:none;padding:0.75rem 1rem;border-radius:10px;font-size:0.88rem;font-weight:600;margin-bottom:1rem;">
+            </div>
+
+            <div style="margin-bottom:1rem;">
+                <label
+                    style="display:block; font-weight:600; margin-bottom:0.5rem; font-size:0.9rem; color:rgba(255,255,255,0.75);">New
+                    Password</label>
+                <input type="password" id="newPassword" placeholder="Enter new password (min. 8 characters)"
+                    style="width:100%; padding:1rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; color:#ffffff; font-size:0.95rem; font-family:'Inter',sans-serif;">
+                <small style="color:#a0b4cc; font-size:0.8rem; display:block; margin-top:0.3rem;">Must be at least 8
+                    characters</small>
+            </div>
+
+            <div style="margin-bottom:1.5rem;">
+                <label
+                    style="display:block; font-weight:600; margin-bottom:0.5rem; font-size:0.9rem; color:rgba(255,255,255,0.75);">Confirm
+                    New Password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter your new password"
+                    style="width:100%; padding:1rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; color:#ffffff; font-size:0.95rem; font-family:'Inter',sans-serif;">
+            </div>
+
+            <button id="changePasswordBtn"
+                style="width:100%; padding:1rem; background:linear-gradient(135deg, #f68634 0%, #e07520 100%); border:none; border-radius:12px; color:white; font-weight:700; cursor:pointer; font-size:1rem; letter-spacing:0.02em; transition:all 0.3s ease;">
+                Update Password & Continue →
+            </button>
+        </div>
+    </div>
+</body>
+
+</html>

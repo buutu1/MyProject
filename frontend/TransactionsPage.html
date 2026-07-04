@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <h1 class="page-title">Transaction History</h1>
+                <p class="page-subtitle">View and manage all your investment transactions</p>
+            </header>
+
+            <!-- STAT CARDS -->
+            <section class="quick-stats">
+                <div class="txn-stat-card">
+                    <div class="stat-details">
+                        <h3 id="statDeposits">&#8212;</h3>
+                        <p>Total Deposits</p>
+                    </div>
+                </div>
+                <div class="txn-stat-card">
+                    <div class="stat-details">
+                        <h3 id="statWithdrawals">&#8212;</h3>
+                        <p>Total Withdrawals</p>
+                    </div>
+                </div>
+                <div class="txn-stat-card">
+                    <div class="stat-details">
+                        <h3 id="statInterest">&#8212;</h3>
+                        <p>Interest Payments</p>
+                    </div>
+                </div>
+                <div class="txn-stat-card">
+                    <div class="stat-details">
+                        <h3 id="statCount">&#8212;</h3>
+                        <p>Total Transactions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTERS -->
+            <section class="filters-section">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Date From</label>
+                        <input type="date" class="filter-input" id="filterDateFrom">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Date To</label>
+                        <input type="date" class="filter-input" id="filterDateTo">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Transaction Type</label>
+                        <select class="filter-select" id="filterType">
+                            <option value="all">All Types</option>
+                            <option value="deposit">Deposits</option>
+                            <option value="withdrawal">Withdrawals</option>
+                            <option value="interest">Interest Payments</option>
+                            <option value="rollover">Rollovers</option>
+                            <option value="wht">Withholding Tax (WHT)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Product</label>
+                        <select class="filter-select" id="filterProduct">
+                            <option value="all">All Products</option>
+                            <option value="money_market_note">Money Market Note</option>
+                            <option value="fixed_income_note">Fixed Income Note</option>
+                            <option value="dollar_note">Dollar Note</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Status</label>
+                        <select class="filter-select" id="filterStatus">
+                            <option value="all">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn btn-apply" id="btnApply">Apply Filters</button>
+                    <button class="filter-btn btn-reset" id="btnReset">Reset</button>
+                </div>
+            </section>
+
+            <!-- TABLE -->
+            <section class="transactions-container">
+                <div class="table-header">
+                    <h2 class="section-title">All Transactions</h2>
+                    <button class="export-btn" id="btnExport">Export to CSV</button>
+                </div>
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th class="show-sm">Date</th>
+                            <th class="hide-sm">Date &amp; Time</th>
+                            <th>Transaction</th>
+                            <th class="hide-sm">Product</th>
+                            <th class="hide-sm">Reference</th>
+                            <th class="hide-sm">Status</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txnTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary);">Loading
+                                transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination" id="pagination"></div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch } from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('transactions');
+        renderMobileNav('transactions');
+        import { renderMobileNav } from './mobile-nav.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // ── SIDEBAR ──────────────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        // ── CONSTANTS ────────────────────────────────────────────────────────
+
+        // Which Firestore types count as each display category
+        const DEPOSIT_TYPES = ['initial_deposit', 'top_up', 'topup', 'top_up_payment_confirmed', 'new_investment'];
+        const WITHDRAWAL_TYPES = ['withdrawal', 'liquidation', 'rollover_payout'];
+        const INTEREST_TYPES = ['interest_payment', 'interest', 'interest_earned'];
+        const WHT_TYPES = ['withholding_tax'];
+        const ROLLOVER_TYPES = ['rollover'];
+
+
+        const TYPE_LABELS = {
+            initial_deposit: 'Initial Deposit',
+            top_up: 'Top-Up Deposit',
+            topup: 'Top-Up Deposit',
+            top_up_payment_confirmed: 'Top-Up Payment',
+            new_investment: 'New Investment',
+            withdrawal: 'Withdrawal',
+            liquidation: 'Liquidation',
+            interest_payment: 'Interest Payment',
+            interest: 'Interest Payment',
+            rollover: 'Rollover',
+            interest_earned: 'Interest Earned',
+            rollover_payout: 'Rollover Payout',
+            withholding_tax: 'Withholding Tax (WHT)',
+            penalty_deduction: 'Penalty Deduction'
+        };
+
+        const TYPE_DESCRIPTIONS = {
+            initial_deposit: 'Investment Contribution',
+            top_up: 'Additional Investment',
+            topup: 'Additional Investment',
+            top_up_payment_confirmed: 'Payment Confirmation',
+            new_investment: 'New Investment',
+            withdrawal: 'Full Payout',
+            liquidation: 'Early Exit',
+            interest_payment: 'Interest Earned',
+            interest: 'Interest Earned',
+            rollover: 'Investment Renewal',
+            interest_earned: 'Interest on Rolled-Over Investment'
+        };
+
+        const PRODUCT_NAMES = {
+            money_market_note: 'Money Market Note',
+            fixed_income_note: 'Fixed Income Note',
+            dollar_note: 'Dollar Note'
+        };
+
+        // Map filter dropdown values → Firestore type arrays
+        const FILTER_TYPE_MAP = {
+            deposit: DEPOSIT_TYPES,
+            withdrawal: WITHDRAWAL_TYPES,
+            interest: INTEREST_TYPES,
+            rollover: ROLLOVER_TYPES,
+            wht: WHT_TYPES
+        };
+
+        // ── HELPERS ──────────────────────────────────────────────────────────
+        function fmt(amount, currency) {
+            const sym = currency === 'USD' ? '$' : '₦';
+            return sym + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function fmtDate(ts) {
+            if (!ts) return '—';
+            const d = new Date(ts);
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function fmtTime(ts) {
+            if (!ts) return '';
+            return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function fmtDateShort(ts) {
+            if (!ts) return '—';
+            const d = new Date(ts);
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function isDeposit(type) { return DEPOSIT_TYPES.includes(type); }
+        function isWithdrawal(type) { return WITHDRAWAL_TYPES.includes(type); }
+
+        // Whether a transaction is positive (money coming in to client)
+        function isPositive(type) { return isDeposit(type); }
+        function isNeutral(type) { return ROLLOVER_TYPES.includes(type); }
+
+        // ── STATE ────────────────────────────────────────────────────────────
+        let allTransactions = [];   // full list from Firestore
+        let filteredTxns = [];   // after filters applied
+        const PAGE_SIZE = 10;
+        let currentPage = 1;
+
+        // ── LOAD DATA ────────────────────────────────────────────────────────
+        async function loadTransactions(user) {
+            // Show placeholder immediately
+            const tbody = document.getElementById('txnTableBody');
+            if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary);">Loading transactions...</td></tr>';
+
+            try {
+                const { data } = await apiFetch('/transactions');
+                allTransactions = data.transactions;
+                filteredTxns = [...allTransactions];
+                renderStats();
+                renderTable();
+            } catch (err) {
+                console.error('Error loading transactions:', err);
+                document.getElementById('txnTableBody').innerHTML =
+                    '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary);">Error loading transactions. Please refresh.</td></tr>';
+            }
+        }
+
+        // ── STAT CARDS ───────────────────────────────────────────────────────
+        function renderStats() {
+            let totalDepositsNGN = 0, totalWithdrawalsNGN = 0, totalInterestNGN = 0;
+
+            allTransactions.forEach(t => {
+                if (t.currency !== 'NGN') return; // only NGN in stat totals
+                const amt = Number(t.amount) || 0;
+                if (DEPOSIT_TYPES.includes(t.type)) totalDepositsNGN += amt;
+                if (WITHDRAWAL_TYPES.includes(t.type)) totalWithdrawalsNGN += amt;
+                if (INTEREST_TYPES.includes(t.type)) {
+                    totalInterestNGN += amt;
+                    if (t.type === 'rollover_payout') totalWithdrawalsNGN += amt;
+                    if (t.type === 'withholding_tax') totalWithdrawalsNGN += amt;
+                }
+            });
+
+            const fmtStat = (v) => v >= 1000000 ? '₦' + (v / 1000000).toFixed(1) + 'M'
+                : v >= 1000 ? '₦' + (v / 1000).toFixed(0) + 'K'
+                    : fmt(v, 'NGN');
+
+            document.getElementById('statDeposits').textContent = fmtStat(totalDepositsNGN);
+            document.getElementById('statWithdrawals').textContent = fmtStat(totalWithdrawalsNGN);
+            document.getElementById('statInterest').textContent = fmtStat(totalInterestNGN);
+            document.getElementById('statCount').textContent = allTransactions.length;
+        }
+
+        // ── RENDER TABLE ─────────────────────────────────────────────────────
+        function renderTable() {
+            const tbody = document.getElementById('txnTableBody');
+            const total = filteredTxns.length;
+
+            if (total === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary);">No transactions found.</td></tr>';
+                renderPagination(0);
+                return;
+            }
+
+            const start = (currentPage - 1) * PAGE_SIZE;
+            const page = filteredTxns.slice(start, start + PAGE_SIZE);
+
+            tbody.innerHTML = page.map(t => {
+                const label = TYPE_LABELS[t.type] || t.type;
+                const desc = TYPE_DESCRIPTIONS[t.type] || t.description || '—';
+                const product = PRODUCT_NAMES[t.productType] || t.productType || '—';
+                const ref = t.reference || '—';
+                const status = t.status || 'completed';
+                const direction = getDirection(t);
+                const positive = direction === 'in';
+                const isNeutralTxn = direction === 'neutral';
+                const sym = t.currency === 'USD' ? '$' : '₦';
+                const amtStr = sym + Number(t.amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const statusClass = status === 'completed' ? 'status-completed'
+                    : status === 'pending' ? 'status-pending'
+                        : status === 'failed' ? 'status-failed' : 'status-pending';
+                const statusLabel = status.charAt(0).toUpperCase() + status.slice(1);
+
+                return `<tr>
+    <td class="show-sm">${fmtDateShort(t.createdAt)}</td>
+    <td class="hide-sm">${fmtDate(t.createdAt)}<br><span style="color:var(--text-secondary);font-size:0.85rem;">${fmtTime(t.createdAt)}</span></td>
+    <td><div class="transaction-type"><div class="transaction-info">
+        <h4>${label}</h4><p>${desc}</p>
+    </div></div></td>
+    <td class="hide-sm">${product}</td>
+    <td class="hide-sm"><span class="transaction-reference">${ref}</span></td>
+    <td class="hide-sm"><span class="transaction-status ${statusClass}">${statusLabel}</span></td>
+    <td><span class="transaction-amount ${isNeutralTxn ? 'neutral' : positive ? 'positive' : 'negative'}">${isNeutralTxn ? '' : positive ? '+' : '−'}${amtStr}</span></td>
+</tr>`;
+            }).join('');
+
+            renderPagination(total);
+        }
+        function getDirection(t) {
+            // Use saved direction if available (new transactions)
+            if (t.direction) return t.direction;
+            // Fallback for old transactions based on type
+            if (['initial_deposit', 'top_up', 'topup', 'top_up_payment_confirmed', 'new_investment'].includes(t.type)) return 'in';
+            if (['withdrawal', 'liquidation', 'interest_payment', 'interest', 'rollover_payout', 'withholding_tax', 'penalty_deduction'].includes(t.type)) return 'out';
+            if (t.type === 'rollover') return 'neutral';
+            if (t.type === 'interest_earned') return 'in';
+            return 'out'; // default unknown types to out
+        }
+        // ── PAGINATION ───────────────────────────────────────────────────────
+        function renderPagination(total) {
+            const pages = Math.ceil(total / PAGE_SIZE);
+            const pag = document.getElementById('pagination');
+            if (pages <= 1) { pag.innerHTML = ''; return; }
+
+            let html = `<button class="page-btn" id="pagePrev" ${currentPage === 1 ? 'disabled' : ''}>&#8592;</button>`;
+            for (let i = 1; i <= pages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            html += `<button class="page-btn" id="pageNext" ${currentPage === pages ? 'disabled' : ''}>&#8594;</button>`;
+            pag.innerHTML = html;
+
+            pag.querySelectorAll('[data-page]').forEach(btn => {
+                btn.addEventListener('click', () => { currentPage = Number(btn.dataset.page); renderTable(); });
+            });
+            const prev = pag.querySelector('#pagePrev'), next = pag.querySelector('#pageNext');
+            if (prev) prev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+            if (next) next.addEventListener('click', () => { if (currentPage < pages) { currentPage++; renderTable(); } });
+        }
+
+        // ── FILTERS ──────────────────────────────────────────────────────────
+        function applyFilters() {
+            const dateFrom = document.getElementById('filterDateFrom').value;
+            const dateTo = document.getElementById('filterDateTo').value;
+            const typeVal = document.getElementById('filterType').value;
+            const productVal = document.getElementById('filterProduct').value;
+            const statusVal = document.getElementById('filterStatus').value;
+
+            filteredTxns = allTransactions.filter(t => {
+                // Date range
+                if (dateFrom || dateTo) {
+                    const ts = t.createdAt ? new Date(t.createdAt) : null;
+                    if (!ts) return false;
+                    if (dateFrom && ts < new Date(dateFrom)) return false;
+                    if (dateTo) {
+                        const end = new Date(dateTo);
+                        end.setHours(23, 59, 59, 999);
+                        if (ts > end) return false;
+                    }
+                }
+                // Type
+                if (typeVal !== 'all') {
+                    const allowed = FILTER_TYPE_MAP[typeVal] || [];
+                    if (!allowed.includes(t.type)) return false;
+                }
+                // Product
+                if (productVal !== 'all' && t.productType !== productVal) return false;
+                // Status
+                if (statusVal !== 'all' && t.status !== statusVal) return false;
+
+                return true;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        document.getElementById('btnApply').addEventListener('click', function () {
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Applying…';
+            try {
+                applyFilters();
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Apply Filters';
+            }
+        });
+
+        document.getElementById('btnReset').addEventListener('click', function () {
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Resetting…';
+            try {
+                document.getElementById('filterDateFrom').value = '';
+                document.getElementById('filterDateTo').value = '';
+                document.getElementById('filterType').value = 'all';
+                document.getElementById('filterProduct').value = 'all';
+                document.getElementById('filterStatus').value = 'all';
+                filteredTxns = [...allTransactions];
+                currentPage = 1;
+                renderTable();
+
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Reset';
+            }
+        });
+
+
+        // ── EXPORT CSV ───────────────────────────────────────────────────────
+        document.getElementById('btnExport').addEventListener('click', function () {
+            if (filteredTxns.length === 0) { alert('No transactions to export.'); return; }
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Exporting…';
+            try {
+
+                const headers = ['Date', 'Time', 'Type', 'Description', 'Product', 'Reference', 'Status', 'Currency', 'Amount'];
+                const rows = filteredTxns.map(t => [
+                    fmtDate(t.createdAt),
+                    fmtTime(t.createdAt),
+                    TYPE_LABELS[t.type] || t.type,
+                    TYPE_DESCRIPTIONS[t.type] || t.description || '',
+                    PRODUCT_NAMES[t.productType] || t.productType || '',
+                    t.reference || '',
+                    t.status || '',
+                    t.currency || 'NGN',
+                    Number(t.amount || 0).toFixed(2)
+                ]);
+
+                const csv = [headers, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'STIAM_Transactions_' + new Date().toISOString().slice(0, 10) + '.csv';
+                a.click();
+                URL.revokeObjectURL(url);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Export to CSV';
+            }
+        });
+
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── AUTH ─────────────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            await loadTransactions(user);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (err) { alert('Error logging out.'); }
+        });
+    </script>
+</body>
+
+</html>

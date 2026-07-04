@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="AdminPage.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>
+            Menu
+        </button>
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="Gemini_Generated_Image_4i4ej64i4ej64i4e-removebg-preview.png" alt="STIAM"
+                        class="logo-img" />
+                    <div class="logo-text">
+                        <div class="logo-text-name" id="sidebarName">Admin</div>
+                        <div class="admin-pill" id="adminPill">Admin</div>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a class="nav-link active" data-section="overview" data-label="Overview"><span
+                                class="nav-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                                </svg></span><span class="nav-label">Overview</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="viewClients"><a class="nav-link" data-section="clients"
+                            data-label="Clients"><span class="nav-icon"><svg fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                                </svg></span><span class="nav-label">Clients</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="manageRequests"><a class="nav-link" data-section="requests"
+                            data-label="Requests"><span class="nav-icon"><svg fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                                </svg></span><span class="nav-label">Requests</span><span class="nav-badge"
+                                id="pendingBadge" style="display:none">0</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="addInvestments"><a class="nav-link"
+                            data-section="investments" data-label="Add Investment"><span class="nav-icon"><svg
+                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                </svg></span><span class="nav-label">Add Investment</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="sendNotifications"><a class="nav-link"
+                            data-section="notifications" data-label="Notifications"><span class="nav-icon"><svg
+                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+                                </svg></span><span class="nav-label">Notifications</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="manageRequests">
+                        <a class="nav-link" data-section="support-tickets" data-label="Support Tickets">
+                            <span class="nav-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+                                </svg>
+                            </span>
+                            <span class="nav-label">Support Tickets</span>
+                            <span class="nav-badge" id="ticketsBadge"
+                                style="display:none;background:#f5576c;color:#fff;border-radius:50%;padding:1px 6px;font-size:0.72rem;font-weight:700;margin-left:auto;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item perm-nav" data-perm="viewReports"><a class="nav-link" data-section="reports"
+                            data-label="Reports"><span class="nav-icon"><svg fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                                </svg></span><span class="nav-label">Reports</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="updateMarket"><a class="nav-link"
+                            data-section="payment-accounts" data-label="Payment Accounts"><span class="nav-icon"><svg
+                                    fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+                                </svg></span><span class="nav-label">Payment Accounts</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="updateMarket"><a class="nav-link" data-section="rate-guide"
+                            data-label="Rate Guide"><span class="nav-icon"><svg fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+                                </svg></span><span class="nav-label">Rate Guide</span></a></li>
+                    <li class="nav-item perm-nav" data-perm="updateMarket"><a class="nav-link" data-section="market"
+                            data-label="Market Indicators"><span class="nav-icon"><svg fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+                                </svg></span><span class="nav-label">Market Indicators</span></a></li>
+                    <li class="nav-item super-only" id="adminsNavLi"><a class="nav-link" data-section="manage-admins"
+                            data-label="Manage Admins"><span class="nav-icon"><svg fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                                </svg></span><span class="nav-label">Manage Admins</span></a></li>
+                    <li class="nav-item super-only" id="auditLogNav">
+                        <a class="nav-link" data-section="audit-log" data-label="Audit Log">
+                            <span class="nav-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                </svg>
+                            </span>
+                            <span class="nav-label">Audit Log</span>
+                        </a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" id="logoutLink" data-label="Logout"><span
+                                class="nav-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                                </svg></span><span class="nav-label">Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content" id="mainContent">
+            <header class="header">
+                <div class="welcome-section">
+                    <h2 id="pageTitle">Overview 🛡️</h2>
+                    <p id="pageSubtitle">Summary of all client activity</p>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <div class="section active" id="section-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Total Clients</div>
+                            <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor" width="22" height="22">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-value" id="statClients">—</div>
+                        <div class="stat-sub">Registered investors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Active Investments</div>
+                            <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor" width="22" height="22">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-value" id="statInvestments">—</div>
+                        <div class="stat-sub">Currently running</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Total AUM (NGN)</div>
+                            <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor" width="22" height="22">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-value" id="statAUM">—</div>
+                        <div class="stat-sub">Assets under management</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Pending Requests</div>
+                            <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor" width="22" height="22">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-value" id="statPending">—</div>
+                        <div class="stat-sub">Awaiting approval</div>
+                    </div>
+                </div>
+                <div class="card" style="animation-delay:0.5s; padding:0">
+                    <div class="card-header" style="padding:1.25rem 1.5rem"><span class="card-title">Recent
+                            Requests</span><button class="btn btn-secondary btn-sm" data-goto="requests">View All
+                            →</button></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ovReqBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLIENTS -->
+            <div class="section" id="section-clients">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <button class="btn btn-primary" id="newClientBtn">+ New Client</button>
+                    <div class="search-wrap">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                        <input type="text" id="clientSearch" placeholder="Search clients...">
+                    </div>
+                </div>
+                <div class="card" style="padding:0">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Investments</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsBody">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REQUESTS -->
+            <div class="section" id="section-requests">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+                    <div class="filter-row">
+                        <select class="filter-select" id="reqStatus">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="">All</option>
+                        </select>
+                        <select class="filter-select" id="reqType">
+                            <option value="">All Types</option>
+                            <option value="topup">Top-Up</option>
+                            <option value="new_investment">New Investment</option>
+                            <option value="liquidation">Liquidation</option>
+                            <option value="withdrawal">Withdrawal</option>
+                            <option value="rollover">Rollover</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card" style="padding:0">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Type</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsBody">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADD INVESTMENT -->
+            <div class="section" id="section-investments">
+
+                <div class="card" style="max-width:700px">
+                    <div class="card-header"><span class="card-title">New Investment</span></div>
+                    <div class="form-grid">
+                        <div class="fg"><label>Select Client</label><select id="invClient">
+                                <option value="">Loading...</option>
+                            </select></div>
+                        <div class="fg"><label>Product</label><select id="invProduct">
+                                <option value="">Select product</option>
+                                <option value="money_market_note">Money Market Fund (NGN)</option>
+                                <option value="fixed_income_note">Fixed Income Note (NGN — tiered rate)</option>
+                                <option value="dollar_note">Dollar Note (USD)</option>
+                            </select></div>
+                        <div class="fg"><label>Principal Amount</label><input type="number" id="invPrincipal"
+                                placeholder="e.g. 5000000"></div>
+                        <div class="fg"><label>Tenure (days)</label><input type="number" id="invTenure"
+                                placeholder="e.g. 90"><span class="fhint" id="invTenureHint"></span></div>
+                        <div class="fg"><label>Start Date</label><input type="date" id="invStart"></div>
+                        <div class="fg"><label>Maturity Date</label><input type="date" id="invMaturity" readonly></div>
+                        <div class="fg"><label>Interest Rate (%)</label><input type="number" id="invRate"
+                                placeholder="Auto-filled" step="0.01"><span class="fhint">Auto-filled; can
+                                override</span></div>
+                        <div class="fg"><label>Reference</label><input type="text" id="invRef" readonly></div>
+                    </div>
+                    <div class="inv-preview" id="invPreview"></div>
+                    <div style="display:flex;gap:0.75rem">
+                        <button class="btn btn-primary" id="createInvBtn">Create Investment</button>
+                        <button class="btn btn-secondary" id="resetInvBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="section" id="section-notifications">
+
+                <div class="card" style="max-width:680px">
+                    <div class="card-header"><span class="card-title">New Notification</span></div>
+                    <div class="fg"><label>Recipient</label><select id="notifRecipient">
+                            <option value="broadcast">📢 Broadcast to ALL clients</option>
+                        </select></div>
+                    <div class="form-grid">
+                        <div class="fg"><label>Type</label><select id="notifType">
+                                <option value="info">Info</option>
+                                <option value="investment">Investment Update</option>
+                                <option value="maturity">Maturity Alert</option>
+                                <option value="rate">Rate Change</option>
+                                <option value="system">System</option>
+                            </select></div>
+                        <div class="fg"><label>Title</label><input type="text" id="notifTitle"
+                                placeholder="Notification title"></div>
+                    </div>
+                    <div class="fg"><label>Message</label><textarea id="notifMessage"
+                            placeholder="Enter the notification message..."></textarea></div>
+                    <button class="btn btn-primary" id="sendNotifBtn">Send Notification</button>
+                </div>
+                <div class="card" style="max-width:680px;margin-top:1.5rem;padding:0">
+                    <div class="card-header" style="padding:1.25rem 1.5rem"><span class="card-title">Recently
+                            Sent</span></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Recipient</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Sent</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sentNotifBody">
+                                <tr>
+                                    <td colspan="4" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTS / AGING SHEET -->
+            <div class="section" id="section-reports">
+
+                <!-- KPI SUMMARY CARDS -->
+                <div class="stats-grid"
+                    style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:1.5rem;">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Active AUM (NGN)</div>
+                            <div class="stat-icon" style="background:rgba(3,54,105,0.08);color:var(--brand-navy)">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20"
+                                    height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="agNGN" style="font-size:1.2rem">—</div>
+                        <div class="stat-sub">Money Market + Fixed Income</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Active AUM (USD)</div>
+                            <div class="stat-icon" style="background:rgba(246,134,52,0.1);color:var(--brand-orange)">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20"
+                                    height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="agUSD" style="font-size:1.2rem">—</div>
+                        <div class="stat-sub">Dollar Note portfolio</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Total Clients</div>
+                            <div class="stat-icon" style="background:rgba(34,197,94,0.1);color:#16a34a">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20"
+                                    height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="agClients" style="font-size:1.2rem">—</div>
+                        <div class="stat-sub">Investors with active positions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Avg Return Rate</div>
+                            <div class="stat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20"
+                                    height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="agAvgRate" style="font-size:1.2rem">—</div>
+                        <div class="stat-sub">Weighted avg across all active</div>
+                    </div>
+                    <div class="stat-card" style="border-color:rgba(245,87,108,0.25);cursor:pointer;"
+                        onclick="openPayoutModal()">
+                        <div class="stat-header">
+                            <div class="stat-label">Total Payout Due</div>
+                            <div class="stat-icon" style="background:rgba(245,87,108,0.1);color:#f5576c">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20"
+                                    height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="agTotalPayout" style="font-size:1.2rem;color:#f5576c">—</div>
+                        <div class="stat-sub">Click to view breakdown</div>
+                    </div>
+                    <div class="stat-card" style="border-color:rgba(245,87,108,0.35)">
+                        <div class="stat-header">
+                            <div class="stat-label">Maturing in 30 Days</div>
+                            <div class="stat-icon" style="background:rgba(245,87,108,0.12);color:#f5576c">
+                                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20"
+                                    height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="ag30Days" style="font-size:1.2rem;color:#f5576c">—</div>
+                        <div class="stat-sub">Cash flow alert — next 30 days</div>
+                    </div>
+                </div>
+
+                <!-- FILTERS & EXPORT ROW -->
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+                    <div class="filter-row">
+                        <select class="filter-select" id="agCurrency">
+                            <option value="">All Currencies</option>
+                            <option value="NGN">NGN Only</option>
+                            <option value="USD">USD Only</option>
+                        </select>
+                        <select class="filter-select" id="agProduct">
+                            <option value="">All Products</option>
+                            <option value="money_market_note">Money Market Note</option>
+                            <option value="fixed_income_note">Fixed Income Note</option>
+                            <option value="dollar_note">Dollar Note</option>
+                        </select>
+                        <select class="filter-select" id="agBucket">
+                            <option value="">All Maturity Periods</option>
+                            <option value="overdue">🔴 Overdue</option>
+                        </select>
+                        <div class="search-wrap">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
+                            <input type="text" id="agSearch" placeholder="Search client...">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="agExportBtn"
+                        style="display:flex;align-items:center;gap:0.4rem;">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16"
+                            height="16">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        Export CSV
+                    </button>
+                </div>
+
+                <!-- LEGEND -->
+                <div
+                    style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;font-size:0.78rem;color:var(--text-secondary);">
+                    <span style="display:flex;align-items:center;gap:0.35rem;"><span
+                            style="width:10px;height:10px;border-radius:50%;background:#f5576c;display:inline-block;"></span>Overdue
+                        / Due ≤7 days</span>
+                    <span style="display:flex;align-items:center;gap:0.35rem;"><span
+                            style="width:10px;height:10px;border-radius:50%;background:#f68634;display:inline-block;"></span>Due
+                        in 8–30 days</span>
+                    <span style="display:flex;align-items:center;gap:0.35rem;"><span
+                            style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>Due
+                        in 31–90 days</span>
+                    <span style="display:flex;align-items:center;gap:0.35rem;"><span
+                            style="width:10px;height:10px;border-radius:50%;background:#16a34a;display:inline-block;"></span>Due
+                        beyond 90 days</span>
+                    <span style="margin-left:auto;font-style:italic;">All payouts shown net of 10% WHT on
+                        interest</span>
+                </div>
+
+                <!-- AGING TABLE grouped by month -->
+                <div id="agingTableContainer"></div>
+                <!-- PAST & LIQUIDATED INVESTMENTS -->
+                <div id="pastInvestmentsSection" style="margin-top:2.5rem;display:none;">
+                    <div
+                        style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;">
+                        <h3
+                            style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text-secondary);">
+                            📁 Past & Liquidated Investments</h3>
+                        <div style="display:flex;gap:0.5rem;">
+                            <select class="filter-select" id="pastStatusFilter" style="font-size:0.82rem;">
+                                <option value="">All</option>
+                                <option value="matured">Matured</option>
+                                <option value="liquidated">Liquidated</option>
+                                <option value="rollover">Rollover Payout</option>
+                            </select>
+                            <button class="btn btn-secondary btn-sm" id="pastExportBtn">⬇ Export CSV</button>
+                        </div>
+                    </div>
+                    <div id="pastTableContainer"></div>
+                </div>
+            </div>
+
+
+
+            <!-- MARKET INDICATORS -->
+            <div class="section" id="section-market">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+                    <button class="btn btn-primary" id="addIndBtn">+ Add Indicator</button>
+                    <button class="btn btn-navy" id="addNewsBtn">+ Add News</button>
+                </div>
+                <div class="indicators-grid" id="indicatorsGrid">
+                    <div class="empty-state">Loading indicators...</div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:2rem 0 1rem;">
+                    <h3
+                        style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.05rem;color:var(--brand-navy);">
+                        📰 Market News & Updates</h3>
+                </div>
+                <div id="newsAdminGrid" style="display:flex;flex-direction:column;gap:0.75rem;">
+                    <div class="empty-state">Loading news...</div>
+                </div>
+            </div>
+            <!-- PAYMENT ACCOUNTS -->
+            <div class="section" id="section-payment-accounts">
+                <div class="page-header">
+
+                    <button class="btn btn-primary" id="savePaymentAccountsBtn">💾 Save Accounts</button>
+                </div>
+                <div class="card" style="max-width:700px;margin-bottom:1.5rem;">
+                    <div class="card-header"><span class="card-title">🇳🇬 NGN Account</span></div>
+                    <div class="form-grid" style="padding:0.5rem 1.5rem 1.25rem;">
+                        <div class="fg"><label>Bank Name</label><input type="text" id="paNGNBank"
+                                placeholder="e.g. First Bank of Nigeria"></div>
+                        <div class="fg"><label>Account Number</label><input type="text" id="paNGNAcctNum"
+                                placeholder="e.g. 1234567890"></div>
+                        <div class="fg full"><label>Account Name</label><input type="text" id="paNGNAcctName"
+                                placeholder="e.g. STIAM Investment Ltd"></div>
+                    </div>
+                </div>
+                <div class="card" style="max-width:700px;">
+                    <div class="card-header"><span class="card-title">🇺🇸 USD Account</span></div>
+                    <div class="form-grid" style="padding:0.5rem 1.5rem 1.25rem;">
+                        <div class="fg"><label>Bank Name</label><input type="text" id="paUSDBank"
+                                placeholder="e.g. Guaranty Trust Bank"></div>
+                        <div class="fg"><label>Account Number</label><input type="text" id="paUSDAcctNum"
+                                placeholder="e.g. 0987654321"></div>
+                        <div class="fg full"><label>Account Name</label><input type="text" id="paUSDAcctName"
+                                placeholder="e.g. STIAM Investment Ltd (USD)"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- RATE GUIDE -->
+            <div class="section" id="section-rate-guide">
+                <div class="page-header">
+
+                    <button class="btn btn-primary" id="saveRateGuideBtn">💾 Save All Rates</button>
+                </div>
+                <div class="card" style="max-width:900px;margin-bottom:1.5rem;">
+                    <div class="card-header"><span class="card-title">Flat Rates</span></div>
+                    <div class="form-grid" style="padding:1.25rem 1.5rem;">
+                        <div class="fg"><label>Money Market Fund Rate (%)</label><input type="number" id="rgMMRate"
+                                step="0.01" placeholder="e.g. 10"><span class="fhint">Standard flat rate p.a.</span>
+                        </div>
+                        <div class="fg"><label>Dollar Note Rate (%)</label><input type="number" id="rgDNRate"
+                                step="0.01" placeholder="e.g. 12"><span class="fhint">Standard flat rate p.a.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="max-width:900px;">
+                    <div class="card-header"><span class="card-title">Fixed Income Note — Tiered Rates</span><span
+                            style="font-size:0.8rem;color:var(--text-secondary);margin-left:0.75rem;">Enter rates as
+                            percentages (e.g. 6.25 for 6.25%)</span></div>
+                    <div style="overflow-x:auto;padding:0 1.5rem 1.5rem;">
+                        <table style="width:100%;border-collapse:collapse;font-size:0.875rem;" id="rgTierTable">
+                            <thead>
+                                <tr style="background:var(--brand-navy);color:white;">
+                                    <th style="padding:0.65rem 1rem;text-align:left;min-width:180px;">Amount Band</th>
+                                    <th style="padding:0.65rem 0.75rem;text-align:center;">30D</th>
+                                    <th style="padding:0.65rem 0.75rem;text-align:center;">60D</th>
+                                    <th style="padding:0.65rem 0.75rem;text-align:center;">90D</th>
+                                    <th style="padding:0.65rem 0.75rem;text-align:center;">180D</th>
+                                    <th style="padding:0.65rem 0.75rem;text-align:center;">365D</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rgTierBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- MANAGE ADMINS -->
+            <div class="section super-only" id="section-manage-admins">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+                    <button class="btn btn-primary" id="newAdminBtn">+ New Admin</button>
+                </div>
+                <div class="card" style="padding:0">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Admin</th>
+                                    <th>Email</th>
+                                    <th>Permissions</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminsBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- SUPPORT TICKETS SECTION -->
+            <div class="section" id="section-support-tickets">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Support Tickets 🎫</div>
+                        <div class="page-subtitle">View and respond to client support requests</div>
+                    </div>
+                    <select class="filter-select" id="ticketStatusFilter"
+                        style="padding:0.5rem 1rem;border-radius:8px;border:1px solid var(--border-color);font-size:0.88rem;">
+                        <option value="open">Open</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="">All Tickets</option>
+                    </select>
+                </div>
+                <div class="card" style="padding:0;overflow:hidden;">
+                    <table style="width:100%;border-collapse:collapse;">
+                        <thead style="background:var(--brand-navy-light);">
+                            <tr>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Client</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Category</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Subject</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Status</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Date</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsBody">
+                            <tr>
+                                <td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary);">
+                                    Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TICKET DETAIL MODAL -->
+            <div class="modal-overlay" id="ticketModal"
+                style="display:none;position:fixed;inset:0;background:rgba(3,54,105,0.45);z-index:1000;align-items:center;justify-content:center;">
+                <div class="modal"
+                    style="background:#fff;border-radius:20px;padding:2rem;width:90%;max-width:560px;max-height:90vh;overflow-y:auto;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                        <h3 id="ticketModalTitle" style="font-size:1.1rem;font-weight:700;color:var(--brand-navy);">
+                            Ticket Details</h3>
+                        <button id="ticketModalClose"
+                            style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-secondary);">✕</button>
+                    </div>
+                    <div id="ticketModalBody"></div>
+                    <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.5rem;">
+                        <button id="ticketModalCancel" class="btn btn-secondary">Close</button>
+                        <button id="ticketResolveBtn" class="btn btn-success">Mark as Resolved</button>
+                    </div>
+                </div>
+            </div>
+            <!-- AUDIT LOG SECTION -->
+            <div class="section" id="section-audit-log">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Audit Log 📋</div>
+                        <div class="page-subtitle">Complete record of all admin actions</div>
+                    </div>
+                    <div style="display:flex;gap:0.75rem;align-items:center;">
+                        <select id="auditActionFilter"
+                            style="padding:0.5rem 1rem;border-radius:8px;border:1px solid var(--border-color);font-size:0.88rem;">
+                            <option value="">All Actions</option>
+                            <option value="APPROVE_REQUEST">Approvals</option>
+                            <option value="REJECT_REQUEST">Rejections</option>
+                            <option value="CREATE_INVESTMENT">Investments Created</option>
+                            <option value="CREATE_CLIENT">Clients Created</option>
+                            <option value="CREATE_ADMIN">Admins Created</option>
+                            <option value="DELETE_CLIENT">Clients Deleted</option>
+                            <option value="UPDATE_RATES">Rate Updates</option>
+                            <option value="RESOLVE_TICKET">Tickets Resolved</option>
+                        </select>
+                        <button id="auditRefreshBtn" class="btn btn-secondary" style="white-space:nowrap;">↻
+                            Refresh</button>
+                    </div>
+                </div>
+                <div class="card" style="padding:0;overflow:hidden;">
+                    <table style="width:100%;border-collapse:collapse;">
+                        <thead style="background:var(--brand-navy-light);">
+                            <tr>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Timestamp</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Admin</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Action</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Target</th>
+                                <th
+                                    style="padding:0.85rem 1rem;text-align:left;font-size:0.78rem;font-weight:700;color:var(--brand-navy);">
+                                    Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditLogBody">
+                            <tr>
+                                <td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary);">
+                                    Loading audit log...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- CLIENT PANEL -->
+        <div class="panel-overlay" id="panelOverlay"></div>
+        <div class="client-panel" id="clientPanel">
+            <div class="phdr"><span class="phdr-title" id="panelTitle">Client Details</span><button class="pclose"
+                    id="panelClose">✕</button></div>
+            <div class="pbody" id="panelBody"></div>
+        </div>
+
+        <!-- REQUEST MODAL -->
+        <div class="modal-overlay" id="reqModal">
+            <div class="modal">
+                <div class="mhdr"><span class="mtitle" id="reqModalTitle">Process Request</span><button class="mclose"
+                        id="reqModalClose">✕</button></div>
+                <div class="mbody" id="reqModalBody"></div>
+                <div class="mfooter"><button class="btn btn-secondary" id="reqModalCancel">Cancel</button><button
+                        class="btn btn-danger" id="rejectBtn">Reject</button><button class="btn btn-success"
+                        id="approveBtn">Approve</button></div>
+            </div>
+        </div>
+
+        <!-- ADD INDICATOR MODAL -->
+        <div class="modal-overlay" id="addIndModal">
+            <div class="modal">
+                <div class="mhdr"><span class="mtitle">Add Market Indicator</span><button class="mclose"
+                        id="addIndModalClose">✕</button></div>
+                <div class="mbody">
+                    <div class="form-grid">
+                        <div class="fg full"><label>Indicator Name</label><input type="text" id="niName"
+                                placeholder="e.g. Inflation Rate"></div>
+                        <div class="fg"><label>Current Value</label><input type="text" id="niValue"
+                                placeholder="e.g. 32.7%"></div>
+                        <div class="fg"><label>Change</label><input type="text" id="niChange" placeholder="e.g. +0.5%">
+                        </div>
+                        <div class="fg"><label>Trend</label><select id="niTrend">
+                                <option value="up">↑ Up</option>
+                                <option value="down">↓ Down</option>
+                                <option value="neutral">→ Neutral</option>
+                            </select></div>
+                        <div class="fg"><label>Period</label><input type="text" id="niPeriod"
+                                placeholder="e.g. Feb 2026"></div>
+                        <div class="fg full"><label>Description (shown to clients)</label><input type="text" id="niDesc"
+                                placeholder="Brief description"></div>
+                    </div>
+                </div>
+                <div class="mfooter"><button class="btn btn-secondary" id="addIndModalCancel">Cancel</button><button
+                        class="btn btn-primary" id="saveNewIndBtn">Add Indicator</button></div>
+            </div>
+        </div>
+        <!-- ADD NEWS MODAL -->
+
+        <div class="modal-overlay" id="addNewsModal">
+            <div class="modal">
+                <div class="mhdr">
+                    <span class="mtitle" id="newsModalTitle">Add News Article</span>
+                    <button class="mclose" id="addNewsModalClose">✕</button>
+                </div>
+                <div class="mbody">
+                    <div class="form-grid">
+                        <div class="fg"><label>Category</label><input type="text" id="nnCategory"
+                                placeholder="e.g. Economy"></div>
+                        <div class="fg"><label>Date</label><input type="text" id="nnDate"
+                                placeholder="e.g. March 13, 2026"></div>
+                        <div class="fg full"><label>Headline</label><input type="text" id="nnTitle"
+                                placeholder="News headline"></div>
+                        <div class="fg full"><label>Excerpt</label><textarea id="nnExcerpt"
+                                placeholder="Brief summary shown to clients..."></textarea></div>
+                        <div class="fg full"><label>URL <span
+                                    style="font-weight:400;color:var(--text-secondary)">(optional — leave blank for no
+                                    link)</span></label><input type="text" id="nnUrl" placeholder="https://..."></div>
+                    </div>
+                </div>
+                <div class="mfooter">
+                    <button class="btn btn-secondary" id="addNewsModalCancel">Cancel</button>
+                    <button class="btn btn-primary" id="saveNewsBtn">Save Article</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW ADMIN MODAL -->
+        <div class="modal-overlay" id="newAdminModal">
+            <div class="modal">
+                <div class="mhdr"><span class="mtitle">Create Admin Account</span><button class="mclose"
+                        id="newAdminModalClose">✕</button></div>
+                <div class="mbody">
+                    <div class="form-grid" style="margin-bottom:1rem">
+                        <div class="fg"><label>First Name</label><input type="text" id="naFirst"
+                                placeholder="First name"></div>
+                        <div class="fg"><label>Last Name</label><input type="text" id="naLast" placeholder="Last name">
+                        </div>
+                        <div class="fg full"><label>Email</label><input type="email" id="naEmail"
+                                placeholder="admin@stiam.ng"></div>
+                        <div class="fg full"><label>Temporary Password</label><input type="text" id="naPass"
+                                placeholder="Min. 8 characters"></div>
+                    </div>
+                    <p style="font-size:0.82rem;font-weight:700;color:var(--brand-navy);margin-bottom:0.75rem">
+                        Permissions</p>
+                    <div class="perm-grid" id="newAdminPerms"></div>
+                </div>
+                <div class="mfooter"><button class="btn btn-secondary" id="newAdminModalCancel">Cancel</button><button
+                        class="btn btn-navy" id="createAdminBtn">Create Admin</button></div>
+            </div>
+        </div>
+
+        <!-- EDIT PERMS MODAL -->
+        <div class="modal-overlay" id="editAdminModal">
+            <div class="modal">
+                <div class="mhdr"><span class="mtitle" id="editAdminTitle">Edit Permissions</span><button class="mclose"
+                        id="editAdminModalClose">✕</button></div>
+                <div class="mbody">
+                    <div class="perm-grid" id="editPermGrid"></div>
+                </div>
+                <div class="mfooter"><button class="btn btn-secondary" id="editAdminModalCancel">Cancel</button><button
+                        class="btn btn-navy" id="savePermsBtn">Save</button></div>
+            </div>
+        </div>
+        <!-- CREDENTIALS MODAL -->
+        <div class="modal-overlay" id="credentialsModal">
+            <div class="modal" style="max-width:420px;">
+                <div class="mhdr">
+                    <span class="mtitle">✅ Account Created</span>
+                    <button class="mclose" id="credentialsModalClose">✕</button>
+                </div>
+                <div class="mbody">
+                    <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:1.25rem;">Share these login
+                        details with the client. They will be required to change their password on first login.</p>
+                    <div
+                        style="background:#f8fafc;border:1px solid var(--border-color);border-radius:12px;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;">
+                        <div>
+                            <div
+                                style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;margin-bottom:0.3rem;">
+                                Email Address</div>
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                                <span style="font-size:0.9rem;font-weight:600;color:var(--brand-navy);"
+                                    id="credEmail">—</span>
+                                <button onclick="copyCred('credEmail','copyEmailBtn')" id="copyEmailBtn"
+                                    style="flex-shrink:0;padding:0.3rem 0.75rem;border-radius:6px;border:1px solid var(--border-color);background:#fff;font-size:0.78rem;font-weight:600;cursor:pointer;color:var(--brand-navy);">Copy</button>
+                            </div>
+                        </div>
+                        <div style="border-top:1px solid var(--border-color);padding-top:1rem;">
+                            <div
+                                style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;margin-bottom:0.3rem;">
+                                Temporary Password</div>
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                                <span
+                                    style="font-size:1rem;font-weight:800;color:var(--brand-navy);letter-spacing:0.05em;"
+                                    id="credPassword">—</span>
+                                <button onclick="copyCred('credPassword','copyPassBtn')" id="copyPassBtn"
+                                    style="flex-shrink:0;padding:0.3rem 0.75rem;border-radius:6px;border:1px solid var(--border-color);background:#fff;font-size:0.78rem;font-weight:600;cursor:pointer;color:var(--brand-navy);">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        style="background:#fffbeb;border:1px solid #fbbf24;border-radius:10px;padding:0.75rem;margin-top:1rem;font-size:0.82rem;color:#92400e;">
+                        ⚠️ This password will not be shown again. Make sure to copy and share it now.
+                    </div>
+                </div>
+                <div class="mfooter" style="justify-content:space-between;">
+                    <button class="btn btn-secondary" onclick="copyBothCreds()" id="copyBothBtn">📋 Copy Both</button>
+                    <button class="btn btn-primary" id="credentialsDoneBtn">Done</button>
+                </div>
+            </div>
+        </div>
+        <!-- NEW CLIENT MODAL -->
+        <div class="modal-overlay" id="newClientModal">
+            <div class="modal">
+                <div class="mhdr">
+                    <span class="mtitle">Create Client Account</span>
+                    <button class="mclose" id="newClientModalClose">✕</button>
+                </div>
+                <div class="mbody">
+                    <div class="form-grid">
+                        <div class="fg">
+                            <label>First Name</label>
+                            <input type="text" id="ncFirst" placeholder="First name">
+                        </div>
+                        <div class="fg">
+                            <label>Last Name</label>
+                            <input type="text" id="ncLast" placeholder="Last name">
+                        </div>
+                        <div class="fg full">
+                            <label>Email</label>
+                            <input type="email" id="ncEmail" placeholder="client@example.com">
+                        </div>
+                        <div class="fg full">
+                            <label>Phone (Optional)</label>
+                            <input type="tel" id="ncPhone" placeholder="e.g. +234 800 000 0000">
+                        </div>
+                    </div>
+                    <div
+                        style="background: #eff6ff; border: 1px solid #3b82f6; border-radius: 10px; padding: 0.75rem; margin-top: 1rem; font-size: 0.82rem; color: #1e40af;">
+                        📧 <strong>Auto-Generated Password:</strong> A secure temporary password will be created and
+                        displayed after account creation. Client will be required to change it on first login.
+                    </div>
+                </div>
+                <div class="mfooter">
+                    <button class="btn btn-secondary" id="newClientModalCancel">Cancel</button>
+                    <button class="btn btn-primary" id="createClientBtn">Create Client Account</button>
+                </div>
+            </div>
+        </div>
+        <!-- PAYOUT BREAKDOWN MODAL -->
+        <div class="modal-overlay" id="payoutModal">
+            <div class="modal" style="max-width:640px;">
+                <div class="mhdr">
+                    <span class="mtitle">💰 Total Payout Due — Breakdown</span>
+                    <button class="mclose" id="payoutModalClose">✕</button>
+                </div>
+                <div class="mbody" id="payoutModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="AdminPage.js"></script>
+</body>
+
+</html>

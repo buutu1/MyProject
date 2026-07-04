@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment History - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                    <div>
+                        <h1 class="page-title">Investment History</h1>
+                        <p class="page-subtitle">All completed, liquidated and rolled-over investments</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SUMMARY STRIP -->
+            <div class="history-summary-strip" id="historySummary">
+                <div class="history-summary-card">
+                    <div class="hsc-label">Total Investments</div>
+                    <div class="hsc-value" id="hscTotal">—</div>
+                </div>
+                <div class="history-summary-card">
+                    <div class="hsc-label">Total Principal</div>
+                    <div class="hsc-value" id="hscPrincipal">—</div>
+                </div>
+                <div class="history-summary-card">
+                    <div class="hsc-label">Total Interest Earned</div>
+                    <div class="hsc-value" id="hscInterest" style="color:#16a34a;">—</div>
+                </div>
+                <div class="history-summary-card">
+                    <div class="hsc-label">Liquidated</div>
+                    <div class="hsc-value" id="hscLiquidated">—</div>
+                </div>
+                <div class="history-summary-card">
+                    <div class="hsc-label">Rolled Over</div>
+                    <div class="hsc-value" id="hscRolled">—</div>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="history-filters">
+                <select id="filterStatus" onchange="applyFilters()">
+                    <option value="">All Statuses</option>
+                    <option value="liquidated">Liquidated</option>
+                    <option value="rolled_over">Rolled Over</option>
+                    <option value="withdrawn">Withdrawn</option>
+                    <option value="matured">Matured</option>
+                </select>
+                <select id="filterProduct" onchange="applyFilters()">
+                    <option value="">All Products</option>
+                    <option value="money_market_note">Money Market Note</option>
+                    <option value="fixed_income_note">Fixed Income Note</option>
+                    <option value="dollar_note">Dollar Note</option>
+                </select>
+                <input type="text" id="filterSearch" placeholder="Search by ID or amount…" oninput="applyFilters()"
+                    style="min-width:200px;">
+            </div>
+
+            <!-- TABLE -->
+            <div class="history-table-wrap">
+                <table class="history-table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Principal</th>
+                            <th>Rate</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Duration</th>
+                            <th>Interest Earned</th>
+                            <th>Final Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="9" style="text-align:center;padding:3rem;color:var(--text-secondary);">
+                                Loading history…
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch } from "./api.js";
+        renderClientSidebar('history');
+        renderMobileNav('history');
+        import { renderMobileNav } from './mobile-nav.js';
+        import { renderClientSidebar } from './sidebar-client.js';
+
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // ── SIDEBAR ──────────────────────────────────────────────────────────
+
+
+        const sidebar = document.getElementById('sidebar');
+        const toggle = document.getElementById('sidebarToggle');
+        const mainContent = document.getElementById('mainContent');
+        const overlay = document.getElementById('sidebarOverlay');
+        const pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+
+        // Wait for sidebar to render before attaching toggle
+        setTimeout(() => {
+            const t = document.getElementById('sidebarToggle');
+            if (t) t.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        }, 50);
+
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+
+        // ── HELPERS ──────────────────────────────────────────────────────────
+        const PRODUCT_NAMES = {
+            money_market_note: 'Money Market Note',
+            fixed_income_note: 'Fixed Income Note',
+            dollar_note: 'Dollar Note'
+        };
+
+        function parseDate(val) {
+            if (!val) return null;
+            if (typeof val.toDate === 'function') return val.toDate();
+            if (val.seconds !== undefined) return new Date(val.seconds * 1000);
+            return new Date(val);
+        }
+
+        function fmtDate(ts) {
+            if (!ts) return '—';
+            const d = parseDate(ts);
+            if (!d || isNaN(d)) return '—';
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function fmt(amount, currency) {
+            if (amount == null || isNaN(Number(amount))) return '—';
+            const sym = currency === 'USD' ? '$' : '₦';
+            return sym + Number(amount).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function calcInterest(principal, rate, startDate, maturityDate) {
+            if (!startDate) return 0;
+            const start = parseDate(startDate);
+            const mature = parseDate(maturityDate);
+            if (!start) return 0;
+            const today = new Date();
+            const endDate = (mature && today > mature) ? mature : today;
+            const days = Math.max(0, Math.floor((endDate - start) / 86400000));
+            return parseFloat(((Number(principal) * Number(rate)) / 100 / 365 * days).toFixed(2));
+        }
+
+        // Get the actual end date depending on how the investment ended
+        function getEndDate(inv) {
+            if (inv.status === 'liquidated' && inv.liquidatedAt) return inv.liquidatedAt;
+            if (inv.status === 'rolled_over' && inv.rolledOverAt) return inv.rolledOverAt;
+            if (inv.status === 'withdrawn' && inv.withdrawnAt) return inv.withdrawnAt;
+            if (inv.status === 'matured' && inv.maturedAt) return inv.maturedAt;
+            return inv.maturityDate;
+        }
+
+        function getDuration(inv) {
+            const start = parseDate(inv.startDate);
+            const end = parseDate(getEndDate(inv));
+            if (!start || !end) return '—';
+            const days = Math.round((end - start) / 86400000);
+            if (days < 30) return `${days} days`;
+            const months = Math.floor(days / 30);
+            const rem = days % 30;
+            return rem > 0 ? `${months}mo ${rem}d` : `${months} months`;
+        }
+
+        // Derives the net interest paid to the client from the transaction records
+        function getNetFromTxns(investmentId, currency) {
+            const txns = txnMap[investmentId] || [];
+            // The payout transaction (liquidation/withdrawal/rollover_payout) holds the
+            // total amount out to the client. We subtract the principal to get net interest.
+            const payout = txns.find(t =>
+                ['liquidation', 'withdrawal', 'rollover_payout'].includes(t.type)
+            );
+            const grossTxn = txns.find(t =>
+                ['interest_payment', 'interest_earned'].includes(t.type)
+            );
+            const penaltyTxn = txns.find(t => t.type === 'penalty_deduction');
+            const whtTxn = txns.find(t => t.type === 'withholding_tax');
+
+            const gross = grossTxn ? Number(grossTxn.amount) : null;
+            const penalty = penaltyTxn ? Number(penaltyTxn.amount) : 0;
+            const wht = whtTxn ? Number(whtTxn.amount) : 0;
+            const net = gross !== null
+                ? parseFloat((gross - penalty - wht).toFixed(2))
+                : null;
+
+            return { gross, penalty, wht, net, hasTxns: gross !== null };
+        }
+
+        // Opens the breakdown dialog for a given investment
+        window.openBreakdown = function (investmentId) {
+            const inv = allHistory.find(i => i.id === investmentId);
+            if (!inv) return;
+
+            const { gross, penalty, wht, net, hasTxns } = getNetFromTxns(investmentId, inv.currency);
+
+            // Fall back to calculated values if transaction records aren't available yet
+            const calcGross = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const displayGross = hasTxns ? gross : calcGross;
+            const displayPenalty = hasTxns ? penalty : (inv.status === 'liquidated' ? parseFloat((calcGross * 0.25).toFixed(2)) : 0);
+            const afterPenalty = parseFloat(((displayGross || 0) - displayPenalty).toFixed(2));
+            const displayWht = hasTxns ? wht : parseFloat((afterPenalty * 0.10).toFixed(2));
+            const displayNet = hasTxns ? net : parseFloat((afterPenalty - displayWht).toFixed(2));
+
+            const isLiquidated = inv.status === 'liquidated';
+            const c = inv.currency;
+
+            document.getElementById('breakdownContent').innerHTML = `
+                <div style="margin-bottom:1.25rem;">
+                    <div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.3rem;">
+                        ${PRODUCT_NAMES[inv.productType] || inv.productType} · ID: ${inv.id.substring(0, 8).toUpperCase()}
+                    </div>
+                    <div style="font-weight:700;font-size:1.1rem;color:#033669;">Interest Breakdown</div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:0;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;font-size:0.875rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.1rem;background:#f8fafc;">
+                        <span style="color:#64748b;">Gross Interest Earned</span>
+                        <span style="font-weight:600;color:#033669;">${fmt(displayGross, c)}</span>
+                    </div>
+                    ${isLiquidated && displayPenalty > 0 ? `
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.1rem;border-top:1px solid #f1f5f9;">
+                        <span style="color:#b91c1c;">Early Liquidation Penalty (25%)</span>
+                        <span style="font-weight:600;color:#b91c1c;">− ${fmt(displayPenalty, c)}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.1rem;border-top:1px solid #f1f5f9;background:#fff8f8;">
+                        <span style="color:#64748b;">Interest After Penalty</span>
+                        <span style="font-weight:600;color:#033669;">${fmt(afterPenalty, c)}</span>
+                    </div>` : ''}
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.1rem;border-top:1px solid #f1f5f9;">
+                        <span style="color:#b91c1c;">Withholding Tax (10%)</span>
+                        <span style="font-weight:600;color:#b91c1c;">− ${fmt(displayWht, c)}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;border-top:2px solid #e5e7eb;background:#f0fdf4;">
+                        <span style="font-weight:700;color:#033669;">Net Interest Paid Out</span>
+                        <span style="font-weight:800;font-size:1rem;color:#16a34a;">${fmt(displayNet, c)}</span>
+                    </div>
+                </div>
+
+                <div style="margin-top:1rem;padding:0.85rem 1rem;background:#eff6ff;border-radius:10px;font-size:0.8rem;color:#1d4ed8;line-height:1.5;">
+                    ${isLiquidated
+                    ? '⚠️ A 25% penalty was applied to gross interest because this investment was liquidated before maturity.'
+                    : '✅ No penalty was applied. WHT (10%) was deducted from gross interest as required by law.'}
+                    ${!hasTxns ? '<br><br>ℹ️ Figures are estimated — transaction records are being retrieved.' : ''}
+                </div>
+
+                <button onclick="closeBreakdown()" style="width:100%;margin-top:1.25rem;padding:0.75rem;background:linear-gradient(135deg,#033669,#0554a0);color:#fff;border:none;border-radius:10px;font-weight:600;font-size:0.9rem;cursor:pointer;font-family:'Inter',sans-serif;">
+                    Close
+                </button>
+            `;
+
+            const overlay = document.getElementById('breakdownOverlay');
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeBreakdown = function () {
+            document.getElementById('breakdownOverlay').style.display = 'none';
+            document.body.style.overflow = '';
+        };
+
+        function getStatusBadge(status) {
+            const map = {
+                liquidated: { cls: 'hist-badge-liquidated', label: 'Liquidated' },
+                rolled_over: { cls: 'hist-badge-rolled', label: 'Rolled Over' },
+                withdrawn: { cls: 'hist-badge-withdrawn', label: 'Withdrawn' },
+                matured: { cls: 'hist-badge-matured', label: 'Matured' },
+            };
+            const s = map[status] || { cls: 'hist-badge-matured', label: status || '—' };
+            return `<span class="hist-badge ${s.cls}">${s.label}</span>`;
+        }
+
+        // ── STATE ─────────────────────────────────────────────────────────────
+        let allHistory = [];
+        let txnMap = {}; // investmentId → transactions array
+
+        // ── RENDER ────────────────────────────────────────────────────────────
+        function renderTable(invs) {
+            const tbody = document.getElementById('historyTableBody');
+            if (invs.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            <div class="history-empty">
+                                <div class="history-empty-icon">📋</div>
+                                <div style="font-weight:600;margin-bottom:0.4rem;">No investments found</div>
+                                <div style="font-size:0.85rem;">Try adjusting your filters</div>
+                            </div>
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = invs.map(inv => {
+                // Use net interest from transactions if available, fall back to calculated gross
+                const { gross: txnGross, penalty: txnPenalty, wht: txnWht, net: txnNet, hasTxns } = getNetFromTxns(inv.id, inv.currency);
+                const calcGross = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+                const displayNet = hasTxns && txnNet !== null ? txnNet : (() => {
+                    const g = calcGross;
+                    const p = inv.status === 'liquidated' ? parseFloat((g * 0.25).toFixed(2)) : 0;
+                    const afterP = parseFloat((g - p).toFixed(2));
+                    const w = parseFloat((afterP * 0.10).toFixed(2));
+                    return parseFloat((afterP - w).toFixed(2));
+                })();
+                const finalValue = Number(inv.principal) + displayNet;
+                const endDate = getEndDate(inv);
+                const shortId = inv.id.substring(0, 8).toUpperCase();
+
+                return `
+                    <tr>
+                        <td data-label="Product">
+                            <div class="td-product">${PRODUCT_NAMES[inv.productType] || inv.productType}</div>
+                            <div class="td-id">ID: ${shortId}</div>
+                        </td>
+                        <td data-label="Principal" class="td-amount">${fmt(inv.principal, inv.currency)}</td>
+                        <td data-label="Rate">${inv.interestRate}% p.a.</td>
+                        <td data-label="Start Date">${fmtDate(inv.startDate)}</td>
+                        <td data-label="End Date">${fmtDate(endDate)}</td>
+                        <td data-label="Duration">${getDuration(inv)}</td>
+                       <td data-label="Interest Earned">
+                            <span class="td-interest" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;" onclick="openBreakdown('${inv.id}')" title="Click to see gross, deductions and net breakdown">
+                                ${fmt(displayNet, inv.currency)}
+                            </span>
+                            <span onclick="openBreakdown('${inv.id}')" style="font-size:0.72rem;color:#64748b;margin-left:0.3rem;cursor:pointer;" title="Click to see breakdown">ⓘ</span>
+                        </td>
+                        <td data-label="Final Value" class="td-amount">${fmt(finalValue, inv.currency)}</td>
+                        <td data-label="Status">${getStatusBadge(inv.status)}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function renderSummary(invs) {
+            const total = invs.length;
+            const liquidated = invs.filter(i => i.status === 'liquidated').length;
+            const rolled = invs.filter(i => i.status === 'rolled_over').length;
+
+            // Sum principals and interest separately by currency
+            let principalNGN = 0, principalUSD = 0;
+            let interestNGN = 0, interestUSD = 0;
+            invs.forEach(inv => {
+                const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+                if (inv.currency === 'USD') {
+                    principalUSD += Number(inv.principal);
+                    interestUSD += interest;
+                } else {
+                    principalNGN += Number(inv.principal);
+                    interestNGN += interest;
+                }
+            });
+
+            // Display NGN if any, otherwise USD
+            const principalDisplay = principalNGN > 0
+                ? fmt(principalNGN, 'NGN')
+                : fmt(principalUSD, 'USD');
+            const interestDisplay = interestNGN > 0
+                ? fmt(interestNGN, 'NGN')
+                : fmt(interestUSD, 'USD');
+
+            document.getElementById('hscTotal').textContent = total;
+            document.getElementById('hscPrincipal').textContent = principalDisplay;
+            document.getElementById('hscInterest').textContent = interestDisplay;
+            document.getElementById('hscLiquidated').textContent = liquidated;
+            document.getElementById('hscRolled').textContent = rolled;
+        }
+
+        window.applyFilters = function () {
+            const status = document.getElementById('filterStatus').value;
+            const product = document.getElementById('filterProduct').value;
+            const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+            const filtered = allHistory.filter(inv => {
+                if (status && inv.status !== status) return false;
+                if (product && inv.productType !== product) return false;
+                if (search) {
+                    const id = inv.id.substring(0, 8).toUpperCase();
+                    const amount = String(inv.principal);
+                    if (!id.toLowerCase().includes(search) && !amount.includes(search)) return false;
+                }
+                return true;
+            });
+
+            renderTable(filtered);
+        };
+
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── AUTH + LOAD ────────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async user => {
+            if (!user) { window.location.href = 'index.html'; return; }
+
+            try {
+                const [portfolioRes, txnRes] = await Promise.all([
+                    apiFetch('/portfolio'),
+                    apiFetch('/transactions'),
+                ]);
+                const data = portfolioRes.data;
+                // Build a map of investmentId → array of transactions
+                txnMap = {};
+                (txnRes.data.transactions || []).forEach(t => {
+                    if (!t.investmentId) return;
+                    if (!txnMap[t.investmentId]) txnMap[t.investmentId] = [];
+                    txnMap[t.investmentId].push(t);
+                });
+                const PAST_STATUSES = ['liquidated', 'rolled_over', 'withdrawn', 'matured'];
+                allHistory = data.investments.filter(inv => PAST_STATUSES.includes(inv.status));
+
+                // Sort newest end date first
+                allHistory.sort((a, b) => {
+                    const aDate = parseDate(getEndDate(a)) || new Date(0);
+                    const bDate = parseDate(getEndDate(b)) || new Date(0);
+                    return bDate - aDate;
+                });
+
+                renderSummary(allHistory);
+                renderTable(allHistory);
+            } catch (err) {
+                console.error('History load error:', err);
+                document.getElementById('historyTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:3rem;color:#f5576c;">
+                            Error loading investment history. Please refresh.
+                        </td>
+                    </tr>`;
+            }
+        });
+
+        // ── LOGOUT ────────────────────────────────────────────────────────────
+        document.addEventListener('click', async e => {
+            if (e.target.closest('#logoutBtn')) {
+                e.preventDefault();
+                await signOut(auth);
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <!-- BREAKDOWN DIALOG -->
+    <div id="breakdownOverlay" onclick="closeBreakdown()"
+        style="display:none;position:fixed;inset:0;background:rgba(3,54,105,0.45);z-index:9000;align-items:center;justify-content:center;">
+        <div onclick="event.stopPropagation()"
+            style="background:#fff;border-radius:20px;padding:2rem;max-width:420px;width:90%;box-shadow:0 24px 64px rgba(3,54,105,0.2);position:relative;">
+            <button onclick="closeBreakdown()"
+                style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#64748b;line-height:1;">✕</button>
+            <div id="breakdownContent"></div>
+        </div>
+    </div>
+</body>
+
+</html>

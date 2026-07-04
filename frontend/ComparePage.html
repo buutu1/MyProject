@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Guide - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <h1 class="page-title">Rate Guide</h1>
+                <p class="page-subtitle">Current interest rates for all STIAM investment products</p>
+            </header>
+
+            <div id="rateLoadingMsg">Loading current rates...</div>
+            <div id="rateContent" style="display:none;">
+
+                <!-- Hero summary -->
+                <div class="rate-hero">
+                    <h2>STIAM Fixed Deposit Placement Rate Guide</h2>
+                    <p>Interest Rate Schedule — effective as at <span id="rateEffectiveDate">—</span></p>
+                    <div class="rate-hero-grid">
+                        <div class="rate-hero-card">
+                            <div class="rhc-label">Money Market Fund</div>
+                            <div class="rhc-value" id="heroMMR">10%</div>
+                            <div class="rhc-sub">p.a. flat rate · NGN</div>
+                        </div>
+                        <div class="rate-hero-card">
+                            <div class="rhc-label">Dollar Note</div>
+                            <div class="rhc-value" id="heroDNR">12%</div>
+                            <div class="rhc-sub">p.a. flat rate · USD</div>
+                        </div>
+                        <div class="rate-hero-card">
+                            <div class="rhc-label">Fixed Income Note</div>
+                            <div class="rhc-value" id="heroFINMin">6%</div>
+                            <div class="rhc-sub">to <span id="heroFINMax">14.5%</span> p.a. · NGN</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Money Market Note -->
+                <div class="product-section">
+                    <div class="product-section-header">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.25rem;">
+                                <div class="product-section-title">Money Market Fund</div>
+                                <span class="product-badge-large badge-ngn">NGN</span>
+                                <span class="product-badge-large badge-flat">Flat Rate</span>
+                            </div>
+                            <div class="product-section-sub">Standard flat rate — no tiering by amount or tenor</div>
+                        </div>
+                    </div>
+                    <div class="flat-rate-display">
+                        <div>
+                            <div class="flat-rate-big"><span id="mmRate">10</span><span>% p.a.</span></div>
+                        </div>
+                        <div class="flat-rate-meta">
+                            <div class="flat-rate-meta-item"> <strong>Currency:</strong> Nigerian Naira (₦)</div>
+                            <div class="flat-rate-meta-item"> <strong>Interest paid:</strong> At maturity</div>
+                            <div class="flat-rate-meta-item"> <strong>Early exit:</strong> Subject to 10% penalty on
+                                interest</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dollar Note -->
+                <div class="product-section">
+                    <div class="product-section-header">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.25rem;">
+                                <div class="product-section-title">Dollar Note</div>
+                                <span class="product-badge-large badge-usd">USD</span>
+                                <span class="product-badge-large badge-flat">Flat Rate</span>
+                            </div>
+                            <div class="product-section-sub">Standard flat rate — no tiering by amount or tenor</div>
+                        </div>
+                    </div>
+                    <div class="flat-rate-display">
+                        <div>
+                            <div class="flat-rate-big"><span id="dnRate">12</span><span>% p.a.</span></div>
+                        </div>
+                        <div class="flat-rate-meta">
+                            <div class="flat-rate-meta-item"> <strong>Currency:</strong> US Dollar ($)</div>
+                            <div class="flat-rate-meta-item"> <strong>Interest paid:</strong> At maturity</div>
+                            <div class="flat-rate-meta-item"> <strong>Early exit:</strong> Subject to 10% penalty on
+                                interest</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fixed Income Note Tier Table -->
+                <div class="product-section">
+                    <div class="product-section-header">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.25rem;">
+                                <div class="product-section-title">Fixed Income Note (Fixed Deposit)</div>
+                                <span class="product-badge-large badge-ngn">NGN</span>
+                                <span class="product-badge-large" style="background:#f3e8ff;color:#6b21a8;">Tiered
+                                    Rates</span>
+                            </div>
+                            <div class="product-section-sub">Rate depends on investment amount and chosen tenor</div>
+                        </div>
+                    </div>
+                    <div class="tier-table-wrap">
+                        <table class="tier-table">
+                            <thead>
+                                <tr>
+                                    <th>Amount</th>
+                                    <th>30 Days</th>
+                                    <th>60 Days</th>
+                                    <th>90 Days</th>
+                                    <th>180 Days</th>
+                                    <th>365 Days</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tierTableBody">
+                                <tr>
+                                    <td colspan="6"
+                                        style="text-align:center;padding:1.5rem;color:var(--text-secondary);">Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="note-box">
+                        <strong>📌 Notes:</strong>
+                        The interest rate is subject to adjustment in accordance with prevailing money market
+                        conditions.
+                        We are open to further rate negotiations for higher investment volumes, specifically from ₦100
+                        million and above.
+                        All rates shown are per annum (p.a.) before applicable withholding tax (WHT).
+                    </div>
+                </div>
+
+            </div><!-- end rateContent -->
+        </main>
+    </div>
+
+    <script type="module">
+
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch, apiFetchCached } from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('compare');
+        renderMobileNav('compare');
+        import { renderMobileNav } from './mobile-nav.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Default rate data (fallback if Firestore not yet populated)
+        const DEFAULT_RATES = {
+            money_market_note: 10,
+            dollar_note: 12,
+            fixed_income_tiers: [
+                { label: '₦250k – ₦999k', d30: 6.00, d60: 6.25, d90: 6.50, d180: 6.60, d365: 6.75 },
+                { label: '₦1M – ₦4.99M', d30: 7.00, d60: 7.25, d90: 7.50, d180: 7.60, d365: 7.75 },
+                { label: '₦5M – ₦9.99M', d30: 8.00, d60: 8.25, d90: 8.50, d180: 8.60, d365: 8.75 },
+                { label: '₦10M – ₦19.99M', d30: 9.00, d60: 9.25, d90: 9.50, d180: 9.60, d365: 9.75 },
+                { label: '₦20M – ₦49.99M', d30: 10.00, d60: 10.25, d90: 10.50, d180: 10.75, d365: 11.00 },
+                { label: '₦50M – ₦99.99M', d30: 11.00, d60: 11.50, d90: 12.00, d180: 12.50, d365: 13.00 },
+                { label: '₦100M & above', d30: 13.00, d60: 13.25, d90: 13.50, d180: 14.00, d365: 14.50 },
+            ],
+            updatedAt: null
+        };
+
+        async function loadRates() {
+            let rates = DEFAULT_RATES;
+            try {
+                const { data } = await apiFetchCached('/rates', 600); // cache for 10 minutes
+                if (data) rates = { ...DEFAULT_RATES, ...data };
+            } catch (e) { console.warn('Using default rates', e); }
+            renderRates(rates);
+        }
+
+        function renderRates(rates) {
+            const mmr = Number(rates.money_market_note) || 10;
+            const dnr = Number(rates.dollar_note) || 12;
+            const tiers = rates.fixed_income_tiers || DEFAULT_RATES.fixed_income_tiers;
+
+            document.getElementById('mmRate').textContent = mmr;
+            document.getElementById('dnRate').textContent = dnr;
+            document.getElementById('heroMMR').textContent = mmr + '%';
+            document.getElementById('heroDNR').textContent = dnr + '%';
+
+            // Hero FIN range
+            const allRates = tiers.flatMap(t => [t.d30, t.d60, t.d90, t.d180, t.d365]).filter(Boolean);
+            if (allRates.length) {
+                document.getElementById('heroFINMin').textContent = Math.min(...allRates).toFixed(2) + '%';
+                document.getElementById('heroFINMax').textContent = Math.max(...allRates).toFixed(2) + '%';
+            }
+
+            // Updated date
+            if (rates.updatedAt) {
+                const d = rates.updatedAt.toDate ? rates.updatedAt.toDate() : new Date(rates.updatedAt.seconds * 1000);
+                document.getElementById('rateEffectiveDate').textContent = d.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+            } else {
+                document.getElementById('rateEffectiveDate').textContent = 'latest update';
+            }
+
+            // Find max rate for highlighting
+            const maxRate = Math.max(...allRates);
+
+            // Tier table
+            const tbody = document.getElementById('tierTableBody');
+            tbody.innerHTML = tiers.map(t => {
+                const cells = ['d30', 'd60', 'd90', 'd180', 'd365'].map(k => {
+                    const v = Number(t[k] || 0);
+                    const isBest = v === maxRate;
+                    return `<td class="rate-cell${isBest ? ' best' : ''}">${v.toFixed(2)}%</td>`;
+                }).join('');
+                return `<tr><td>${t.label}</td>${cells}</tr>`;
+            }).join('');
+
+            document.getElementById('rateLoadingMsg').style.display = 'none';
+            document.getElementById('rateContent').style.display = 'block';
+        }
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── SIDEBAR ───────────────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            await loadRates();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (err) { alert('Error logging out. Please try again.'); }
+        });
+    </script>
+
+</body>
+
+</html>

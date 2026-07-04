@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Insights - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+
+            <header class="page-header">
+                <h1 class="page-title">Market Insights</h1>
+                <p class="page-subtitle">Stay informed with market trends and investment opportunities</p>
+            </header>
+
+            <section class="market-grid" id="marketGrid"></section>
+
+            <section class="insights-section">
+                <h2 class="section-title">&#128204; What This Means for Your Portfolio</h2>
+                <div id="insightsList"></div>
+            </section>
+
+            <section class="insights-section">
+                <h2 class="section-title">Market News &amp; Updates</h2>
+                <div class="news-grid" id="newsGrid"></div>
+            </section>
+
+            <p id="lastUpdated" style="color:var(--text-secondary);font-size:0.8rem;padding:0.5rem 0 2rem;"></p>
+        </main>
+    </div>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch } from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('market');
+        renderMobileNav('market');
+        import { renderMobileNav } from './mobile-nav.js';
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // ── SIDEBAR ───────────────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        // ── FALLBACK DATA (seeded to Firestore on first load) ─────────────────
+        const FALLBACK_INDICATORS = [
+            { name: 'NGN/USD Official Exchange Rate', value: '₦1,580', change: '↓ -2.3% This week', trend: 'down' },
+            { name: 'NGN/USD Parallel Exchange Rate', value: '₦1,600', change: '↓ -2.3% This week', trend: 'down' },
+            { name: 'CBN Interest Rate', value: '22.75%', change: '↑ +0.5% This month', trend: 'up' },
+            { name: 'Inflation Rate', value: '28.2%', change: '↓ -1.8% YoY', trend: 'down' },
+            { name: 'Crude Oil (Brent)', value: '$82.45', change: '↑ +3.2% Today', trend: 'up' },
+            { name: 'FX Reserves', value: '$38.7B', change: '↑ +3.2% Today', trend: 'up' },
+            { name: 'GDP Growth Rate', value: '3.46%', change: '↑ +3.2% Today', trend: 'up' },
+        ];
+        const FALLBACK_INSIGHTS = [
+            { title: 'High Interest Rates', body: 'Support strong fixed income returns. STI portfolios benefit from elevated T-Bill and money market yields.', meta: 'Updated 2 hours ago • Investment Strategy' },
+            { title: 'Elevated Inflation', body: 'Real returns remain positive as our portfolio rates exceed CPI — protecting your purchasing power.', meta: 'Updated 5 hours ago • Risk Management' },
+            { title: 'Stable Reserves', body: 'Growing external reserves signal reduced risk of acute FX volatility over the medium term.', meta: 'Updated 1 day ago • Portfolio Balance' },
+        ];
+        const FALLBACK_NEWS = [
+            { category: 'Economy', title: 'CBN Raises MPR by 50 Basis Points', excerpt: 'The Central Bank of Nigeria has increased the Monetary Policy Rate to combat inflation, signaling tighter monetary policy ahead.', date: 'March 3, 2026', url: '#' },
+            { category: 'Investment', title: 'Fixed Income Products Outperform Equities', excerpt: 'Nigerian fixed income instruments have delivered superior risk-adjusted returns in Q1 2026 compared to equity markets.', date: 'March 1, 2026', url: '#' },
+            { category: 'Global Markets', title: 'Oil Prices Surge on Supply Concerns', excerpt: 'Brent crude oil prices have climbed above $82 per barrel amid geopolitical tensions and supply chain disruptions.', date: 'February 28, 2026', url: '#' },
+        ];
+
+        // ── RENDER ────────────────────────────────────────────────────────────
+        function renderIndicators(items) {
+            document.getElementById('marketGrid').innerHTML = items.map(ind => {
+                const title = ind.title || ind.name || '';
+                const direction = ind.direction || (ind.trend === 'up' ? 'positive' : ind.trend === 'down' ? 'negative' : 'neutral');
+                const borderColor = direction === 'positive' ? '#16a34a' : direction === 'negative' ? '#f5576c' : '#6b7a90';
+                return `
+        <div class="market-card" style="--card-accent:${borderColor}">
+            <h3 class="market-title">${title}</h3>
+            <div class="market-value">${ind.value || ''}</div>
+            <span class="market-change ${direction}">${ind.change || ''}</span>
+        </div>`;
+            }).join('');
+        }
+
+        function renderInsights(items) {
+            document.getElementById('insightsList').innerHTML = items.map(ins => `
+        <div class="insight-item">
+            <div class="insight-content">
+                <h3>${ins.title}</h3>
+                <p>${ins.body}</p>
+                <span class="insight-meta">${ins.meta}</span>
+            </div>
+        </div>`).join('');
+        }
+
+        function renderNews(items) {
+            document.getElementById('newsGrid').innerHTML = items.map(n => `
+        <div class="news-card">
+            <div class="news-content">
+                <span class="news-category">${n.category}</span>
+                <h3 class="news-title">${n.title}</h3>
+                <p class="news-excerpt">${n.excerpt}</p>
+                <div class="news-footer">
+                    <span class="news-date">${n.date}</span>
+                    ${n.url && n.url !== '#'
+                    ? `<a href="${n.url}" target="_blank" rel="noopener" class="read-more">Read More →</a>`
+                    : `<span class="read-more" style="opacity:0.4;cursor:default;">Read More →</span>`}
+                </div>
+            </div>
+        </div>`).join('');
+        }
+
+        function showLastUpdated(ts) {
+            if (!ts) return;
+            const d = ts.toDate ? ts.toDate() : new Date(ts);
+            document.getElementById('lastUpdated').textContent =
+                'Last updated: ' + d.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        // ── LOAD ──────────────────────────────────────────────────────────────
+        function renderLoadingState() {
+            const skeletonCard = `
+        <div class="market-card" style="--card-accent:#6b7a90">
+            <div class="skeleton" style="height:1rem;width:60%;margin-bottom:0.75rem;border-radius:4px;background:var(--skeleton-bg,#e2e8f0);animation:pulse 1.5s infinite;"></div>
+            <div class="skeleton" style="height:1.8rem;width:40%;margin-bottom:0.5rem;border-radius:4px;background:var(--skeleton-bg,#e2e8f0);animation:pulse 1.5s infinite;"></div>
+            <div class="skeleton" style="height:0.8rem;width:50%;border-radius:4px;background:var(--skeleton-bg,#e2e8f0);animation:pulse 1.5s infinite;"></div>
+        </div>`;
+            document.getElementById('marketGrid').innerHTML = Array(7).fill(skeletonCard).join('');
+            document.getElementById('insightsList').innerHTML = '<p style="color:var(--text-secondary)">Loading insights...</p>';
+            document.getElementById('newsGrid').innerHTML = '<p style="color:var(--text-secondary)">Loading news...</p>';
+        }
+
+        async function loadMarketData() {
+            renderLoadingState();  // ← show skeleton, NOT hardcoded data
+            try {
+                const { data } = await apiFetch('/market');
+                if (data.indicators?.length) renderIndicators(data.indicators);
+                else renderIndicators(FALLBACK_INDICATORS);  // only fallback if API has no data
+
+                if (data.insights?.length) renderInsights(data.insights);
+                else renderInsights(FALLBACK_INSIGHTS);
+
+                if (data.news?.length) renderNews(data.news);
+                else renderNews(FALLBACK_NEWS);
+
+                if (data.updatedAt) showLastUpdated(data.updatedAt);
+            } catch (err) {
+                console.error('Error loading market data:', err);
+                // API failed — now use fallback
+                renderIndicators(FALLBACK_INDICATORS);
+                renderInsights(FALLBACK_INSIGHTS);
+                renderNews(FALLBACK_NEWS);
+            }
+        }
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── AUTH ──────────────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            await loadMarketData();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (err) { alert('Error logging out. Please try again.'); }
+        });
+    </script>
+</body>
+
+</html>

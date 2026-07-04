@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <h1 class="page-title">My Portfolio</h1>
+                <p class="page-subtitle">Detailed view of your investment holdings and performance</p>
+            </header>
+
+            <section class="allocation-section">
+                <h2 class="section-title">Asset Allocation</h2>
+                <div class="allocation-grid">
+                    <div class="donut-chart">
+                        <svg class="donut-svg" width="300" height="300" viewBox="0 0 300 300" id="donutSvg"></svg>
+                        <div class="donut-center">
+                            <div class="donut-total-label">Total Value</div>
+                            <div class="donut-total-value" id="donutTotalValue">&#8212;</div>
+                        </div>
+                    </div>
+                    <div class="allocation-legend" id="allocationLegend"></div>
+                </div>
+            </section>
+
+            <section class="metrics-section">
+                <h2 class="section-title">Performance Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricAvgRate">&#8212;</div>
+                        <div class="metric-label">Average Return</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricTotalEarnings">&#8212;</div>
+                        <div class="metric-label">Total Earnings</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricActiveCount">&#8212;</div>
+                        <div class="metric-label">Active Products</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-header-row">
+                    <h2 class="section-title">Investment Details</h2>
+                    <button onclick="openNewInvestmentModal()"
+                        style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.65rem 1.4rem;background:linear-gradient(135deg,#f68634,#e07520);color:white;border-radius:10px;font-weight:600;font-size:0.88rem;border:none;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:all 0.3s;">+
+                        New Investment</button>
+                </div>
+                <div class="investments-grid" id="investmentsGrid">
+                    <p style="color:var(--text-secondary);padding:1rem;">Loading investments...</p>
+                </div>
+            </section>
+            <!-- PAST INVESTMENTS LINK -->
+            <section id="maturedSection" style="display:none;margin-top:2rem;">
+                <div
+                    style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--card-bg,#fff);border:1px solid var(--border-color,#e5e7eb);border-radius:16px;padding:1.25rem 1.5rem;">
+                    <div>
+                        <div style="font-weight:700;font-size:1rem;color:var(--brand-navy,#033669);">Past Investments
+                        </div>
+                        <div id="pastInvCount" style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.2rem;">
+                            View your completed, liquidated and rolled-over investments</div>
+                    </div>
+                    <a href="InvestmentHistoryPage.html"
+                        style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.65rem 1.4rem;background:linear-gradient(135deg,#033669,#0554a0);color:white;border-radius:10px;font-weight:600;font-size:0.88rem;text-decoration:none;white-space:nowrap;">
+                        View History →
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- NEW INVESTMENT MODAL -->
+    <div class="modal-overlay" id="newInvestmentModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('newInvestmentModal')">&#10005;</button>
+            <div id="newInvestmentContent">
+                <div class="modal-icon topup">💼</div>
+                <h2 class="modal-title">New Investment</h2>
+                <p class="modal-subtitle">Select a product and fill in your details. Our team will review and set up
+                    your investment.</p>
+                <div class="modal-field">
+                    <label>Product</label>
+                    <select id="niProduct">
+                        <option value="">Select a product</option>
+                        <option value="money_market_note">Money Market Note </option>
+                        <option value="fixed_income_note">Fixed Income Note </option>
+                        <option value="dollar_note">Dollar Note </option>
+                    </select>
+                </div>
+                <div class="modal-field">
+                    <label>Amount</label>
+                    <input type="number" id="niAmount" placeholder="e.g. 1000000" min="250000" step="1000">
+                    <p class="field-hint" style="font-size:0.73rem;color:var(--text-secondary);margin-top:0.3rem;">
+                        Minimum investment: ₦250,000</p>
+                </div>
+                <div class="modal-field">
+                    <label>Preferred Start Date</label>
+                    <input type="date" id="niStartDate">
+                </div>
+                <div class="modal-field">
+                    <label>Tenure</label>
+                    <select id="niTenure">
+                        <option value="">Select product first</option>
+                    </select>
+                    <p class="field-hint" id="niTenureHint"></p>
+                </div>
+                <div class="modal-field">
+                    <label>Additional Notes (optional)</label>
+                    <textarea id="niNotes" rows="2" placeholder="Any special instructions..."></textarea>
+                </div>
+                <div class="modal-info-box">📋 Once submitted, our team will review your request and reach out with
+                    payment instructions. You'll be notified via email and in-app.</div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel"
+                        onclick="closeModal('newInvestmentModal')">Cancel</button>
+                    <button class="modal-btn modal-btn-orange" onclick="proceedToPayment()">Next: Payment Details
+                        →</button>
+                </div>
+            </div>
+            <!-- STEP 2: PAYMENT DETAILS -->
+            <div id="newInvestmentStep2" style="display:none;">
+                <div class="modal-icon topup">🏦</div>
+                <h2 class="modal-title">Make Payment</h2>
+                <p class="modal-subtitle">Transfer your investment amount to the account below, then upload your payment
+                    receipt.</p>
+                <div
+                    style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;">
+                    <div
+                        style="font-size:0.75rem;font-weight:700;color:#1e40af;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.85rem;">
+                        Payment Account Details</div>
+                    <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:0.82rem;color:#64748b;">Bank Name</span>
+                            <span style="font-size:0.88rem;font-weight:700;color:#1e40af;" id="payBankName">—</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:0.82rem;color:#64748b;">Account Number</span>
+                            <div style="display:flex;align-items:center;gap:0.5rem;">
+                                <span style="font-size:1rem;font-weight:800;color:#1e40af;letter-spacing:0.08em;"
+                                    id="payAcctNumber">—</span>
+                                <button id="copyAcctBtn" onclick="copyAcctNumber()"
+                                    style="background:none;border:none;cursor:pointer;color:#64748b;font-size:0.75rem;padding:0.2rem 0.4rem;border-radius:4px;border:1px solid #e2e8f0;">Copy</button>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:0.82rem;color:#64748b;">Account Name</span>
+                            <span style="font-size:0.88rem;font-weight:700;color:#1e40af;" id="payAcctName">—</span>
+                        </div>
+                        <div
+                            style="border-top:1px solid #bfdbfe;padding-top:0.65rem;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="font-size:0.82rem;color:#64748b;">Amount to Pay</span>
+                            <span style="font-size:1rem;font-weight:800;color:#f68634;" id="payAmount">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>Upload Payment Receipt <span style="color:#f5576c">*</span></label>
+                    <div id="receiptDropZone" onclick="document.getElementById('receiptFile').click()"
+                        style="border:2px dashed #bfdbfe;border-radius:10px;padding:1.5rem;text-align:center;cursor:pointer;background:#f8fafc;transition:border-color 0.2s;">
+                        <div style="font-size:1.5rem;margin-bottom:0.4rem;">📎</div>
+                        <div style="font-size:0.85rem;font-weight:600;color:#1e40af;" id="receiptFileName">Click to
+                            upload receipt</div>
+                        <div style="font-size:0.75rem;color:#64748b;margin-top:0.2rem;">PNG, JPG or PDF — max 5MB</div>
+                    </div>
+                    <input type="file" id="receiptFile" accept="image/*,.pdf" style="display:none;">
+                </div>
+                <div class="modal-info-box">📋 Your request will be confirmed once our team verifies your payment.
+                    You'll be notified via email and in-app.</div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" onclick="goBackToStep1()">← Back</button>
+                    <button class="modal-btn modal-btn-orange" onclick="submitNewInvestment()">Submit Request →</button>
+                </div>
+            </div>
+
+            <div class="modal-success" id="newInvestmentSuccess">
+                <div class="success-icon">✓</div>
+                <h3>Request Submitted!</h3>
+                <p>Your new investment request has been received along with your payment receipt. Our team will confirm
+                    within 1–2 business days.</p>
+                <button class="modal-btn modal-btn-orange" style="width:100%;"
+                    onclick="closeModal('newInvestmentModal')">Done</button>
+            </div>
+        </div>
+    </div>
+    <!-- ROLLOVER MODAL -->
+    <div class="modal-overlay" id="rolloverModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('rolloverModal')">&#10005;</button>
+            <div id="rolloverContent">
+                <div class="modal-icon rollover">&#128260;</div>
+                <h2 class="modal-title">Rollover Investment</h2>
+                <p class="modal-subtitle">Your investment has matured. Choose what to roll over into the same product.
+                </p>
+                <div class="modal-investment-banner" id="rolloverBanner"></div>
+                <div class="modal-field">
+                    <label>What would you like to roll over?</label>
+                    <div class="radio-group" id="rolloverOptions">
+                        <div class="radio-option selected" onclick="selectRollover(this,'both')">
+                            <div class="radio-dot"></div>
+                            <div class="radio-info">
+                                <h4>Principal + Interest</h4>
+                                <p>Roll over the full matured value</p>
+                            </div>
+                            <input type="radio" name="rolloverType" value="both" checked>
+                        </div>
+                        <div class="radio-option" onclick="selectRollover(this,'principal')">
+                            <div class="radio-dot"></div>
+                            <div class="radio-info">
+                                <h4>Principal Only</h4>
+                                <p>Roll over your original deposit; interest paid out to you</p>
+                            </div>
+                            <input type="radio" name="rolloverType" value="principal">
+                        </div>
+                        <div class="radio-option" onclick="selectRollover(this,'interest')">
+                            <div class="radio-dot"></div>
+                            <div class="radio-info">
+                                <h4>Interest Only</h4>
+                                <p>Roll over earned interest only; principal paid out to you</p>
+                            </div>
+                            <input type="radio" name="rolloverType" value="interest">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>Rollover Amount</label>
+                    <input type="text" id="rolloverAmountDisplay" readonly>
+                    <div id="rolloverAmountHint" class="field-hint"
+                        style="margin-top:0.4rem;font-size:0.82rem;color:var(--text-secondary);"></div>
+                    <div class="modal-field" id="rolloverPayoutSection" style="display:none;">
+                        <label>Payout Amount</label>
+                        <input type="text" id="rolloverPayoutDisplay" readonly>
+                        <p class="field-hint">This amount will be paid out to your bank account.</p>
+                    </div>
+                    <div class="modal-field">
+                        <label>Tenor for New Investment</label>
+                        <select id="rolloverTenor">
+                            <option value="">Select tenor</option>
+                        </select>
+                        <p class="field-hint" id="rolloverTenorHint">Select how long you want to roll over for.</p>
+                    </div>
+                    <!-- Maturity preview — shown once a tenor is selected -->
+                    <div id="rolloverMaturityPreview"
+                        style="display:none;background:linear-gradient(135deg,rgba(246,134,52,0.08),rgba(246,134,52,0.04));border:1px solid rgba(246,134,52,0.25);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;">
+                        <div
+                            style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.65rem;">
+                            💰 New Investment Projection</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;font-size:0.85rem;">
+                            <div>
+                                <div style="font-size:0.72rem;color:var(--text-secondary);">Rollover Amount</div>
+                                <div style="font-weight:700;color:var(--brand-navy);" id="previewRolloverAmt">—</div>
+                            </div>
+                            <div>
+                                <div style="font-size:0.72rem;color:var(--text-secondary);">Tenor</div>
+                                <div style="font-weight:600;" id="previewTenor">—</div>
+                            </div>
+                            <div>
+                                <div style="font-size:0.72rem;color:var(--text-secondary);">Interest Rate</div>
+                                <div style="font-weight:600;color:#16a34a;" id="previewRate">—</div>
+                            </div>
+                            <div>
+                                <div style="font-size:0.72rem;color:var(--text-secondary);">Interest at Maturity</div>
+                                <div style="font-weight:600;color:#16a34a;" id="previewInterest">—</div>
+                            </div>
+                            <div
+                                style="grid-column:1/-1;border-top:1px dashed rgba(246,134,52,0.3);padding-top:0.65rem;margin-top:0.1rem;">
+                                <div style="font-size:0.72rem;color:var(--text-secondary);margin-bottom:0.2rem;">Total
+                                    Value
+                                    at New Maturity</div>
+                                <div style="font-weight:800;font-size:1.05rem;color:var(--brand-orange);"
+                                    id="previewMaturityValue">—</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-field" id="rolloverBankSection" style="display:none;">
+                        <label>Payout Bank Account Number <span style="color:#f5576c">*</span></label>
+                        <input type="text" id="rolloverBankAccount" placeholder="Enter account number for payout">
+                    </div>
+                    <div class="modal-field" id="rolloverBankNameSection" style="display:none;">
+                        <label>Bank Name <span style="color:#f5576c">*</span></label>
+                        <input type="text" id="rolloverBankName" placeholder="e.g. First Bank, GTBank...">
+                    </div>
+                    <div class="modal-field" id="rolloverAcctNameSection" style="display:none;">
+                        <label>Account Name <span style="color:#f5576c">*</span></label>
+                        <input type="text" id="rolloverAcctName" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="modal-btn modal-btn-cancel" onclick="closeModal('rolloverModal')">Cancel</button>
+                        <button class="modal-btn modal-btn-primary" onclick="submitRollover()">Confirm Rollover</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-success" id="rolloverSuccess">
+                <div class="success-icon">&#10003;</div>
+                <h3>Rollover Submitted!</h3>
+                <p>Your rollover request has been received and will be processed within 1&#8211;2 business days.
+                    You&#8217;ll be notified via email and in-app once confirmed.</p>
+                <button class="modal-btn modal-btn-primary" style="width:100%;"
+                    onclick="closeModal('rolloverModal')">Done</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- LIQUIDATE MODAL -->
+    <div class="modal-overlay" id="liquidateModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('liquidateModal')">&#10005;</button>
+            <div id="liquidateContent">
+                <h2 class="modal-title" id="liquidateModalTitle">Liquidate Investment</h2>
+                <p class="modal-subtitle" id="liquidateModalSubtitle">Early liquidation of an active investment.
+                    Please
+                    review the breakdown carefully.</p>
+                <div class="modal-investment-banner" id="liquidateBanner"></div>
+                <div class="liquidation-breakdown" id="liquidationBreakdown"></div>
+                <div class="modal-warning" id="liquidateWarning"> <strong>Early Liquidation
+                        Penalty:</strong> A <strong>25% deduction</strong> is applied to your interest earned. Your
+                    original principal is returned in full.</div>
+                <div class="modal-field">
+                    <label>Payout Bank Account Number</label>
+                    <input type="text" id="liquidateAccount" placeholder="Enter your account number">
+                </div>
+
+                <div class="modal-field">
+                    <label>Bank Name</label>
+                    <input type="text" id="liquidateBank" placeholder="e.g. First Bank, GTBank...">
+                </div>
+                <div class="modal-field">
+                    <label>Account Name</label>
+                    <input type="text" id="liquidateAccountName" placeholder="Enter account name">
+                </div>
+                <div class="modal-field">
+                    <label>Reason (optional)</label>
+                    <textarea id="liquidateReason" rows="2" placeholder="Help us improve..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" onclick="closeModal('liquidateModal')">Cancel</button>
+                    <button class="modal-btn modal-btn-danger" id="liquidateConfirmBtn"
+                        onclick="submitLiquidation()">Confirm Liquidation</button>
+                </div>
+            </div>
+            <div class="modal-success" id="liquidateSuccess">
+                <div class="success-icon">&#10003;</div>
+                <h3>Request Submitted</h3>
+                <p>Your liquidation request has been submitted. Payout will be processed within 3&#8211;5 business
+                    days.
+                    You&#8217;ll be notified via email and in-app once complete.</p>
+                <button class="modal-btn modal-btn-danger" style="width:100%;"
+                    onclick="closeModal('liquidateModal')">Done</button>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch, apiFetchCached } from "./api.js";
+        import { renderMobileNav } from './mobile-nav.js';
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('portfolio');
+        renderMobileNav('portfolio');
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+
+
+        // SIDEBAR
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        // CONSTANTS
+        const PRODUCT_NAMES = { money_market_note: 'Money Market Note', fixed_income_note: 'Fixed Income Note', dollar_note: 'Dollar Note' };
+        const PRODUCT_COLORS = { money_market_note: '#033669', fixed_income_note: '#f68634', dollar_note: '#0554a0' };
+
+        // TENURE OPTIONS BY PRODUCT
+        const TENURE_OPTIONS = {
+            money_market_note: [
+                { days: 30, label: '30 days (1 month)' },
+                { days: 60, label: '60 days (2 months)' },
+                { days: 90, label: '90 days (3 months)' }
+            ],
+            fixed_income_note: [
+                { days: 30, label: '30 days (1 month)' },
+                { days: 60, label: '60 days (2 months)' },
+                { days: 90, label: '90 days (3 months)' },
+                { days: 180, label: '180 days (6 months)' },
+                { days: 365, label: '365 days (12 months)' }
+            ],
+            dollar_note: [
+                { days: 180, label: '180 days (6 months)' },
+                { days: 365, label: '365 days (12 months)' }
+            ]
+        };
+        // ── HELPERS ────────────────────────────────────────────────
+
+        // Safely convert a Firestore Timestamp OR plain {seconds,nanoseconds} object to a JS Date
+        function parseDate(val) {
+            if (!val) return null;
+            if (typeof val.toDate === 'function') return val.toDate();
+            if (val.seconds !== undefined) return new Date(val.seconds * 1000);
+            return new Date(val);
+        }
+
+        function fmt(amount, currency) {
+            const sym = currency === 'USD' ? '$' : '\u20a6';
+            return sym + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // FIX 1: fmtDate uses parseDate instead of ts.toDate()
+        function fmtDate(ts) {
+            if (!ts) return 'N/A';
+            const d = parseDate(ts);
+            if (!d) return 'N/A';
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // FIX 2: calcInterest uses parseDate instead of .toDate()
+        function calcInterest(principal, rate, startDate, maturityDate) {
+            if (!startDate) return 0;
+            const start = parseDate(startDate);
+            const mature = parseDate(maturityDate);
+            if (!start) return 0;
+            const today = new Date();
+            const endDate = (mature && today > mature) ? mature : today;
+            const days = Math.max(0, Math.floor((endDate - start) / 86400000));
+            return parseFloat(((Number(principal) * Number(rate)) / 100 / 365 * days).toFixed(2));
+        }
+
+        // FIX 3: isMature uses parseDate instead of .toDate()
+        function isMature(maturityDate) {
+            if (!maturityDate) return false;
+            // Handle both ISO strings (from API) and Firestore Timestamps
+            const d = typeof maturityDate === 'string'
+                ? new Date(maturityDate)
+                : (maturityDate?.toDate ? maturityDate.toDate() : null);
+            return d ? new Date() >= d : false;
+        }
+
+        // FIX 4: calcProgress uses parseDate instead of .toDate()
+        function calcProgress(startDate, maturityDate) {
+            if (!startDate || !maturityDate) return 0;
+            const start = parseDate(startDate);
+            const end = parseDate(maturityDate);
+            if (!start || !end) return 0;
+            const today = new Date();
+            const total = end - start, elapsed = Math.min(today - start, total);
+            return Math.max(0, Math.round((elapsed / total) * 100));
+        }
+
+        function generateRef() { return 'TXN-' + new Date().getFullYear() + '-' + (Math.floor(Math.random() * 9000) + 1000); }
+        function shortId(id) { return id.substring(0, 8).toUpperCase(); }
+
+
+        // RATE GUIDE CACHE
+        let rateGuideCache = {
+            money_market_note: 10,
+            dollar_note: 12,
+            fixed_income_tiers: [
+                { label: '₦250k – ₦999k', minAmt: 250000, maxAmt: 999999, d30: 6.00, d60: 6.25, d90: 6.50, d180: 6.60, d365: 6.75 },
+                { label: '₦1M – ₦4.99M', minAmt: 1000000, maxAmt: 4999999, d30: 7.00, d60: 7.25, d90: 7.50, d180: 7.60, d365: 7.75 },
+                { label: '₦5M – ₦9.99M', minAmt: 5000000, maxAmt: 9999999, d30: 8.00, d60: 8.25, d90: 8.50, d180: 8.60, d365: 8.75 },
+                { label: '₦10M – ₦19.99M', minAmt: 10000000, maxAmt: 19999999, d30: 9.00, d60: 9.25, d90: 9.50, d180: 9.60, d365: 9.75 },
+                { label: '₦20M – ₦49.99M', minAmt: 20000000, maxAmt: 49999999, d30: 10.00, d60: 10.25, d90: 10.50, d180: 10.75, d365: 11.00 },
+                { label: '₦50M – ₦99.99M', minAmt: 50000000, maxAmt: 99999999, d30: 11.00, d60: 11.50, d90: 12.00, d180: 12.50, d365: 13.00 },
+                { label: '₦100M & above', minAmt: 100000000, maxAmt: Infinity, d30: 13.00, d60: 13.25, d90: 13.50, d180: 14.00, d365: 14.50 },
+            ]
+        };
+        async function loadRateGuide() {
+            try {
+                const { data } = await apiFetchCached('/rates', 600); // cache for 10 minutes
+                if (data.money_market_note) rateGuideCache.money_market_note = Number(data.money_market_note);
+                if (data.dollar_note) rateGuideCache.dollar_note = Number(data.dollar_note);
+                if (data.fixed_income_tiers) rateGuideCache.fixed_income_tiers = data.fixed_income_tiers;
+            } catch (e) { console.warn('Rate guide fallback', e); }
+        }
+        function tenorKey(days) {
+            if (days <= 35) return 'd30';
+            if (days <= 70) return 'd60';
+            if (days <= 120) return 'd90';
+            if (days <= 270) return 'd180';
+            return 'd365';
+        }
+        function getRate(product, amount, tenure) {
+            if (product === 'money_market_note') return rateGuideCache.money_market_note;
+            if (product === 'dollar_note') return rateGuideCache.dollar_note;
+            if (product === 'fixed_income_note') {
+                const amt = Number(amount) || 0;
+                const key = tenorKey(Number(tenure) || 0);
+                const tier = rateGuideCache.fixed_income_tiers.find(t => amt >= (t.minAmt || 0) && amt <= (t.maxAmt || Infinity));
+                if (tier) return Number(tier[key]) || 0;
+                const last = rateGuideCache.fixed_income_tiers[rateGuideCache.fixed_income_tiers.length - 1];
+                return last ? Number(last[tenorKey(Number(tenure) || 0)]) || 0 : 0;
+            }
+            return 0;
+        }
+        // Replace your single updateRateHint with these two focused functions:
+
+        function populateTenureOptions() {
+            const product = document.getElementById('niProduct').value;
+            const tenureSelect = document.getElementById('niTenure');
+            const hint = document.getElementById('niTenureHint');
+
+            tenureSelect.innerHTML = '<option value="">Select tenure</option>';
+            hint.textContent = '';
+
+            if (!product) {
+                tenureSelect.innerHTML = '<option value="">Select product first</option>';
+                return;
+            }
+
+            if (TENURE_OPTIONS[product]) {
+                TENURE_OPTIONS[product].forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt.days;
+                    option.textContent = opt.label;
+                    tenureSelect.appendChild(option);
+                });
+            }
+            hint.textContent = 'Select a tenure to see the applicable rate';
+            hint.style.color = 'var(--text-secondary)';
+        }
+
+        function updateRateHint() {
+            const product = document.getElementById('niProduct').value;
+            const amount = document.getElementById('niAmount').value;
+            const tenure = document.getElementById('niTenure').value;
+            const hint = document.getElementById('niTenureHint');
+
+            if (!product || !tenure) return;
+
+            if (!amount) {
+                hint.textContent = 'Enter amount to see the applicable rate';
+                hint.style.color = 'var(--text-secondary)';
+                return;
+            }
+
+            const amountNum = Number(amount);
+            const MIN_INVESTMENT = 250000;
+
+            // Check minimum investment amount
+            if (amountNum < MIN_INVESTMENT) {
+                hint.innerHTML = `<strong>⚠️ Minimum investment amount is ₦${MIN_INVESTMENT.toLocaleString('en-US')}</strong>`;
+                hint.style.color = '#dc2626'; // Red color for error
+                return;
+            }
+
+            const rate = getRate(product, amount, tenure);
+            hint.innerHTML = `<strong>Applicable interest rate: ${rate}% p.a.</strong>`;
+            hint.style.color = '#16a34a';
+        }
+        // TOAST
+        function toast(m, t = 'info') {
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.style.cssText = 'position:fixed;bottom:2rem;right:2rem;z-index:9999;...';
+                document.body.appendChild(container);
+            }
+            const el = document.createElement('div');
+            el.style.cssText = 'background:#022a52;color:#fff;padding:0.9rem 1.25rem;border-radius:12px;font-size:0.875rem;box-shadow:0 8px 24px rgba(3,54,105,0.25);display:flex;align-items:center;gap:0.75rem;min-width:260px;animation:toastIn 0.3s ease;';
+            el.style.borderLeft = t === 'success' ? '4px solid #16a34a' : t === 'error' ? '4px solid #f5576c' : '4px solid #f68634';
+            el.innerHTML = `<span>${m}</span>`;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+        // STATE
+        let currentUser = null, investmentsData = [], currentInvIndex = null;
+        let currentRolloverType = 'both', pendingTopupRef = null;
+
+        // LOAD DATA
+        async function loadPortfolio(user) {
+            currentUser = user;
+
+            const grid = document.getElementById('investmentsGrid');
+            if (grid) grid.innerHTML = '<p style="color:var(--text-secondary);padding:2rem;text-align:center;">Loading your investments...</p>';
+
+            try {
+                const { data } = await apiFetch('/portfolio');
+
+                if (data.settlementBank) window._settlementBank = data.settlementBank;
+                window._usdToNgn = data.usdToNgn || 1580;
+                window._portfolioMetrics = data.metrics;
+
+                const PAST_STATUSES = ['liquidated', 'rolled_over', 'withdrawn'];
+                investmentsData = data.investments.filter(inv => !PAST_STATUSES.includes(inv.status));
+                const maturedInvestments = data.investments.filter(inv => PAST_STATUSES.includes(inv.status));
+
+                renderAllocationChart();
+                renderMetrics();
+                renderInvestmentCards();
+                renderMaturedInvestments(maturedInvestments);
+            } catch (err) {
+                console.error('Portfolio load error:', err);
+                if (grid) grid.innerHTML = '<p style="color:#f5576c;padding:2rem;text-align:center;">Error loading investments. Please refresh.</p>';
+            }
+        }
+
+        // DONUT CHART
+        async function renderAllocationChart() {
+            const usdToNgn = window._usdToNgn || 1580;
+
+            const groups = {};
+            const groupsNgn = {}; // NGN-equivalent values for chart sizing
+            let grandTotalNgn = 0;
+
+            investmentsData.forEach(inv => {
+                const val = Number(inv.principal) + calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+                const valNgn = inv.currency === 'USD' ? val * usdToNgn : val;
+                if (!groups[inv.productType]) { groups[inv.productType] = 0; groupsNgn[inv.productType] = 0; }
+                groups[inv.productType] += val;
+                groupsNgn[inv.productType] += valNgn;
+                grandTotalNgn += valNgn;
+            });
+
+            document.getElementById('donutTotalValue').textContent = grandTotalNgn > 0 ? '₦' + (grandTotalNgn / 1000000).toFixed(1) + 'M' : '₦0';
+
+            const svgEl = document.getElementById('donutSvg');
+            svgEl.innerHTML = '';
+            const cx = 150, cy = 150, r = 100, sw = 50, circ = 2 * Math.PI * r;
+
+            if (grandTotalNgn === 0) {
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+                c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#e5e7eb'); c.setAttribute('stroke-width', sw);
+                svgEl.appendChild(c);
+            } else {
+                let offset = 0;
+                Object.entries(groupsNgn).forEach(([type, valueNgn]) => {
+                    const dash = (valueNgn / grandTotalNgn) * circ;
+                    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+                    c.setAttribute('fill', 'none'); c.setAttribute('stroke', PRODUCT_COLORS[type] || '#999');
+                    c.setAttribute('stroke-width', sw);
+                    c.setAttribute('stroke-dasharray', dash + ' ' + (circ - dash));
+                    c.setAttribute('stroke-dashoffset', -offset);
+                    c.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+                    svgEl.appendChild(c);
+                    offset += dash;
+                });
+            }
+
+            const legendEl = document.getElementById('allocationLegend');
+            if (grandTotalNgn === 0) {
+                legendEl.innerHTML = '<p style="color:var(--text-secondary);padding:1rem 0;">No investments yet.</p>';
+                return;
+            }
+
+            legendEl.innerHTML = '';
+            Object.entries(groups).forEach(([type, value]) => {
+                const sampleInv = investmentsData.find(i => i.productType === type);
+                const currency = sampleInv ? sampleInv.currency : 'NGN';
+                const pctNgn = ((groupsNgn[type] / grandTotalNgn) * 100).toFixed(1);
+                const ngnEquiv = currency === 'USD' ? `<span style="font-size:0.75rem;color:var(--text-secondary);font-weight:500"> (₦${(groupsNgn[type] / 1000000).toFixed(2)}M)</span>` : '';
+                legendEl.innerHTML += '<div class="legend-item"><div class="legend-info"><div class="legend-color" style="background:' + (PRODUCT_COLORS[type] || '#999') + ';"></div><div class="legend-details"><h4>' + (PRODUCT_NAMES[type] || type) + '</h4></div></div><div class="legend-values"><div class="legend-amount">' + fmt(value, currency) + ngnEquiv + '</div><div class="legend-percentage">' + pctNgn + '%</div></div></div>';
+            });
+        }
+        // METRICS — FIX 5: uses parseDate instead of .toDate()
+        // METRICS — Calculate from ALL investments (active + matured)
+        async function renderMetrics() {
+            // Use metrics already loaded by loadPortfolio
+            if (window._portfolioMetrics) {
+                const m = window._portfolioMetrics;
+                const avgRateEl = document.getElementById('metricAvgRate');
+                const earningsEl = document.getElementById('metricTotalEarnings');
+                const durationEl = document.getElementById('metricAvgDuration');
+                const activeEl = document.getElementById('metricActiveCount');
+                if (avgRateEl) avgRateEl.textContent = m.avgRate ? m.avgRate + '%' : '—';
+                if (earningsEl) earningsEl.textContent = m.totalEarningsDisplay || '—';
+                if (durationEl) durationEl.textContent = m.avgDuration ? m.avgDuration + ' days' : '—';
+                if (activeEl) activeEl.textContent = m.activeCount !== undefined ? m.activeCount : '—';
+                return;
+            }
+            // Fallback — calculate from investmentsData already loaded
+            const allInvestments = investmentsData;
+
+            let totalEarningsNGN = 0;
+            let totalEarningsUSD = 0;
+            let totalPrincipalForAvg = 0;
+            let weightedRateSum = 0;
+            let activeCount = 0;
+            let daySum = 0;
+            let dayCount = 0;
+
+            // Calculate from ALL investments (including liquidated/matured)
+            allInvestments.forEach(inv => {
+                const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+
+                // Separate total earnings by currency
+                if (inv.currency === 'NGN') {
+                    totalEarningsNGN += interest;
+                } else if (inv.currency === 'USD') {
+                    totalEarningsUSD += interest;
+                }
+
+                // Weighted average return calculation (active investments only)
+                if (inv.status !== 'liquidated' && !isMature(inv.maturityDate)) {
+                    const principal = Number(inv.principal) || 0;
+                    totalPrincipalForAvg += principal;
+                    weightedRateSum += principal * (Number(inv.interestRate) || 0);
+                    activeCount++;
+                }
+
+                // Average duration calculation
+                if (inv.startDate && inv.maturityDate) {
+                    const ms = parseDate(inv.maturityDate);
+                    const ss = parseDate(inv.startDate);
+                    if (ms && ss) {
+                        daySum += Math.round((ms - ss) / 86400000);
+                        dayCount++;
+                    }
+                }
+            });
+
+            // Weighted average return (more accurate than simple average)
+            const avgRate = totalPrincipalForAvg > 0
+                ? (weightedRateSum / totalPrincipalForAvg).toFixed(1)
+                : '0.0';
+
+            const avgYears = dayCount > 0 ? (daySum / dayCount / 365).toFixed(1) : '0.0';
+
+            // Display metrics
+            document.getElementById('metricAvgRate').textContent = avgRate + '%';
+
+            // Total Earnings - show both NGN and USD if both exist
+            let earningsDisplay = '';
+            if (totalEarningsNGN > 0 && totalEarningsUSD > 0) {
+                // Both currencies
+                earningsDisplay = '₦' + (totalEarningsNGN / 1000000).toFixed(2) + 'M + $' + totalEarningsUSD.toFixed(2);
+            } else if (totalEarningsNGN > 0) {
+                // NGN only
+                earningsDisplay = totalEarningsNGN >= 1000000
+                    ? '₦' + (totalEarningsNGN / 1000000).toFixed(1) + 'M'
+                    : fmt(totalEarningsNGN, 'NGN');
+            } else if (totalEarningsUSD > 0) {
+                // USD only
+                earningsDisplay = totalEarningsUSD >= 1000
+                    ? '$' + (totalEarningsUSD / 1000).toFixed(1) + 'K'
+                    : fmt(totalEarningsUSD, 'USD');
+            } else {
+                earningsDisplay = '₦0.00';
+            }
+
+            document.getElementById('metricTotalEarnings').textContent = earningsDisplay;
+            document.getElementById('metricAvgDuration').textContent = avgYears + ' yrs';
+            document.getElementById('metricActiveCount').textContent = activeCount;
+        }
+
+        // INVESTMENT CARDS
+        function renderInvestmentCards() {
+            const grid = document.getElementById('investmentsGrid');
+            if (investmentsData.length === 0) { grid.innerHTML = '<p style="color:var(--text-secondary);padding:1rem;">No investments yet.</p>'; return; }
+            grid.innerHTML = '';
+            investmentsData.forEach((inv, idx) => {
+                const matured = inv.status === 'matured' || isMature(inv.maturityDate);
+                const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+                const cv = Number(inv.principal) + interest;
+                const progress = calcProgress(inv.startDate, inv.maturityDate);
+                const pClass = inv.productType === 'money_market_note' ? 'primary' : inv.productType === 'fixed_income_note' ? 'success' : 'accent';
+                const btn1 = matured
+                    ? '<button class="action-btn btn-primary" onclick="window.openRollover(' + idx + ')">&#128260; Rollover</button>'
+                    : '<button class="action-btn btn-danger" onclick="window.openLiquidate(' + idx + ')">&#128184; Liquidate</button>';
+                const btn2 = matured
+                    ? '<button class="action-btn btn-outline" onclick="window.openLiquidate(' + idx + ')">Withdraw All</button>'
+                    : '';
+                grid.innerHTML += '<div class="investment-card"><div class="investment-header"><div><h3 class="investment-title">' + (PRODUCT_NAMES[inv.productType] || inv.productType) + '</h3><p class="investment-id">ID: ' + shortId(inv.id) + '</p></div><span class="investment-badge ' + (matured ? 'badge-matured' : 'badge-active') + '">' + (matured ? 'Matured' : 'Active') + '</span></div><div class="investment-amount">' + fmt(inv.principal, inv.currency) + '</div><div class="investment-details"><div class="detail-item"><span class="detail-label">Interest Rate</span><span class="detail-value">' + inv.interestRate + '% p.a.</span></div><div class="detail-item"><span class="detail-label">Maturity Date</span><span class="detail-value">' + fmtDate(inv.maturityDate) + '</span></div><div class="detail-item"><span class="detail-label">Start Date</span><span class="detail-value">' + fmtDate(inv.startDate) + '</span></div><div class="detail-item"><span class="detail-label">' + (matured ? 'Final Value' : 'Current Value') + '</span><span class="detail-value">' + fmt(cv, inv.currency) + '</span></div><div class="detail-item"><span class="detail-label">Interest Earned</span><span class="detail-value">' + fmt(interest, inv.currency) + '</span></div></div><div class="progress-bar"><div class="progress-fill ' + pClass + '" style="width:0%" data-target="' + progress + '%"></div></div><div class="progress-label"><span>Term Progress</span><span>' + progress + '% Complete</span></div><div class="investment-actions">' + btn1 + btn2 + '</div></div>';
+            });
+            setTimeout(() => { document.querySelectorAll('.progress-fill').forEach(el => { el.style.width = el.dataset.target; }); }, 300);
+        }
+
+
+        // MATURED INVESTMENTS RENDERING
+        function renderMaturedInvestments(maturedInvs) {
+            const section = document.getElementById('maturedSection');
+            if (maturedInvs.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            // Show the banner with a count and link to the history page
+            section.style.display = 'block';
+            const countEl = document.getElementById('pastInvCount');
+            if (countEl) {
+                countEl.textContent = `You have ${maturedInvs.length} completed investment${maturedInvs.length !== 1 ? 's' : ''} on record`;
+            }
+        }
+
+        // MODAL CLOSE
+        window.closeModal = function (id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+            if (id === 'rolloverModal') {
+                document.getElementById('rolloverContent').style.display = 'block';
+                document.getElementById('rolloverSuccess').classList.remove('show');
+                document.querySelectorAll('#rolloverOptions .radio-option').forEach((el, i) => el.classList.toggle('selected', i === 0));
+                document.getElementById('rolloverBankAccount').value = '';
+                document.getElementById('rolloverBankName').value = '';
+                document.getElementById('rolloverTenor').innerHTML = '<option value="">Select tenor</option>';
+                document.getElementById('rolloverPayoutSection').style.display = 'none';
+                document.getElementById('rolloverBankSection').style.display = 'none';
+                document.getElementById('rolloverBankNameSection').style.display = 'none';
+                document.getElementById('rolloverAcctNameSection').style.display = 'none';
+                document.getElementById('rolloverAcctName').value = '';
+                currentRolloverType = 'both';
+            }
+            if (id === 'topupModal') {
+                document.getElementById('topupContent').style.display = 'block';
+                document.getElementById('topupSuccess').classList.remove('show');
+                document.getElementById('topupStep1').style.display = 'block'; document.getElementById('topupStep2').style.display = 'none';
+                document.getElementById('topupAmount').value = ''; document.getElementById('topupNotes').value = '';
+                document.getElementById('tupDot1').className = 'step-dot active'; document.getElementById('tupDot2').className = 'step-dot';
+                pendingTopupRef = null;
+            }
+            if (id === 'liquidateModal') {
+                document.getElementById('liquidateContent').style.display = 'block';
+                document.getElementById('liquidateSuccess').classList.remove('show');
+                document.getElementById('liquidateAccount').value = ''; document.getElementById('liquidateBank').value = ''; document.getElementById('liquidateAccountName').value = ''; document.getElementById('liquidateReason').value = '';
+            }
+            if (id === 'newInvestmentModal') {
+                sessionStorage.removeItem('niPendingPayment');
+                document.getElementById('newInvestmentContent').style.display = 'block';
+                document.getElementById('newInvestmentStep2').style.display = 'none';
+                document.getElementById('newInvestmentSuccess').classList.remove('show');
+                document.getElementById('niProduct').selectedIndex = 0;
+                document.getElementById('niAmount').value = '';
+                document.getElementById('niStartDate').value = '';
+                document.getElementById('niTenure').innerHTML = '<option value="">Select product first</option>';
+                document.getElementById('niNotes').value = '';
+                document.getElementById('niTenureHint').textContent = '';
+                document.getElementById('receiptFile').value = '';
+                document.getElementById('receiptFileName').textContent = 'Click to upload receipt';
+                document.getElementById('receiptDropZone').style.borderColor = '#bfdbfe';
+            }
+        };
+        document.querySelectorAll('.modal-overlay').forEach(ov => {
+            ov.addEventListener('click', e => {
+                if (e.target !== ov) return;
+                // Don't close new investment modal if on step 2
+                if (ov.id === 'newInvestmentModal' && document.getElementById('newInvestmentStep2').style.display !== 'none') return;
+                closeModal(ov.id);
+            });
+        });
+        // ROLLOVER
+        window.openRollover = function (idx) {
+            currentInvIndex = idx; currentRolloverType = 'both';
+            const inv = investmentsData[idx];
+            const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const cv = Number(inv.principal) + interest;
+
+            document.getElementById('rolloverBanner').innerHTML = '<div class="bi"><span class="bi-label">Product</span><span class="bi-value">' + (PRODUCT_NAMES[inv.productType] || inv.productType) + '</span></div><div class="bi"><span class="bi-label">ID</span><span class="bi-value">' + shortId(inv.id) + '</span></div><div class="bi"><span class="bi-label">Principal</span><span class="bi-value">' + fmt(inv.principal, inv.currency) + '</span></div><div class="bi"><span class="bi-label">Matured Value</span><span class="bi-value">' + fmt(cv, inv.currency) + '</span></div><div class="bi"><span class="bi-label">Interest Earned</span><span class="bi-value">' + fmt(interest, inv.currency) + '</span></div><div class="bi"><span class="bi-label">Rate</span><span class="bi-value">' + inv.interestRate + '% p.a.</span></div>';
+
+            // Populate tenor options based on product
+            const tenorSelect = document.getElementById('rolloverTenor');
+            const tenorOptions = TENURE_OPTIONS[inv.productType] || [];
+            tenorSelect.innerHTML = '<option value="">Select tenor</option>' + tenorOptions.map(t => `<option value="${t.days}">${t.label}</option>`).join('');
+
+            // Reset fields
+            document.getElementById('rolloverBankAccount').value = '';
+            document.getElementById('rolloverBankName').value = '';
+
+            updateRolloverAmount('both');
+            // Auto-fill bank details from profile
+            if (window._settlementBank) {
+                document.getElementById('rolloverBankAccount').value = window._settlementBank.accountNumber || '';
+                document.getElementById('rolloverBankName').value = window._settlementBank.bankName || '';
+                document.getElementById('rolloverAcctName').value = window._settlementBank.accountName || '';
+            }
+            document.getElementById('rolloverModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        };
+        window.selectRollover = function (el, type) {
+            document.querySelectorAll('#rolloverOptions .radio-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected'); currentRolloverType = type; updateRolloverAmount(type);
+        };
+        function updateRolloverAmount(type) {
+            if (currentInvIndex === null) return;
+            const inv = investmentsData[currentInvIndex];
+            const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const cv = Number(inv.principal) + interest;
+            const WHT_RATE = 0.10;
+
+            let rolloverAmt, payoutAmt, whtAmt;
+            if (type === 'both') {
+                // 10% WHT on interest, deducted before rolling over
+                whtAmt = parseFloat((interest * WHT_RATE).toFixed(2));
+                rolloverAmt = parseFloat((Number(inv.principal) + interest - whtAmt).toFixed(2));
+                payoutAmt = 0;
+            } else if (type === 'principal') {
+                // Principal rolls over, interest paid out after 10% WHT
+                rolloverAmt = Number(inv.principal);
+                whtAmt = parseFloat((interest * WHT_RATE).toFixed(2));
+                payoutAmt = parseFloat((interest - whtAmt).toFixed(2));
+            } else {
+                // Interest rolls over after 10% WHT, principal paid out (no WHT on principal)
+                whtAmt = parseFloat((interest * WHT_RATE).toFixed(2));
+                rolloverAmt = parseFloat((interest - whtAmt).toFixed(2));
+                payoutAmt = Number(inv.principal);
+            }
+
+            document.getElementById('rolloverAmountDisplay').value = fmt(rolloverAmt, inv.currency);
+
+            // Always show WHT breakdown below rollover amount field
+            const rolloverAmtHint = document.getElementById('rolloverAmountHint');
+            if (rolloverAmtHint) {
+                if (type === 'both') {
+                    rolloverAmtHint.innerHTML = `WHT (10%): ${fmt(whtAmt, inv.currency)} deducted from interest`;
+                } else if (type === 'interest') {
+                    rolloverAmtHint.innerHTML = `WHT (10%): ${fmt(whtAmt, inv.currency)} deducted from interest`;
+                } else {
+                    rolloverAmtHint.innerHTML = `Your original principal rolls over in full.`;
+                }
+            }
+
+            const hasPayout = payoutAmt > 0;
+            document.getElementById('rolloverPayoutSection').style.display = hasPayout ? 'block' : 'none';
+            document.getElementById('rolloverBankSection').style.display = hasPayout ? 'block' : 'none';
+            document.getElementById('rolloverBankNameSection').style.display = hasPayout ? 'block' : 'none';
+            document.getElementById('rolloverAcctNameSection').style.display = hasPayout ? 'block' : 'none';
+            if (hasPayout) {
+                document.getElementById('rolloverPayoutDisplay').value = fmt(payoutAmt, inv.currency);
+                const hint = document.getElementById('rolloverPayoutSection').querySelector('.field-hint');
+                if (hint) {
+                    hint.innerHTML = type === 'principal'
+                        ? ` WHT (10%): ${fmt(whtAmt, inv.currency)} Deducted from Interest`
+                        : `Principal returned in full: <strong>${fmt(payoutAmt, inv.currency)}</strong> (no WHT on return of capital)`;
+                }
+            }
+
+            updateRolloverRateHint();
+        }
+
+        function updateRolloverRateHint() {
+            if (currentInvIndex === null) return;
+            const inv = investmentsData[currentInvIndex];
+            const tenor = parseInt(document.getElementById('rolloverTenor').value);
+            const hint = document.getElementById('rolloverTenorHint');
+            const preview = document.getElementById('rolloverMaturityPreview');
+
+            if (!tenor) {
+                hint.textContent = 'Select how long you want to roll over for.';
+                hint.style.color = 'var(--text-secondary)';
+                if (preview) preview.style.display = 'none';
+                return;
+            }
+
+            const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const whtForPreview = parseFloat((interest * 0.10).toFixed(2));
+            const rolloverAmt = currentRolloverType === 'both'
+                ? parseFloat((Number(inv.principal) + interest - whtForPreview).toFixed(2))
+                : currentRolloverType === 'principal'
+                    ? Number(inv.principal)
+                    : parseFloat((interest - whtForPreview).toFixed(2));
+
+            const rate = getRate(inv.productType, rolloverAmt, tenor);
+            hint.innerHTML = `<strong style="color:#16a34a;">Applicable rate: ${rate}% p.a.</strong> — This rate will apply to your rolled over amount.`;
+            hint.style.color = '';
+
+            // Populate and show the maturity preview box
+            if (preview) {
+                const newInterest = parseFloat((rolloverAmt * rate / 100 / 365 * tenor).toFixed(2));
+                const newMaturityValue = rolloverAmt + newInterest;
+                const sym = inv.currency === 'USD' ? '$' : '₦';
+                const fmtP = n => sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+                document.getElementById('previewRolloverAmt').textContent = fmtP(rolloverAmt);
+                document.getElementById('previewTenor').textContent = tenor + ' days';
+                document.getElementById('previewRate').textContent = rate + '% p.a.';
+                document.getElementById('previewInterest').textContent = '+' + fmtP(newInterest);
+                document.getElementById('previewMaturityValue').textContent = fmtP(newMaturityValue);
+                preview.style.display = 'block';
+            }
+        }
+        window.submitRollover = async function () {
+            const inv = investmentsData[currentInvIndex];
+            const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const cv = Number(inv.principal) + interest;
+            const tenor = document.getElementById('rolloverTenor').value;
+            const bankAcct = document.getElementById('rolloverBankAccount').value.trim();
+            const bankName = document.getElementById('rolloverBankName').value.trim();
+            const acctName = document.getElementById('rolloverAcctName').value.trim();
+
+            if (!tenor) { toast('Please select a tenor for the new investment.', 'error'); return; }
+
+            // If there is a payout portion, bank details are required
+            const hasPayout = currentRolloverType !== 'both';
+            if (hasPayout && (!bankAcct || !bankName || !acctName)) {
+                toast('Please enter your bank account number, bank name and account name for the payout.', 'error');
+                return;
+            }
+
+            const WHT_RATE = 0.10;
+            let rolloverAmount, payoutAmount, withholdingTax;
+            if (currentRolloverType === 'both') {
+                // WHT is deducted from interest but stays within the rollover
+                const whtOnInterest = parseFloat((interest * 0.10).toFixed(2));
+                rolloverAmount = parseFloat((Number(inv.principal) + interest - whtOnInterest).toFixed(2));
+                payoutAmount = 0;
+                withholdingTax = whtOnInterest;
+            } else if (currentRolloverType === 'principal') {
+                rolloverAmount = Number(inv.principal);
+                withholdingTax = parseFloat((interest * WHT_RATE).toFixed(2));
+                payoutAmount = interest - withholdingTax;
+            } else {
+                // WHT deducted from interest being rolled over
+                const whtOnInterest = parseFloat((interest * WHT_RATE).toFixed(2));
+                rolloverAmount = parseFloat((interest - whtOnInterest).toFixed(2));
+                payoutAmount = Number(inv.principal);
+                withholdingTax = whtOnInterest;
+            }
+
+            // Start date is tomorrow
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() + 1);
+
+            const rolloverBtn = document.querySelector('#rolloverModal .modal-btn-primary');
+            const rolloverOriginal = rolloverBtn.textContent;
+            rolloverBtn.disabled = true;
+            rolloverBtn.textContent = 'Submitting…';
+            try {
+                await apiFetch('/portfolio/requests/rollover', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        investmentId: inv.id,
+                        rolloverType: currentRolloverType,
+                        rolloverAmount,
+                        payoutAmount,
+                        withholdingTax,
+                        grossInterestPayout: currentRolloverType === 'principal' ? interest : 0,
+                        productType: inv.productType,
+                        currency: inv.currency,
+                        tenor: Number(tenor),
+                        preferredStartDate: startDate.toISOString().split('T')[0],
+                        bankAccount: bankAcct || null,
+                        bankName: bankName || null,
+                        accountName: acctName || null,
+                        originalPrincipal: Number(inv.principal),
+                        interestEarned: interest,
+                        maturedValue: cv
+                    })
+                });
+                document.getElementById('rolloverContent').style.display = 'none';
+                document.getElementById('rolloverSuccess').classList.add('show');
+            } catch (err) {
+                toast('Error submitting rollover. Please try again.', 'error');
+                console.error(err);
+            } finally {
+                rolloverBtn.disabled = false;
+                rolloverBtn.textContent = rolloverOriginal;
+            }
+        };
+
+
+
+        // LIQUIDATE
+        window.openLiquidate = function (idx) {
+            currentInvIndex = idx;
+            const inv = investmentsData[idx], matured = isMature(inv.maturityDate);
+            const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const cv = Number(inv.principal) + interest;
+            const WHT_RATE = 0.10;    // 10% withholding tax on interest (matured investments)
+            const PENALTY_RATE = 0.25; // 25% early liquidation penalty on interest
+
+            const penalty = matured ? 0 : parseFloat((interest * PENALTY_RATE).toFixed(2));
+            const interestAfterPenalty = parseFloat((interest - penalty).toFixed(2));
+            const wht = parseFloat((interestAfterPenalty * WHT_RATE).toFixed(2)); // always applied, on post-penalty interest
+            const netInterest = parseFloat((interestAfterPenalty - wht).toFixed(2));
+            const payout = parseFloat((Number(inv.principal) + netInterest).toFixed(2));
+            document.getElementById('liquidateBanner').innerHTML = '<div class="bi"><span class="bi-label">Product</span><span class="bi-value">' + (PRODUCT_NAMES[inv.productType] || inv.productType) + '</span></div><div class="bi"><span class="bi-label">ID</span><span class="bi-value">' + shortId(inv.id) + '</span></div><div class="bi"><span class="bi-label">Principal</span><span class="bi-value">' + fmt(inv.principal, inv.currency) + '</span></div><div class="bi"><span class="bi-label">Interest Earned</span><span class="bi-value">' + fmt(interest, inv.currency) + '</span></div>';
+            if (!matured) {
+                document.getElementById('liquidationBreakdown').innerHTML =
+                    '<div class="lb-row"><span class="lb-label">Principal</span><span class="lb-value">' + fmt(inv.principal, inv.currency) + '</span></div>' +
+                    '<div class="lb-row"><span class="lb-label">Interest Accrued</span><span class="lb-value">' + fmt(interest, inv.currency) + '</span></div>' +
+                    '<div class="lb-row"><span class="lb-label">Early Liquidation Penalty (25% of interest)</span><span class="lb-value deduction">\u2212 ' + fmt(penalty, inv.currency) + '</span></div>' +
+                    '<div class="lb-row"><span class="lb-label">Interest After Penalty</span><span class="lb-value">' + fmt(interestAfterPenalty, inv.currency) + '</span></div>' +
+                    '<div class="lb-row"><span class="lb-label">Withholding Tax — 10% of post-penalty interest</span><span class="lb-value deduction">\u2212 ' + fmt(wht, inv.currency) + '</span></div>' +
+                    '<div class="lb-row total-row"><span class="lb-label">Net Payout (Principal + Net Interest)</span><span class="lb-value total">' + fmt(payout, inv.currency) + '</span></div>';
+                document.getElementById('liquidateWarning').style.display = 'block';
+                document.getElementById('liquidateModalTitle').textContent = 'Liquidate Investment';
+                document.getElementById('liquidateModalSubtitle').textContent = 'Early liquidation of an active investment. Please review the breakdown carefully.';
+                document.getElementById('liquidateConfirmBtn').textContent = 'Confirm Liquidation';
+            } else {
+                document.getElementById('liquidationBreakdown').innerHTML =
+                    '<div class="lb-row"><span class="lb-label">Principal</span><span class="lb-value">' + fmt(inv.principal, inv.currency) + '</span></div>' +
+                    '<div class="lb-row"><span class="lb-label">Interest Earned</span><span class="lb-value">' + fmt(interest, inv.currency) + '</span></div>' +
+                    '<div class="lb-row"><span class="lb-label">Withholding Tax — 10% of interest</span><span class="lb-value deduction">\u2212 ' + fmt(wht, inv.currency) + '</span></div>' +
+                    '<div class="lb-row total-row"><span class="lb-label">Net Payout (Principal + Net Interest)</span><span class="lb-value total">' + fmt(payout, inv.currency) + '</span></div>';
+                document.getElementById('liquidateWarning').style.display = 'none';
+                document.getElementById('liquidateModalTitle').textContent = 'Withdraw Investment';
+                document.getElementById('liquidateModalSubtitle').textContent = 'Your investment has matured. Withdraw your full payout below.';
+                document.getElementById('liquidateConfirmBtn').textContent = 'Confirm Withdrawal';
+            }
+            // Auto-fill bank details from profile
+            if (window._settlementBank) {
+                document.getElementById('liquidateAccount').value = window._settlementBank.accountNumber || '';
+                document.getElementById('liquidateBank').value = window._settlementBank.bankName || '';
+                document.getElementById('liquidateAccountName').value = window._settlementBank.accountName || '';
+            }
+            document.getElementById('liquidateModal').classList.add('open'); document.body.style.overflow = 'hidden';
+        };
+        window.submitLiquidation = async function () {
+            const acct = document.getElementById('liquidateAccount').value.trim(), bank = document.getElementById('liquidateBank').value.trim(), accountName = document.getElementById('liquidateAccountName').value.trim();
+            if (!acct || !bank || !accountName) { toast('Please enter your bank account number, bank name and account name.', 'error'); return; }
+            const liquidateBtn = document.getElementById('liquidateConfirmBtn');
+            const liquidateOriginal = liquidateBtn.textContent;
+            liquidateBtn.disabled = true;
+            liquidateBtn.textContent = 'Submitting…';
+            const inv = investmentsData[currentInvIndex], matured = isMature(inv.maturityDate);
+            const interest = calcInterest(inv.principal, inv.interestRate, inv.startDate, inv.maturityDate);
+            const cv = Number(inv.principal) + interest;
+            const WHT_RATE = 0.10;
+            const PENALTY_RATE = 0.25;
+            const penalty = matured ? 0 : parseFloat((interest * PENALTY_RATE).toFixed(2));
+            const interestAfterPenalty = parseFloat((interest - penalty).toFixed(2));
+            const wht = parseFloat((interestAfterPenalty * WHT_RATE).toFixed(2));
+            const netInterest = parseFloat((interestAfterPenalty - wht).toFixed(2));
+            const payout = parseFloat((Number(inv.principal) + netInterest).toFixed(2));
+            const reason = document.getElementById('liquidateReason').value.trim();
+            try {
+                await apiFetch('/portfolio/requests/liquidate', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        investmentId: inv.id,
+                        type: matured ? 'withdrawal' : 'liquidation',
+                        productType: inv.productType,
+                        currency: inv.currency,
+                        principal: Number(inv.principal),
+                        interestEarned: interest,
+                        withholdingTax: wht,
+                        penalty,
+                        netPayout: payout,
+                        isEarlyExit: !matured,
+                        bankAccount: acct,
+                        bankName: bank,
+                        accountName: accountName || null,
+                        reason: reason || null
+                    })
+                });
+                document.getElementById('liquidateContent').style.display = 'none';
+                document.getElementById('liquidateSuccess').classList.add('show');
+            } catch (err) {
+                toast('Error submitting request. Please try again.', 'error');
+                console.error(err);
+            } finally {
+                liquidateBtn.disabled = false;
+                liquidateBtn.textContent = liquidateOriginal;
+            }
+        };
+        // NEW INVESTMENT MODAL
+
+
+        window.openNewInvestmentModal = function () {
+            document.getElementById('newInvestmentModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        };
+        window.goBackToStep1 = function () {
+            sessionStorage.removeItem('niPendingPayment');
+            document.getElementById('newInvestmentStep2').style.display = 'none';
+            document.getElementById('newInvestmentContent').style.display = 'block';
+        };
+
+
+        document.getElementById('niTenure').addEventListener('click', function (e) {
+            console.log('Click on select:', e);
+            console.log('Is disabled?', this.disabled);
+            console.log('Pointer events:', window.getComputedStyle(this).pointerEvents);
+        });
+
+
+        document.getElementById('niProduct').addEventListener('change', populateTenureOptions);
+        document.getElementById('rolloverTenor').addEventListener('change', updateRolloverRateHint);
+        document.getElementById('niAmount').addEventListener('input', updateRateHint);
+        document.getElementById('niTenure').addEventListener('change', updateRateHint);
+
+        // PAYMENT ACCOUNT DETAILS — update these with your real account info
+        let PAYMENT_ACCOUNTS = {
+            NGN: { bankName: '—', accountNumber: '—', accountName: '—' },
+            USD: { bankName: '—', accountNumber: '—', accountName: '—' }
+        };
+        async function loadPaymentAccounts() {
+            try {
+                const { data } = await apiFetch('/portfolio/payment-accounts');
+                if (data) PAYMENT_ACCOUNTS = data;
+            } catch (e) { console.warn('Could not load payment accounts', e); }
+        }
+
+        window.goBackToStep1 = function () {
+            sessionStorage.removeItem('niPendingPayment');
+
+            document.getElementById('newInvestmentStep2').style.display = 'none';
+            document.getElementById('newInvestmentContent').style.display = 'block';
+        };
+
+
+        window.copyAcctNumber = function () {
+            const acct = document.getElementById('payAcctNumber').textContent;
+            navigator.clipboard.writeText(acct).then(() => {
+                const btn = document.getElementById('copyAcctBtn');
+                btn.textContent = 'Copied!';
+                btn.style.color = '#16a34a';
+                setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = '#64748b'; }, 2000);
+            });
+        };
+
+        document.getElementById('receiptFile').addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File is too large. Maximum size is 5MB.');
+                    this.value = '';
+                    return;
+                }
+                document.getElementById('receiptFileName').textContent = '✅ ' + file.name;
+                document.getElementById('receiptDropZone').style.borderColor = '#16a34a';
+            }
+        });
+
+        // Step 1 → Step 2: validate and show payment details
+        window.proceedToPayment = function () {
+            const product = document.getElementById('niProduct').value;
+            const amount = document.getElementById('niAmount').value;
+            const startDate = document.getElementById('niStartDate').value;
+            const tenure = document.getElementById('niTenure').value;
+
+            if (!product || !amount || !startDate || !tenure) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            const amountNum = Number(amount);
+            if (amountNum < 250000) {
+                alert('Minimum investment amount is ₦250,000.');
+                return;
+            }
+
+            // Determine currency
+            const currency = product === 'dollar_note' ? 'USD' : 'NGN';
+            const acct = PAYMENT_ACCOUNTS[currency];
+            const sym = currency === 'USD' ? '$' : '₦';
+
+            // Populate step 2
+            document.getElementById('payBankName').textContent = acct.bankName;
+            document.getElementById('payAcctNumber').textContent = acct.accountNumber;
+            document.getElementById('payAcctName').textContent = acct.accountName;
+            document.getElementById('payAmount').textContent = sym + Number(amountNum).toLocaleString('en-US', { minimumFractionDigits: 2 });
+
+            const notes = document.getElementById('niNotes').value.trim();
+            // Save state to sessionStorage so page reload restores it
+            sessionStorage.setItem('niPendingPayment', JSON.stringify({
+                product, amount, startDate, tenure, notes,
+                currency, sym,
+                bankName: acct.bankName,
+                accountNumber: acct.accountNumber,
+                accountName: acct.accountName
+            }));
+
+            // Show step 2
+            document.getElementById('newInvestmentContent').style.display = 'none';
+            document.getElementById('newInvestmentStep2').style.display = 'block';
+        };
+
+        // Step 2 → Submit
+        // Step 2 → Submit
+        // Compress image before storing as base64
+        function compressImage(file) {
+            return new Promise((resolve) => {
+                // If it's a PDF, just convert to base64 directly without compression
+                if (file.type === 'application/pdf') {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(file);
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        // Resize to max 800px wide while keeping aspect ratio
+                        const maxWidth = 800;
+                        const scale = Math.min(1, maxWidth / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        // Compress to JPEG at 60% quality
+                        resolve(canvas.toDataURL('image/jpeg', 0.6));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Step 2 → Submit
+        window.submitNewInvestment = async function () {
+            const product = document.getElementById('niProduct').value;
+            const amount = document.getElementById('niAmount').value;
+            const startDate = document.getElementById('niStartDate').value;
+            const tenure = document.getElementById('niTenure').value;
+            const notes = document.getElementById('niNotes').value.trim();
+            const receiptFile = document.getElementById('receiptFile').files[0];
+
+            if (!receiptFile) {
+                alert('Please upload your payment receipt before submitting.');
+                return;
+            }
+
+            const submitBtn = document.querySelector('#newInvestmentStep2 .modal-btn-orange');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Uploading receipt...';
+            submitBtn.disabled = true;
+
+            try {
+                // Upload receipt to Firebase Storage
+                submitBtn.textContent = 'Uploading receipt...';
+
+                // Upload file via API — get a signed URL first then upload directly
+                const { data: uploadData } = await apiFetch('/portfolio/upload-url', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        fileName: receiptFile.name,
+                        fileType: receiptFile.type
+                    })
+                });
+
+                // Upload file directly to Storage using the signed URL
+                await fetch(uploadData.signedUrl, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': receiptFile.type },
+                    body: receiptFile
+                });
+
+                submitBtn.textContent = 'Submitting...';
+
+                await apiFetch('/portfolio/requests/new-investment', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        productType: product,
+                        amount: Number(amount),
+                        preferredStartDate: startDate,
+                        tenure: Number(tenure),
+                        notes: notes || null,
+                        receiptFileName: receiptFile.name,
+                        receiptFileType: receiptFile.type,
+                        receiptURL: uploadData.fileUrl
+                    })
+                });
+                sessionStorage.removeItem('niPendingPayment');
+                document.getElementById('newInvestmentStep2').style.display = 'none';
+                document.getElementById('newInvestmentContent').style.display = 'none';
+                document.getElementById('newInvestmentSuccess').style.display = 'block';
+
+            } catch (err) {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                alert('Error submitting request. Please try again.');
+                console.error(err);
+            }
+        };
+        function restorePaymentModal() {
+            const saved = sessionStorage.getItem('niPendingPayment');
+            if (!saved) return;
+            try {
+                const s = JSON.parse(saved);
+                // Repopulate step 2 fields
+                document.getElementById('payBankName').textContent = s.bankName;
+                document.getElementById('payAcctNumber').textContent = s.accountNumber;
+                document.getElementById('payAcctName').textContent = s.accountName;
+                document.getElementById('payAmount').textContent = s.sym + Number(s.amount).toLocaleString('en-US', { minimumFractionDigits: 2 });
+                // Repopulate hidden step 1 values so submit still works
+                document.getElementById('niProduct').value = s.product;
+                document.getElementById('niAmount').value = s.amount;
+                document.getElementById('niStartDate').value = s.startDate;
+                populateTenureOptions();
+                setTimeout(() => { document.getElementById('niTenure').value = s.tenure; }, 50);
+                document.getElementById('niNotes').value = s.notes || '';
+                // Show the modal at step 2
+                document.getElementById('newInvestmentContent').style.display = 'none';
+                document.getElementById('newInvestmentStep2').style.display = 'block';
+                document.getElementById('newInvestmentSuccess').classList.remove('show');
+                document.getElementById('newInvestmentModal').classList.add('open');
+                document.body.style.overflow = 'hidden';
+            } catch (e) {
+                sessionStorage.removeItem('niPendingPayment');
+            }
+        }
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+        // AUTH - THIS SHOULD BE OUTSIDE THE FUNCTION, AT THE ROOT LEVEL
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'index.html'; return; }
+            await Promise.all([loadRateGuide(), loadPaymentAccounts()]);
+            await loadPortfolio(user);
+            restorePaymentModal();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (err) { alert('Error logging out.'); }
+        });
+    </script>
+</body>
+
+</html>

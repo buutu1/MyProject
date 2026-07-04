@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statements - STIAM</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <button class="mobile-open-pill" id="mobilePill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+            </svg>Menu
+        </button>
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="page-header">
+                <h1 class="page-title">Statements &amp; Reports</h1>
+                <p class="page-subtitle">Complete financial statements with interest calculations, tax summaries &amp;
+                    PDF export</p>
+            </header>
+
+            <!-- GENERATE SECTION -->
+            <section class="filter-section">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Statement Type</label>
+                        <select class="filter-select" id="reqType">
+                            <option value="monthly">Monthly Statement</option>
+                            <option value="quarterly">Quarterly Statement</option>
+                            <option value="annual">Annual Statement</option>
+                            <option value="custom">Custom Date Range</option>
+                        </select>
+                    </div>
+                    <div class="filter-group" id="periodGroup">
+                        <label class="filter-label">Period</label>
+                        <select class="filter-select" id="reqPeriod"></select>
+                    </div>
+                    <div class="filter-group" id="customFromGroup" style="display:none;">
+                        <label class="filter-label">From</label>
+                        <input type="date" class="filter-select" id="customFrom">
+                    </div>
+                    <div class="filter-group" id="customToGroup" style="display:none;">
+                        <label class="filter-label">To</label>
+                        <input type="date" class="filter-select" id="customTo">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Product</label>
+                        <select class="filter-select" id="reqProduct">
+                            <option value="all">All Products</option>
+                            <option value="money_market_note">Money Market Note</option>
+                            <option value="fixed_income_note">Fixed Income Note</option>
+                            <option value="dollar_note">Dollar Note</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">&nbsp;</label>
+                        <button class="generate-btn" id="generateBtn"> Generate Statement</button>
+                    </div>
+                </div>
+                <p id="generateFeedback" style="font-size:0.85rem;margin-top:0.75rem;min-height:1.2em;font-weight:500;">
+                </p>
+            </section>
+
+            <!-- PREVIEW SECTION -->
+            <section id="previewSection" style="display:none;">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
+                    <div>
+                        <h2 class="section-title" style="margin:0;" id="previewTitle">Statement Preview</h2>
+                        <span id="previewCount"
+                            style="color:var(--text-secondary);font-size:0.85rem;display:block;margin-top:0.2rem;"></span>
+                    </div>
+                    <div class="action-row" style="margin-top:0;">
+                        <button class="generate-btn" id="downloadBtn">&#8595; Download PDF</button>
+                        <button class="action-btn btn-outline" id="clearBtn"
+                            style="padding:0.65rem 1.5rem;">Clear</button>
+                    </div>
+                </div>
+
+                <!-- STATEMENT DOCUMENT PREVIEW (PiggyVest style) -->
+                <div id="statementDoc"
+                    style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:2rem;font-family:'Inter',sans-serif;">
+
+                    <!-- Doc Header -->
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #033669;">
+                        <div>
+                            <div style="font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:800;color:#033669;">
+                                STI ASSETS MANAGEMENT LTD</div>
+                            <div style="font-size:0.8rem;color:#666;margin-top:2px;">RC: 1234567 &nbsp;|&nbsp;
+                                info@stiassetmgt.com &nbsp;|&nbsp; +234 800 000 0000</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:1rem;font-weight:700;color:#f68634;letter-spacing:0.04em;">STATEMENT
+                                OF ACCOUNT</div>
+                            <div style="font-size:0.8rem;color:#666;margin-top:2px;" id="docStatementDate"></div>
+                        </div>
+                    </div>
+
+                    <!-- Client Info -->
+                    <div style="margin-bottom:1.25rem;">
+                        <div style="font-size:0.85rem;color:#444;margin-bottom:3px;"><strong>Account Name:</strong>
+                            <span id="docClientName"></span>
+                        </div>
+                        <div style="font-size:0.85rem;color:#444;margin-bottom:3px;"><strong>Account Email:</strong>
+                            <span id="docClientEmail"></span>
+                        </div>
+                        <div style="font-size:0.85rem;color:#444;"><strong>Statement Period:</strong> <span
+                                id="docPeriodLabel"></span></div>
+                    </div>
+
+                    <!-- TAX SUMMARY CARD (kept as-is, hidden inside doc) -->
+                    <div id="taxSummaryWrap" style="display:none;margin-bottom:1.25rem;">
+                        <div class="tax-summary-card">
+                            <h3>📊 Tax Summary — <span id="taxPeriodLabel"></span></h3>
+                            <div class="tax-grid" id="taxGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUMMARY TABLE -->
+                    <div style="margin-bottom:2rem;">
+                        <div
+                            style="font-family:'Sora',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#033669;text-align:center;margin-bottom:0.75rem;">
+                            Summary Account Statement</div>
+                        <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+                            <thead>
+                                <tr style="background:#033669;color:#fff;">
+                                    <th style="padding:7px 10px;text-align:left;font-weight:600;">#</th>
+                                    <th style="padding:7px 10px;text-align:left;font-weight:600;">Date</th>
+                                    <th style="padding:7px 10px;text-align:left;font-weight:600;">Product / Account</th>
+                                    <th style="padding:7px 10px;text-align:right;font-weight:600;">Amount (₦ / $)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summaryTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- PER-PRODUCT ACCOUNT STATEMENTS -->
+                    <div id="productStatementsWrap"></div>
+
+                </div><!-- /statementDoc -->
+            </section>
+
+            <!-- EMPTY STATE -->
+            <div id="emptyState" style="text-align:center;padding:4rem 1rem;color:var(--text-secondary);display:none;">
+                <div style="font-size:3rem;margin-bottom:1rem;">&#128196;</div>
+                <h3 style="margin:0 0 0.5rem;color:var(--text-primary);">No data found</h3>
+                <p style="margin:0;" id="emptyMsg">No transactions found for the selected period and product.</p>
+            </div>
+        </main>
+    </div>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { apiFetch } from "./api.js";
+        import { renderClientSidebar } from './sidebar-client.js';
+        renderClientSidebar('statements');
+        renderMobileNav('statements');
+        import { renderMobileNav } from './mobile-nav.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBttEUphodvvALVUr0DLfEVIiZBFiNI4Q0",
+            authDomain: "stiam-portfolio-dashboard.firebaseapp.com",
+            projectId: "stiam-portfolio-dashboard",
+            storageBucket: "stiam-portfolio-dashboard.firebasestorage.app",
+            messagingSenderId: "490057700442",
+            appId: "1:490057700442:web:57f605f9c6df45bc113463",
+            measurementId: "G-MHHRPH5D0E"
+        };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // ── SIDEBAR ───────────────────────────────────────────────────────────
+        const sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle'),
+            mainContent = document.getElementById('mainContent'), overlay = document.getElementById('sidebarOverlay'),
+            pill = document.getElementById('mobilePill');
+        const isMobile = () => window.innerWidth <= 768;
+        let desktopCollapsed = false, mobileOpen = false;
+        function applyDesktopState() { sidebar.classList.toggle('collapsed', desktopCollapsed); mainContent.classList.toggle('expanded', desktopCollapsed); }
+        function applyMobileState() { sidebar.classList.toggle('mobile-open', mobileOpen); overlay.classList.toggle('visible', mobileOpen); pill.style.display = mobileOpen ? 'none' : 'flex'; }
+        toggle.addEventListener('click', () => { desktopCollapsed = !desktopCollapsed; applyDesktopState(); });
+        pill.addEventListener('click', () => { mobileOpen = true; applyMobileState(); });
+        overlay.addEventListener('click', () => { mobileOpen = false; applyMobileState(); });
+        window.addEventListener('resize', () => {
+            if (!isMobile()) { sidebar.classList.remove('mobile-open'); overlay.classList.remove('visible'); applyDesktopState(); }
+            else { sidebar.classList.remove('collapsed'); mainContent.classList.remove('expanded'); applyMobileState(); }
+        });
+        if (isMobile()) pill.style.display = 'flex';
+        if (isMobile()) {
+            const btn = document.getElementById('generateBtn');
+            btn.innerHTML = '&#8595; Download Statement';
+        }
+        if (isMobile()) {
+            document.getElementById('generateBtn').textContent = '⬇ Download Statement';
+        }
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            if (!isMobile()) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff > 60) { mobileOpen = true; applyMobileState(); }
+            if (diff < -60) { mobileOpen = false; applyMobileState(); }
+        });
+
+        // ── STATE ─────────────────────────────────────────────────────────────
+        let currentUser = null, userData = {}, lastMeta = {};
+
+        // ── CONSTANTS ─────────────────────────────────────────────────────────
+        const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const PRODUCT_LABELS = { money_market_note: 'Money Market Note', fixed_income_note: 'Fixed Income Note', dollar_note: 'Dollar Note' };
+        const PRODUCT_ORDER = [
+            { type: 'fixed_income_note', currency: 'NGN' },
+            { type: 'money_market_note', currency: 'NGN' },
+            { type: 'dollar_note', currency: 'USD' }
+        ];
+        const TYPE_LABELS = {
+            initial_deposit: 'Initial Deposit', top_up: 'Top-Up Deposit', topup: 'Top-Up Deposit',
+            new_investment: 'New Investment', top_up_payment_confirmed: 'Top-Up Payment',
+            withdrawal: 'Withdrawal', liquidation: 'Liquidation',
+            interest_payment: 'Interest Payment', interest: 'Interest Payment',
+            interest_earned: 'Interest Earned', rollover: 'Rollover',
+            rollover_payout: 'Rollover Payout', withholding_tax: 'Withholding Tax (WHT)',
+            penalty_deduction: 'Penalty Deduction'
+        };
+        const TYPE_LABELS_LONG = {
+            monthly: 'Monthly Statement', quarterly: 'Quarterly Statement',
+            annual: 'Annual Statement', custom: 'Custom Statement'
+        };
+
+        // ── HELPERS ───────────────────────────────────────────────────────────
+        function parseDate(val) {
+            if (!val) return null;
+            if (typeof val.toDate === 'function') return val.toDate();
+            if (val.seconds !== undefined) return new Date(val.seconds * 1000);
+            return new Date(val);
+        }
+        function fmtDate(ts) {
+            if (!ts) return '\u2014';
+            const d = parseDate(ts);
+            if (!d || isNaN(d.getTime())) return '\u2014';
+            return d.toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+        function fmtDateTime(ts) {
+            if (!ts) return '\u2014';
+            const d = parseDate(ts);
+            if (!d || isNaN(d.getTime())) return '\u2014';
+            return d.toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric' })
+                + ' ' + d.toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' });
+        }
+        function fmtMoney(amount, currency) {
+            const sym = currency === 'USD' ? '$' : '\u20a6';
+            return sym + Number(amount || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Direction: always use saved field first, then fall back by type
+        function getDirection(t) {
+            if (t.direction) return t.direction;
+            if (['initial_deposit', 'top_up', 'topup', 'top_up_payment_confirmed', 'new_investment', 'interest_earned'].includes(t.type)) return 'in';
+            if (['withdrawal', 'liquidation', 'interest_payment', 'interest', 'rollover_payout', 'withholding_tax', 'penalty_deduction'].includes(t.type)) return 'out';
+            if (t.type === 'rollover') return 'neutral';
+            return 'out';
+        }
+
+        // ── OPENING BALANCE: replay ALL historical txns before period start ───
+        // Returns the running balance for a given productType just before 'from'
+        function calcOpeningBalance(allTxns, productType, from) {
+            const history = allTxns
+                .filter(t => t.productType === productType)
+                .filter(t => { const d = parseDate(t.createdAt); return d && d < from; })
+                .sort((a, b) => parseDate(a.createdAt) - parseDate(b.createdAt));
+
+            let bal = 0;
+            history.forEach(t => {
+                const amt = Number(t.amount || 0);
+                const dir = getDirection(t);
+                if (dir === 'in') bal += amt;
+                else if (dir === 'out') bal -= amt;
+                // neutral (rollover) = money stays in the system, balance unchanged
+                // just display in rollover column, never touch the running total
+            });
+            return Math.max(0, bal);
+        }
+
+        // ── PERIOD SELECTOR ───────────────────────────────────────────────────
+        function populatePeriods(type) {
+            const sel = document.getElementById('reqPeriod');
+            sel.innerHTML = '';
+            const now = new Date(), year = now.getFullYear();
+            if (type === 'monthly') {
+                for (let y = year; y >= year - 2; y--) {
+                    const maxM = y === year ? now.getMonth() : 11;
+                    for (let m = maxM; m >= 0; m--) {
+                        const o = document.createElement('option');
+                        o.value = y + '-' + String(m + 1).padStart(2, '0');
+                        o.textContent = MONTHS[m] + ' ' + y;
+                        sel.appendChild(o);
+                    }
+                }
+            } else if (type === 'quarterly') {
+                for (let y = year; y >= year - 2; y--) {
+                    const maxQ = y === year ? Math.floor(now.getMonth() / 3) : 3;
+                    for (let q = maxQ; q >= 0; q--) {
+                        const o = document.createElement('option');
+                        o.value = y + '-Q' + (q + 1);
+                        o.textContent = 'Q' + (q + 1) + ' ' + y;
+                        sel.appendChild(o);
+                    }
+                }
+            } else if (type === 'annual') {
+                for (let y = year; y >= year - 4; y--) {
+                    const o = document.createElement('option');
+                    o.value = String(y);
+                    o.textContent = 'Full Year ' + y;
+                    sel.appendChild(o);
+                }
+            }
+        }
+        populatePeriods('monthly'); // populate immediately on load
+
+        function getDateRange() {
+            const type = document.getElementById('reqType').value;
+            const period = document.getElementById('reqPeriod').value;
+            if (type === 'custom') {
+                const from = new Date(document.getElementById('customFrom').value);
+                const to = new Date(document.getElementById('customTo').value);
+                to.setHours(23, 59, 59, 999);
+                return { from, to, label: fmtDate(from.toISOString()) + ' \u2013 ' + fmtDate(to.toISOString()) };
+            }
+            if (type === 'monthly') {
+                const [y, m] = period.split('-').map(Number);
+                const from = new Date(y, m - 1, 1);
+                const to = new Date(y, m, 0, 23, 59, 59, 999);
+                return { from, to, label: MONTHS[m - 1] + ' ' + y };
+            }
+            if (type === 'quarterly') {
+                const y = parseInt(period);
+                const q = parseInt(period.split('Q')[1]);
+                const sm = (q - 1) * 3;
+                const from = new Date(y, sm, 1);
+                const to = new Date(y, sm + 3, 0, 23, 59, 59, 999);
+                return { from, to, label: 'Q' + q + ' ' + y };
+            }
+            if (type === 'annual') {
+                const y = parseInt(period);
+                const from = new Date(y, 0, 1);
+                const to = new Date(y, 11, 31, 23, 59, 59, 999);
+                return { from, to, label: 'Full Year ' + y };
+            }
+        }
+
+        document.getElementById('reqType').addEventListener('change', function () {
+            const isCustom = this.value === 'custom';
+            document.getElementById('periodGroup').style.display = isCustom ? 'none' : '';
+            document.getElementById('customFromGroup').style.display = isCustom ? '' : 'none';
+            document.getElementById('customToGroup').style.display = isCustom ? '' : 'none';
+            if (!isCustom) populatePeriods(this.value);
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('generateFeedback').textContent = '';
+        });
+
+        // ── FETCH ─────────────────────────────────────────────────────────────
+        async function fetchAllTransactions() {
+            const { data } = await apiFetch('/transactions');
+            return (data.transactions || []);
+        }
+
+        // ── BUILD PRODUCT TABLE HTML ──────────────────────────────────────────
+        // Builds one merged table for a given productType using ALL txns (for
+        // opening balance) and PERIOD txns (for rows). Matches TransactionsPage logic.
+        function buildProductTable(productType, allTxns, from, to) {
+            const currency = productType === 'dollar_note' ? 'USD' : 'NGN';
+            const fm = n => fmtMoney(n, currency);
+            const label = PRODUCT_LABELS[productType] || productType;
+
+            // Period transactions for this product, sorted chronologically
+            const periodTxns = allTxns
+                .filter(t => t.productType === productType)
+                .filter(t => { const d = parseDate(t.createdAt); return d && d >= from && d <= to; })
+                .sort((a, b) => parseDate(a.createdAt) - parseDate(b.createdAt));
+
+            // Opening balance = replay all history before period start
+            const openingBal = calcOpeningBalance(allTxns, productType, from);
+
+            // Build rows with running balance
+            let runBal = openingBal;
+            const rows = periodTxns.map(t => {
+                const amt = Number(t.amount || 0);
+                const dir = getDirection(t);
+                let credit = '', debit = '', rollover = '';
+
+                if (dir === 'neutral') {
+                    rollover = fm(amt);
+                    // balance is unchanged — money stays in the system under this product
+                } else if (dir === 'in') {
+                    runBal += amt; credit = fm(amt);
+                } else if (dir === 'out') {
+                    runBal -= amt; debit = fm(amt);
+                }
+
+                const memo = t.description || TYPE_LABELS[t.type] || t.type || '\u2014';
+                const ref = t.reference || '\u2014';
+                return '<tr style="border-bottom:1px solid #f0f4f8;">'
+                    + '<td style="padding:8px 10px;color:#374151;font-size:0.8rem;white-space:nowrap;">' + fmtDateTime(t.createdAt) + '</td>'
+                    + '<td style="padding:8px 10px;color:#374151;font-size:0.8rem;">' + memo + '</td>'
+                    + '<td style="padding:8px 10px;font-family:monospace;font-size:0.72rem;color:#9ca3af;">' + ref + '</td>'
+                    + '<td style="padding:8px 10px;text-align:right;color:#16a34a;font-weight:600;font-size:0.8rem;">' + (credit || '\u2014') + '</td>'
+                    + '<td style="padding:8px 10px;text-align:right;color:#dc2626;font-weight:600;font-size:0.8rem;">' + (debit || '\u2014') + '</td>'
+                    + '<td style="padding:8px 10px;text-align:right;color:#1d4ed8;font-weight:600;font-size:0.8rem;">' + (rollover || '\u2014') + '</td>'
+                    + '<td style="padding:8px 10px;text-align:right;color:#033669;font-weight:700;font-size:0.8rem;">' + fm(Math.max(0, runBal)) + '</td>'
+                    + '</tr>';
+            });
+
+            const closingBal = runBal;
+
+            const emptyRow = '<tr><td colspan="7" style="padding:16px 10px;text-align:center;color:#9ca3af;font-size:0.82rem;font-style:italic;">'
+                + 'No transactions recorded for this period.</td></tr>';
+
+            return {
+                html: '<div style="margin-bottom:2rem;">'
+                    // Section header
+                    + '<div style="background:#033669;color:#fff;padding:10px 16px;font-size:0.78rem;font-weight:700;'
+                    + 'letter-spacing:0.07em;text-transform:uppercase;text-align:center;border-radius:6px 6px 0 0;">'
+                    + label + ' \u2014 Account Statement</div>'
+                    // Balance bar
+                    + '<div style="display:flex;justify-content:space-between;align-items:center;'
+                    + 'background:#eef3fa;padding:9px 16px;border:1px solid #d1dce8;border-top:none;font-size:0.8rem;">'
+                    + '<div><span style="color:#64748b;">Opening Balance: </span>'
+                    + '<strong style="color:#033669;">' + fm(openingBal) + '</strong>'
+                    + '&nbsp;&nbsp;&nbsp;<span style="color:#64748b;">Closing Balance: </span>'
+                    + '<strong style="color:#f68634;">' + fm(closingBal) + '</strong></div>'
+                    + '<div style="color:#64748b;font-size:0.75rem;">'
+                    + fmtDate(from.toISOString()) + ' \u2013 ' + fmtDate(to.toISOString()) + '</div>'
+                    + '</div>'
+                    // Table
+                    + '<table style="width:100%;border-collapse:collapse;border:1px solid #d1dce8;border-top:none;">'
+                    + '<thead><tr style="background:#f1f5fb;">'
+                    + '<th style="padding:8px 10px;text-align:left;font-size:0.75rem;font-weight:700;color:#033669;width:16%;">Date &amp; Time</th>'
+                    + '<th style="padding:8px 10px;text-align:left;font-size:0.75rem;font-weight:700;color:#033669;">Memo</th>'
+                    + '<th style="padding:8px 10px;text-align:left;font-size:0.75rem;font-weight:700;color:#033669;width:14%;">Reference</th>'
+                    + '<th style="padding:8px 10px;text-align:right;font-size:0.75rem;font-weight:700;color:#16a34a;width:10%;">Credit</th>'
+                    + '<th style="padding:8px 10px;text-align:right;font-size:0.75rem;font-weight:700;color:#dc2626;width:10%;">Debit</th>'
+                    + '<th style="padding:8px 10px;text-align:right;font-size:0.75rem;font-weight:700;color:#1d4ed8;width:10%;">Rollover</th>'
+                    + '<th style="padding:8px 10px;text-align:right;font-size:0.75rem;font-weight:700;color:#033669;width:11%;">Balance</th>'
+                    + '</tr></thead>'
+                    + '<tbody>' + (rows.length > 0 ? rows.join('') : emptyRow) + '</tbody>'
+                    + '</table></div>',
+                closingBal,
+                currency
+            };
+        }
+
+        // ── RENDER PREVIEW ────────────────────────────────────────────────────
+        function renderPreview(allTxns, meta) {
+            lastMeta = meta;
+            const preview = document.getElementById('previewSection');
+            const empty = document.getElementById('emptyState');
+
+            const selectedProduct = document.getElementById('reqProduct').value;
+            const productsToRender = selectedProduct === 'all'
+                ? PRODUCT_ORDER
+                : PRODUCT_ORDER.filter(p => p.type === selectedProduct);
+
+            // Check if any period transactions exist across selected products
+            const hasTxns = productsToRender.some(p =>
+                allTxns.some(t => {
+                    const d = parseDate(t.createdAt);
+                    return t.productType === p.type && d && d >= meta.from && d <= meta.to;
+                })
+            );
+
+            if (!hasTxns) {
+                preview.style.display = 'none';
+                empty.style.display = 'block';
+                document.getElementById('emptyMsg').textContent =
+                    'No transactions found for ' + meta.label
+                    + (selectedProduct !== 'all' ? ' \u2014 ' + (PRODUCT_LABELS[selectedProduct] || selectedProduct) : '') + '.';
+                return;
+            }
+
+            empty.style.display = 'none';
+            preview.style.display = 'block';
+
+            // Header meta
+            const today = new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+            const clientName = ((userData.firstName || '') + ' ' + (userData.lastName || '')).trim() || 'Valued Client';
+            document.getElementById('previewTitle').textContent = meta.typeLabel + ' \u2014 ' + meta.label;
+            document.getElementById('docStatementDate').textContent = 'Statement date: ' + today;
+            document.getElementById('docClientName').textContent = clientName;
+            document.getElementById('docClientEmail').textContent = userData.email || (currentUser && currentUser.email) || '\u2014';
+            document.getElementById('docPeriodLabel').textContent = meta.label;
+
+            // Build each product table
+            const built = productsToRender.map(p => buildProductTable(p.type, allTxns, meta.from, meta.to));
+
+            // ── SUMMARY TABLE ─────────────────────────────────────────────────
+            const totalNGN = built.filter(b => b.currency === 'NGN').reduce((a, b) => a + b.closingBal, 0);
+            const totalUSD = built.filter(b => b.currency === 'USD').reduce((a, b) => a + b.closingBal, 0);
+
+            document.getElementById('summaryTableBody').innerHTML =
+                productsToRender.map((p, i) => {
+                    const bal = built[i].closingBal;
+                    const cur = built[i].currency;
+                    return '<tr style="border-bottom:1px solid #e2e8f0;">'
+                        + '<td style="padding:8px 12px;color:#64748b;">' + (i + 1) + '</td>'
+                        + '<td style="padding:8px 12px;color:#374151;">' + today + '</td>'
+                        + '<td style="padding:8px 12px;font-weight:600;color:#033669;">' + (PRODUCT_LABELS[p.type] || p.type) + '</td>'
+                        + '<td style="padding:8px 12px;text-align:right;font-weight:700;color:#033669;">' + fmtMoney(bal, cur) + '</td>'
+                        + '</tr>';
+                }).join('')
+                + (totalNGN > 0 ? '<tr style="background:#eef3fa;border-top:2px solid #033669;">'
+                    + '<td colspan="3" style="padding:9px 12px;font-weight:700;color:#033669;">Total Balance (NGN)</td>'
+                    + '<td style="padding:9px 12px;text-align:right;font-weight:800;color:#f68634;">' + fmtMoney(totalNGN, 'NGN') + '</td>'
+                    + '</tr>' : '')
+                + (totalUSD > 0 ? '<tr style="background:#fff8f0;border-top:2px solid #f68634;">'
+                    + '<td colspan="3" style="padding:9px 12px;font-weight:700;color:#f68634;">Total Balance (USD)</td>'
+                    + '<td style="padding:9px 12px;text-align:right;font-weight:800;color:#f68634;">' + fmtMoney(totalUSD, 'USD') + '</td>'
+                    + '</tr>' : '');
+
+            // ── PRODUCT TABLES ────────────────────────────────────────────────
+            document.getElementById('productStatementsWrap').innerHTML = built.map(b => b.html).join('');
+
+            // Hide old tax summary wrap if it exists
+            const taxWrap = document.getElementById('taxSummaryWrap');
+            if (taxWrap) taxWrap.style.display = 'none';
+
+            // Store for PDF
+            lastMeta.built = built;
+            lastMeta.products = productsToRender;
+            lastMeta.totalNGN = totalNGN;
+            lastMeta.totalUSD = totalUSD;
+            lastMeta.allTxns = allTxns;
+
+            const total = allTxns.filter(t => {
+                const d = parseDate(t.createdAt);
+                return d && d >= meta.from && d <= meta.to
+                    && (selectedProduct === 'all' || t.productType === selectedProduct);
+            }).length;
+            document.getElementById('previewCount').textContent =
+                total + ' transaction' + (total !== 1 ? 's' : '') + ' in period';
+        }
+
+        // ── GENERATE PDF (jsPDF) ──────────────────────────────────────────────
+        function generatePDF() {
+            if (!lastMeta.built || !lastMeta.built.length) {
+                alert('Please generate a statement first.');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+            const navy = [3, 54, 105];
+            const orange = [246, 134, 52];
+            const grey = [220, 220, 220];
+            const dark = [40, 40, 40];
+            const green = [22, 163, 74];
+            const red = [220, 38, 38];
+            const blue = [29, 78, 216];
+            const lightBg = [238, 243, 250];
+            const W = 210, ML = 14, MR = 14, CW = W - ML - MR;
+
+            const today = new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+            const clientName = ((userData.firstName || '') + ' ' + (userData.lastName || '')).trim() || 'Valued Client';
+            const clientEmail = userData.email || (currentUser && currentUser.email) || '\u2014';
+
+            function fP(amount, currency) {
+                const sym = currency === 'USD' ? '$' : 'N';
+                return sym + Number(amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            let y = 0;
+            function ensureSpace(n) { if (y + n > 272) { pdf.addPage(); y = 18; } }
+
+            // ── PAGE HEADER ───────────────────────────────────────────────────
+            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(13); pdf.setTextColor(...navy);
+            pdf.text('STI ASSETS MANAGEMENT LTD', ML, 15);
+            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7); pdf.setTextColor(100, 100, 100);
+            pdf.text('RC: 1234567  |  info@stiassetsmgt.com  |  +234 800 000 0000', ML, 20);
+            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.setTextColor(...orange);
+            pdf.text('STATEMENT OF ACCOUNT', W - MR, 15, { align: 'right' });
+            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5); pdf.setTextColor(100, 100, 100);
+            pdf.text('Statement date: ' + today, W - MR, 20, { align: 'right' });
+            pdf.setDrawColor(...navy); pdf.setLineWidth(0.5);
+            pdf.line(ML, 23, ML + CW, 23);
+
+            // ── CLIENT INFO ───────────────────────────────────────────────────
+            y = 29;
+            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8); pdf.setTextColor(...dark);
+            pdf.text('Account Name:', ML, y);
+            pdf.setFont('helvetica', 'normal'); pdf.text(clientName, ML + 28, y);
+            y += 5;
+            pdf.setFont('helvetica', 'bold'); pdf.text('Email:', ML, y);
+            pdf.setFont('helvetica', 'normal'); pdf.text(clientEmail, ML + 28, y);
+            y += 5;
+            pdf.setFont('helvetica', 'bold'); pdf.text('Statement Period:', ML, y);
+            pdf.setFont('helvetica', 'normal'); pdf.text(lastMeta.label || '\u2014', ML + 28, y);
+            y += 8;
+
+            // ── SUMMARY TABLE ─────────────────────────────────────────────────
+            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9); pdf.setTextColor(...navy);
+            pdf.text('SUMMARY OF ACCOUNT BALANCES', W / 2, y, { align: 'center' });
+            y += 4;
+
+            const summaryBody = (lastMeta.products || []).map((p, i) => {
+                const bal = lastMeta.built[i].closingBal;
+                const cur = lastMeta.built[i].currency;
+                return [String(i + 1), today, PRODUCT_LABELS[p.type] || p.type, fP(bal, cur)];
+            });
+            if (lastMeta.totalNGN > 0) summaryBody.push(['', '', 'Total Balance (NGN)', fP(lastMeta.totalNGN, 'NGN')]);
+            if (lastMeta.totalUSD > 0) summaryBody.push(['', '', 'Total Balance (USD)', fP(lastMeta.totalUSD, 'USD')]);
+
+            pdf.autoTable({
+                startY: y, margin: { left: ML, right: MR },
+                head: [['#', 'Date', 'Product / Account', 'Balance']],
+                body: summaryBody,
+                headStyles: { fillColor: navy, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8 },
+                bodyStyles: { fontSize: 8, textColor: dark },
+                columnStyles: { 0: { cellWidth: 8 }, 1: { cellWidth: 28 }, 3: { halign: 'right', fontStyle: 'bold' } },
+                alternateRowStyles: { fillColor: [248, 250, 252] },
+                didParseCell: data => {
+                    const totIdx = (lastMeta.products || []).length;
+                    if (data.row.index >= totIdx) {
+                        data.cell.styles.fillColor = lightBg;
+                        data.cell.styles.fontStyle = 'bold';
+                        data.cell.styles.textColor = navy;
+                    }
+                }
+            });
+            y = pdf.lastAutoTable.finalY + 10;
+
+            // ── PER-PRODUCT TRANSACTION TABLES ────────────────────────────────
+            (lastMeta.products || []).forEach((p, pi) => {
+                const cur = lastMeta.built[pi].currency;
+                const allTxns = lastMeta.allTxns || [];
+                const label = PRODUCT_LABELS[p.type] || p.type;
+
+                const openingBal = calcOpeningBalance(allTxns, p.type, lastMeta.from);
+                const periodTxns = allTxns
+                    .filter(t => t.productType === p.type)
+                    .filter(t => { const d = parseDate(t.createdAt); return d && d >= lastMeta.from && d <= lastMeta.to; })
+                    .sort((a, b) => parseDate(a.createdAt) - parseDate(b.createdAt));
+
+                ensureSpace(28);
+
+                // Section title bar
+                pdf.setFillColor(...navy);
+                pdf.rect(ML, y, CW, 7, 'F');
+                pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8); pdf.setTextColor(255, 255, 255);
+                pdf.text(label.toUpperCase() + ' \u2014 ACCOUNT STATEMENT', W / 2, y + 4.8, { align: 'center' });
+                y += 7;
+
+                // Balance sub-bar
+                const closingBal = lastMeta.built[pi].closingBal;
+                pdf.setFillColor(...lightBg);
+                pdf.rect(ML, y, CW, 7, 'F');
+                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5); pdf.setTextColor(...dark);
+                pdf.text('Opening Balance: ', ML + 3, y + 4.8);
+                pdf.setFont('helvetica', 'bold'); pdf.setTextColor(...navy);
+                pdf.text(fP(openingBal, cur), ML + 30, y + 4.8);
+                pdf.setFont('helvetica', 'normal'); pdf.setTextColor(...dark);
+                pdf.text('Closing Balance: ', ML + CW / 2, y + 4.8);
+                pdf.setFont('helvetica', 'bold'); pdf.setTextColor(...orange);
+                pdf.text(fP(closingBal, cur), ML + CW / 2 + 28, y + 4.8);
+                y += 7;
+
+                // Transaction rows
+                let runBal = openingBal;
+                let lastRolloverTime = null;
+                const txnBody = periodTxns.length > 0 ? periodTxns.map(t => {
+                    const amt = Number(t.amount || 0);
+                    const dir = getDirection(t);
+                    let credit = '', debit = '', rollover = '';
+                    if (dir === 'in') { runBal += amt; credit = fP(amt, cur); }
+                    else if (dir === 'out') { runBal -= amt; debit = fP(amt, cur); }
+                    else { rollover = fP(amt, cur); }
+                    const memo = (t.description || TYPE_LABELS[t.type] || t.type || '\u2014').slice(0, 45);
+                    const ref = (t.reference || '\u2014').slice(0, 22);
+                    return [fmtDate(t.createdAt), memo, ref, credit || '\u2014', debit || '\u2014', rollover || '\u2014', fP(Math.max(0, runBal), cur)];
+                }) : [['\u2014', 'No transactions in this period', '', '', '', '', '']];
+
+                pdf.autoTable({
+                    startY: y, margin: { left: ML, right: MR },
+                    head: [['Date', 'Memo', 'Reference', 'Credit', 'Debit', 'Rollover', 'Balance']],
+                    body: txnBody,
+                    headStyles: { fillColor: [241, 245, 251], textColor: navy, fontStyle: 'bold', fontSize: 7, lineWidth: 0.1, lineColor: grey },
+                    bodyStyles: { fontSize: 7, textColor: dark },
+                    alternateRowStyles: { fillColor: [250, 252, 255] },
+                    columnStyles: {
+                        0: { cellWidth: 18 },
+                        1: { cellWidth: 44 },
+                        2: { cellWidth: 24 },
+                        3: { halign: 'right', textColor: green, fontStyle: 'bold', cellWidth: 22 },
+                        4: { halign: 'right', textColor: red, fontStyle: 'bold', cellWidth: 22 },
+                        5: { halign: 'right', textColor: blue, fontStyle: 'bold', cellWidth: 22 },
+                        6: { halign: 'right', textColor: navy, fontStyle: 'bold', cellWidth: 30 }
+                    },
+                    didDrawPage: () => { y = pdf.lastAutoTable.finalY + 6; }
+                });
+                y = pdf.lastAutoTable.finalY + 10;
+            });
+
+            // ── FOOTER ON EVERY PAGE ──────────────────────────────────────────
+            const pages = pdf.internal.getNumberOfPages();
+            for (let i = 1; i <= pages; i++) {
+                pdf.setPage(i);
+                pdf.setDrawColor(...grey); pdf.setLineWidth(0.3);
+                pdf.line(ML, 276, ML + CW, 276);
+                pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7); pdf.setTextColor(80, 80, 80);
+                pdf.text('E: info@stiassetsmgt.com  |  T: +234 800 000 0000', ML, 281);
+                pdf.text('RC: 1234567  |  Lagos, Nigeria.', ML + CW, 281, { align: 'right' });
+                pdf.setFontSize(6.5); pdf.setTextColor(130, 130, 130);
+                pdf.text('Page ' + i + ' of ' + pages, W / 2, 285, { align: 'center' });
+            }
+
+            const filename = 'STIAM_Statement_' + (lastMeta.label || 'export').replace(/[\s\/]/g, '_') + '.pdf';
+            pdf.save(filename);
+        }
+
+        // ── GENERATE BUTTON ───────────────────────────────────────────────────
+        document.getElementById('generateBtn').addEventListener('click', async function () {
+            const btn = document.getElementById('generateBtn');
+            const feedback = document.getElementById('generateFeedback');
+            const type = document.getElementById('reqType').value;
+
+            if (type === 'custom') {
+                const f = document.getElementById('customFrom').value;
+                const t = document.getElementById('customTo').value;
+                if (!f || !t) { feedback.style.color = '#dc2626'; feedback.textContent = 'Please select both From and To dates.'; return; }
+                if (new Date(f) > new Date(t)) { feedback.style.color = '#dc2626'; feedback.textContent = 'From date must be before To date.'; return; }
+            }
+
+            btn.textContent = 'Loading\u2026';
+            btn.disabled = true;
+            feedback.textContent = '';
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+
+            try {
+                const range = getDateRange();
+                const allTxns = await fetchAllTransactions();
+
+                const meta = {
+                    typeLabel: TYPE_LABELS_LONG[type] || type,
+                    label: range.label,
+                    from: range.from,
+                    to: range.to
+                };
+
+                if (isMobile()) {
+                    renderPreview(allTxns, meta);
+                    generatePDF();
+                    document.getElementById('previewSection').style.display = 'none';
+                } else {
+                    renderPreview(allTxns, meta);
+                }
+
+                feedback.style.color = '#16a34a';
+                feedback.textContent = isMobile()
+                    ? 'Statement Downloaded for ' + range.label + '...'
+                    : 'Statement generated for ' + range.label + '. Review below then download.';
+            } catch (err) {
+                console.error('Statement generation error:', err);
+                feedback.style.color = '#dc2626';
+                feedback.textContent = 'Error loading data: ' + err.message;
+            } finally {
+                btn.textContent = '\u2193 Generate Statement';
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', generatePDF);
+
+        const clearBtn = document.getElementById('clearBtn');
+        if (clearBtn) clearBtn.addEventListener('click', function () {
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('generateFeedback').textContent = '';
+            document.getElementById('productStatementsWrap').innerHTML = '';
+            document.getElementById('summaryTableBody').innerHTML = '';
+            lastMeta = {};
+        });
+
+        document.getElementById('moreBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileOpen = true;
+            applyMobileState();
+        });
+
+        // ── AUTH ──────────────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async function (user) {
+            if (!user) { window.location.href = 'index.html'; return; }
+            currentUser = user;
+            try {
+                const { data } = await apiFetch('/settings/profile');
+                userData = Object.assign({}, data, { email: user.email });
+            } catch (e) {
+                userData = { email: user.email };
+            }
+            populatePeriods(document.getElementById('reqType').value);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async function (e) {
+            e.preventDefault();
+            try { await signOut(auth); window.location.href = 'index.html'; }
+            catch (err) { alert('Error logging out. Please try again.'); }
+        });
+    </script>
+</body>
+
+</html>
